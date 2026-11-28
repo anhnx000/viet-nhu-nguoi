@@ -1,6 +1,6 @@
 # Danh mục dấu hiệu văn AI trong tiếng Việt
 
-Mục lục: A Dàn dựng thay vì nói thẳng (1-6); B Nhịp theo luật (7-12); C Thổi phồng và mượn uy tín (13-19); D Trình bày theo luật (20-22); E Đồ thừa của chat và bản nháp (sửa ngay khi gặp) (23-27); F Viết sai người đọc (28-29); G Riêng tiếng Việt (30-38); H Slide và tài liệu nhiều trang (39-44); I Cả bài: dấu hiệu còn lại sau khi từng câu đã sạch (45-55); K Văn dịch sâu: câu nghĩ bằng tiếng Anh, viết bằng chữ Việt (56-62); L Tin nhắn: lạc giọng người gửi, lặp câu qua các tin (63-66); M Đổi chữ cho khác bản cũ (67); cuối file là phần Giữ lại.
+Mục lục: A Dàn dựng thay vì nói thẳng (1-6); B Nhịp theo luật (7-12); C Thổi phồng và mượn uy tín (13-19); D Trình bày theo luật (20-22); E Đồ thừa của chat và bản nháp (sửa ngay khi gặp) (23-27); F Viết sai người đọc (28-29); G Riêng tiếng Việt (30-38); H Slide và tài liệu nhiều trang (39-44); I Cả bài: dấu hiệu còn lại sau khi từng câu đã sạch (45-55); K Văn dịch sâu: câu nghĩ bằng tiếng Anh, viết bằng chữ Việt (56-62); L Tin nhắn: lạc giọng người gửi, lặp câu qua các tin (63-66); M Đổi chữ cho khác bản cũ (67); N Văn xuôi dài: khung kể chuyện và bàn luận của mô hình (68); cuối file là phần Giữ lại.
 
 Sắp từ mạnh đến yếu. Ở nhóm A và E, chỉ sửa câu sáo hoặc thừa trong ngữ cảnh. Nhóm G (mục 30-38) dành riêng cho tiếng Việt. Nhóm H (mục 39-44) dành cho slide, lời thuyết trình và tài liệu nhiều trang, hướng dẫn đầy đủ ở `slides.md`. Nhóm K (mục 56-62) là văn dịch ở tầng sâu hơn nhóm G: từng chữ đều là tiếng Việt nhưng câu vẫn theo khuôn tiếng Anh. Văn tiếng Việt nào cũng nên rà nhóm này. Nhóm I (mục 45-55) là những dấu hiệu chỉ thấy khi nhìn cả bài, thường vẫn còn sau khi đã sửa sạch từng câu. Bài dài và bài đăng mạng xã hội thì đọc nhóm này trước. Mục ghi *yếu* chỉ sửa khi đi cùng dấu hiệu khác trong cùng đoạn. Vài khối "Sau" có chi tiết cụ thể mà khối "Trước" không có (tên người, con số): đó là chi tiết giả định người viết đã cung cấp, còn khi sửa bài thật thì không tự thêm.
 
@@ -653,6 +653,19 @@ Văn đã chạy qua app viết lại, "humanizer", hoặc nhờ AI "viết lạ
 **Sau:**
 > Từ tháng 9, trường cho học sinh nghỉ sáng thứ Bảy để ôn bài, em nào cần thì lên thư viện. Nhà trường mong các em tự sắp xếp thời gian.
 **Sửa:** Mỗi thứ giữ một tên quen suốt bài. Muốn đỡ lặp thì dùng "các em", "việc này", hoặc bỏ chủ ngữ khi câu vẫn rõ. Trả cụm về cách người Việt vẫn nói, nhưng chỉ thay khi chữ mới rõ hơn cho người đọc. Đổi cách gọi có lý do thì giữ, ví dụ tên đầy đủ ở lần đầu, tên tắt ở các lần sau.
+
+## N. Văn xuôi dài: khung kể chuyện và bàn luận của mô hình
+
+Bài tâm sự, bài bình luận, bài kể chuyện do mô hình đời mới viết có thể không còn Markdown, emoji hay câu sáo nào, mà vẫn đi theo một khung quen. Đo trên bài báo người viết trước 11/2022, mỗi chi tiết dưới đây hiếm khi có, còn bài máy viết thì thường dính hai ba chi tiết một lúc.
+
+### 68. Nhân vật dựng sẵn, mở bài dựng vẻ êm ấm, câu chẻ và chữ tóm ý
+**Dấu hiệu:** tuổi, số năm viết bằng chữ ("Tôi năm nay ba mươi hai tuổi, làm kế toán cho một công ty"); mở bài dựng vẻ ngoài êm ấm để chuẩn bị cú lật ("Nhìn từ ngoài vào, ai cũng bảo... không rượu chè, không cờ bạc", rồi "Vậy mà"); câu nói về chính việc viết ("đến lúc ngồi viết những dòng này"); câu chẻ "Điều khiến tôi... nhất là", "vấn đề nằm ở"; danh từ tóm ý kèm "ấy" mở câu ("Câu hỏi ấy", "Cách diễn ấy"); chữ ưa dùng "cái giá", "thước đo", "thay vì chỉ", "có thể bắt đầu từ"; cử chỉ dàn cảnh "anh im lặng một lúc rồi nói".
+**Vấn đề:** Từng câu đều đúng, nhưng cả bài giống mọi bài máy viết khác cùng đề. Người đọc báo quen thư thật, vốn kể thẳng chuyện, viết số bằng chữ số và ít khi gọt câu cho có nhịp.
+**Trước:**
+> Tôi năm nay ba mươi hai tuổi, làm kế toán ở Long Biên. Nhìn từ ngoài vào, ai cũng bảo gia đình tôi êm ấm: chồng không rượu chè, không cờ bạc. Vậy mà đến lúc ngồi viết những dòng này, tôi vẫn chưa biết nên tiếp tục hay dừng lại. Điều khiến tôi đau lòng nhất không phải là số tiền. Câu hỏi ấy cứ lởn vởn mỗi đêm.
+**Sau:**
+> Tôi 32 tuổi, làm kế toán ở Long Biên. Chồng tôi không rượu chè, cờ bạc, người quen ai cũng bảo tôi sướng. Thế mà giờ tôi không biết có nên sống tiếp với anh không. Tôi buồn vì anh giấu chứ không phải vì mất tiền, đêm nào cũng nghĩ mãi chuyện đó.
+**Sửa:** Viết số tuổi, số năm, số tiền bằng chữ số như người dùng viết. Kể sự việc trước, bỏ câu dựng vẻ ngoài để chuẩn bị cú lật và câu nói về việc ngồi viết. Câu chẻ "Điều khiến tôi... nhất là" thì nói thẳng ra. Danh từ tóm ý kèm "ấy" thì thay bằng "chuyện đó", "việc này" hoặc bỏ. `scan.py` báo nhóm "khuôn văn xuôi của mô hình" khi một bài có từ hai chi tiết trở lên. Một chi tiết đứng riêng thì chưa phải lỗi: người viết thật cũng có lúc viết "ba mươi tuổi" hay "những dòng này".
 
 ## Giữ lại
 

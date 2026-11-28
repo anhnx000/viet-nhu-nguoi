@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.21.0 (2026-11-29)
+
+Bộ kiểm tra bắt được văn xuôi trơn của mô hình đời mới, không chỉ định dạng; skill gỡ khung kể chuyện khi sửa bài máy viết.
+
+- Thu dữ liệu. Opus, Sonnet, Haiku 5.5 và GPT-6.2 viết 80 đề bài thường gặp không bật skill, thêm 180 bài văn xuôi viết theo tiêu đề bài báo. Bên người viết: 686 bài tâm sự, góc nhìn, ý kiến độc giả trên VnExpress đăng trước 11/2022, lấy link qua Wayback Machine, chỉ đo ở máy. Mẫu văn AI chỉ lấy từ mô hình đời mới, không dùng bộ dữ liệu cũ (GPT-4o mini, Sailor2).
+- Bản 2.20.0 chấm bài văn xuôi trơn của Sonnet và GPT khoảng 1 điểm, ngang bài người viết: điểm chủ yếu đến từ in đậm, emoji, gạch ngang.
+- `scan.py` có kiểm cả bài mới, "khuôn văn xuôi của mô hình": 13 chi tiết như tuổi viết bằng chữ ("ba mươi hai tuổi"), "nhìn từ ngoài vào, ai cũng bảo", "không rượu chè, không cờ bạc", "viết những dòng này", "điều khiến tôi", danh từ tóm ý kèm "ấy" mở câu ("câu hỏi ấy"), "nằm ở", "cái giá", "thước đo", "thay vì chỉ", "có thể bắt đầu từ", "im lặng một lúc rồi". Một chi tiết không tính. Từ hai chi tiết khác nhau: 8 điểm, mỗi chi tiết thêm 3, tối đa 14. Trên 180 bài dùng để chỉnh, bài có từ hai chi tiết: Opus 50%, Sonnet 30%, GPT 25%, người viết 0/686. Bản đầu báo nhầm 3/686 bài người ("những lúc ấy", "điều duy nhất là"); bỏ "lúc", "hôm", "duy nhất" thì còn 1/686, bài đó 9 điểm.
+- Đo trên bộ không dùng khi chỉnh, tỉ lệ bài từ 10 điểm: 15 bài Opus từ 13% lên 33%, 15 bài Sonnet từ 0% lên 20%, 12 bài GPT từ 0% lên 8%, 14 bài Opus đã qua skill 2.20.0 sửa từ 0% lên 21%. Bài người viết giữ 1%. `tests/fixtures`: sáu bài người viết giữ 1,3 điểm, 16 bài Opus giữ 16,5.
+- Mục 68 mới, nhóm N "Văn xuôi dài: khung kể chuyện và bàn luận của mô hình". `references/edit.md`: sửa văn xuôi máy viết thì gỡ cả khung ở mục 68, không chỉ thay chữ.
+- Hai đề mới, chạy bản 2.20.0 trước. `viet-tam-su-du-chuyen` qua 3/3 ở bản cũ nên chỉ giữ làm chốt chặn. `sua-tam-su-khuon-ai` từ 0/3 lên 3/3: bản cũ giữ "ba mươi hai tuổi" cả ba lượt. Chạy lại cả bộ một lượt trên bản mới: 84/84 đề qua (đề viết tâm sự bỏ "Nam Định" khỏi phần phải giữ, vì một lượt chủ động bỏ tên bệnh viện cho người quen khỏi nhận ra và có ghi chú lý do). 14 đề để riêng qua 11: ghi chú phát hành có emoji đầu dòng (bản cũ chấm cùng 28 điểm), ghi chú chỉ ra quãng 1-3/1/2027 chưa có cách chấm công, slide có số tính ngược từ dữ kiện. Ba chỗ trượt không dính phần đổi ở bản này. Bộ đề lên 84.
+- Trên 12 bài tâm sự Opus viết mới: bài dính từ hai khuôn từ 4/12 xuống 1/12 khi skill cũ sửa, 0/12 khi skill mới sửa. Ba mô hình chấm mù vẫn nhận ra cả 12/12 bài đã sửa ở cả hai bản, qua cấu trúc truyện (chi tiết cài như truyện ngắn, liệt kê cân đối, câu bản lề). Skill không nhắm qua phần mềm kiểm tra AI; phần cấu trúc này để cho vòng sau.
+- Chọn người chấm: ba bộ đoạn mù có đáp án (252 đoạn), Opus 5.5 đúng 251, Sonnet 250, GPT-6.2 248, Haiku 160. Ba mô hình lớn chênh nhau trong sai số. Kết quả và cách dựng đề ở `evals/README.md`.
+- `evals/run.py --de <file>` chạy bộ đề tự soạn, dùng để thu văn mô hình viết có và không bật skill.
+
 ## 2.20.0 (2026-11-27)
 
 Nhắn sếp, anh chị thì không gõ tắt chữ Việt; quy tắc xưng hô lưu vào memory thành bảng theo vai.

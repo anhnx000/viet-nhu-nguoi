@@ -946,5 +946,29 @@ class BriefCheck(unittest.TestCase):
         self.assertEqual(check_facts.added(brief, draft), ([], False))
 
 
+class StoryTells(unittest.TestCase):
+    """Khuôn văn xuôi dài của mô hình: một khuôn chưa tính, từ hai khuôn khác nhau mới báo."""
+
+    AI = ("Tôi năm nay ba mươi hai tuổi, làm kế toán cho một công ty ở Hà Nội. Nhìn từ ngoài vào, ai cũng bảo "
+          "gia đình tôi êm ấm: chồng không rượu chè, không cờ bạc, đi làm về là ở nhà.\n\n"
+          "Vậy mà tôi ngồi viết những dòng này lúc ba giờ sáng. Điều khiến tôi mệt nhất không phải là tiền.\n")
+    HUMAN = ("Tôi 32 tuổi, làm kế toán ở Hà Nội. Chồng tôi hiền, chịu khó, nhưng hễ nói chuyện tiền nong là gắt.\n\n"
+             "Những lúc ấy tôi chỉ muốn bế con về ngoại. Điều duy nhất là tôi chưa biết nói với bố mẹ sao.\n")
+
+    def test_flags_two_or_more_tells(self):
+        hits, _ = scan.scan(self.AI)
+        found = hits["khuôn văn xuôi của mô hình"][0][1]
+        for tell in ("tuổi viết bằng chữ", "nhìn từ ngoài vào", "không rượu chè", "viết những dòng này",
+                     "điều khiến tôi"):
+            self.assertIn(tell, found)
+        self.assertGreaterEqual(scan.score(self.AI, hits)["score"], 10)
+
+    def test_single_tell_is_not_flagged(self):
+        self.assertNotIn("khuôn văn xuôi của mô hình", groups("Tôi viết những dòng này khi con đã ngủ.\n"))
+
+    def test_ordinary_narrative_is_not_flagged(self):
+        self.assertNotIn("khuôn văn xuôi của mô hình", groups(self.HUMAN))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,17 +1,18 @@
 # Bộ đề thử skill
 
-`scenarios.json` có 82 tình huống thường gặp, dùng khi chỉnh skill. `held-out.json` có 14 đề để riêng, chỉ chạy trên bản đã chốt. Mỗi đề có `tin_nhan` là lời người dùng, `tep` (nếu có) là file đầu vào, `mong_doi` là điều người đọc cần thấy trong câu trả lời, `kiem` là phần script đếm được. `trigger.json` có 41 lời nhờ để thử skill có tự bật đúng lúc không, `trigger-held-out.json` có 32 lời nhờ để riêng cho phần này. File trong `inputs/` là văn viết ra để thử, tên người và số liệu đều bịa.
+`scenarios.json` có 84 tình huống thường gặp, dùng khi chỉnh skill. `held-out.json` có 14 đề để riêng, chỉ chạy trên bản đã chốt. Mỗi đề có `tin_nhan` là lời người dùng, `tep` (nếu có) là file đầu vào, `mong_doi` là điều người đọc cần thấy trong câu trả lời, `kiem` là phần script đếm được. `trigger.json` có 41 lời nhờ để thử skill có tự bật đúng lúc không, `trigger-held-out.json` có 32 lời nhờ để riêng cho phần này. File trong `inputs/` là văn viết ra để thử, tên người và số liệu đều bịa.
 
 ## Chạy
 
 ```bash
-python3 -I evals/run.py evals/results/<bản> --runs 3            # 82 đề, mỗi đề 3 lượt
+python3 -I evals/run.py evals/results/<bản> --runs 3            # 84 đề, mỗi đề 3 lượt
 python3 -I evals/run.py evals/results/<bản>-held-out --held-out --runs 3
 python3 -I evals/run.py evals/results/<bản>-khong-skill --khong-skill   # cùng đề, không bật skill
 python3 -I evals/run.py evals/results/trigger-<bản> --trigger --runs 3   # skill có tự bật đúng lúc không
 python3 -I evals/run.py evals/results/<bản>-codex --kieu-codex           # nạp skill theo cách của Codex
 python3 -I evals/run.py evals/results/<bản>-codex-that --codex            # chạy thật trên Codex CLI
 python3 -I evals/run.py evals/results/<bản>-sonnet --model sonnet --skill-dir <thư mục>   # thử một bản skill khác, ví dụ bản dịch
+python3 -I evals/run.py evals/results/<tên> --de <file.json>      # chạy bộ đề tự soạn, danh sách {id, tin_nhan, tep}
 ```
 
 `run.py` gọi `claude -p` cho từng đề trong một thư mục tạm ngoài repo. Thư mục đó chỉ có bản sao skill và file đầu vào. Lệnh chỉ nạp cài đặt của thư mục ấy, không nạp MCP, nên skill cá nhân và plugin đã cài trên máy không lẫn vào. Mỗi lượt ghi lại danh sách skill, plugin đã nạp để kiểm. Trợ lý được đọc file, chạy ba script của skill và ghi file nháp vào `/tmp`, không ghi được vào file đầu vào. Mặc định dùng Opus mức medium. Lệnh chạy lại sẽ bỏ qua đề đã có câu trả lời, nên hết hạn mức giữa chừng thì chạy lại đúng lệnh cũ. Kết quả thô nằm trong `evals/results/` (đã có trong `.gitignore`).
@@ -125,6 +126,48 @@ Không bật skill, Sonnet 5.5 qua 36/63 đề chính và 2/13 đề để riên
 Không chênh lệch nào vượt sai số (kiểm định dấu, p từ 0,2 trở lên). Bản tiếng Anh có 3 câu trả lời quay sang nói tiếng Anh với người dùng, kiểu "I'll draft the ready-to-use PR description now"; bản tiếng Việt có 1. Cả bốn đều trên Sonnet 5.
 
 Skill vì vậy giữ tiếng Việt. Bản dịch không giúp Sonnet làm tốt hơn, có thêm nó chỉ thêm một bản phải sửa cho khớp. Gemini chưa được thử.
+
+## Kết quả bản 2.21.0
+
+Tìm dấu hiệu trong văn xuôi trơn của mô hình đời mới, so với văn người viết đăng báo trước 11/2022.
+
+Cách làm. Opus, Sonnet, Haiku 5.5 và GPT-6.2 viết 48 đề bài thường gặp (status, phát biểu, tin tuyển dụng, truyện...) và 32 đề có đủ dữ kiện, không bật skill. Bên người viết là 686 bài tâm sự, góc nhìn, ý kiến độc giả trên VnExpress, đăng trước 11/2022, lấy link qua ảnh lưu của Wayback Machine. Bài báo chỉ dùng để đo ở máy, không chép vào repo. Bên máy viết thêm 180 bài theo đúng tiêu đề các bài báo đó, văn xuôi, không Markdown.
+
+`scan.py` bản 2.20.0 chấm bài văn xuôi trơn của Sonnet và GPT trung bình khoảng 1 điểm, ngang bài người viết (1,1-3,2). Phần lớn điểm của bản cũ đến từ định dạng: in đậm, emoji, gạch ngang. So cụm chữ trên 180 bài máy và 686 bài người thì thấy 13 chi tiết văn máy hay dùng, văn người hiếm khi có (mục 68). Bài có từ hai chi tiết khác nhau: máy 25-50%, người 0/686.
+
+Tỉ lệ bài từ 10 điểm trở lên, đo trên bộ không dùng khi chỉnh:
+
+| | Bản 2.20.0 | Bản 2.21.0 |
+|---|---|---|
+| 686 bài người viết | 1% | 1% |
+| 15 bài Opus, văn xuôi trơn | 13% | 33% |
+| 15 bài Sonnet | 0% | 20% |
+| 12 bài GPT | 0% | 8% |
+| 14 bài Opus viết, đã qua skill 2.20.0 sửa | 0% | 21% |
+
+Hai đề mới, chạy bản 2.20.0 trước, Opus mức medium, ba lượt:
+
+| | Bản 2.20.0 | Bản 2.21.0 |
+|---|---|---|
+| `viet-tam-su-du-chuyen` | 3/3 | |
+| `sua-tam-su-khuon-ai` | 0/3 | 3/3 |
+
+Viết mới từ dữ kiện thì bản cũ đã tự tránh các khuôn này, nên đề chỉ giữ làm chốt chặn. Sửa bài máy viết thì bản cũ giữ "ba mươi hai tuổi" cả ba lượt và một lượt giữ nguyên "Nhìn từ ngoài vào, ai cũng bảo". 24 đề sửa chạy lại một lượt đều qua.
+
+Đo trên 12 bài tâm sự Opus viết mới, không dùng khi chỉnh. Bài dính từ hai khuôn: bản gốc 4/12, skill 2.20.0 sửa còn 1/12, skill 2.21.0 sửa còn 0/12. Nhưng ba mô hình chấm mù (Opus, Sonnet, GPT), mỗi bản trộn với 12 bài người viết, vẫn nhận ra cả 12/12 bài đã sửa ở cả hai bản. Lý do họ nêu nằm ở cấu trúc truyện: chi tiết cài như truyện ngắn (cuốn sổ bìa xanh, cái cổng sơn lại), liệt kê cân đối, câu bản lề trước cú lật. Sửa nhẹ không gỡ được những chỗ này. Lần đầu dựng đề, bản cũ và bản mới sửa từ cùng bài gốc nằm chung một bộ, người chấm thấy đoạn gần trùng nên bắt dễ hơn; số trên là của hai bộ tách riêng.
+
+## Chọn mô hình chấm tiếng Việt
+
+Câu hỏi: mô hình nào đọc tiếng Việt tốt nhất để làm người chấm chính khi tìm dấu hiệu văn AI. Phép thử có đáp án: trộn đoạn người viết (VnExpress trước 11/2022) với đoạn mô hình đời mới viết cùng tiêu đề, chuẩn hóa dấu câu và định dạng, cắt ở cuối câu, rồi cho từng mô hình đoán người hay máy kèm độ tin. Ba bộ, mỗi bộ 84 đoạn, khó dần: 200 chữ có cả bình luận; 120 chữ chỉ tâm sự, bên máy được dặn viết như người thật; 50 chữ, bên máy có cả bài đã qua skill sửa.
+
+| Người chấm | Đúng (252 đoạn) | Brier ở bộ khó nhất |
+|---|---|---|
+| Opus 5.5, mức medium | 251 | 0,034 |
+| Sonnet 5.5 | 250 | 0,041 |
+| GPT-6.2, qua Codex | 248 | 0,082 |
+| Haiku 5.5 | 160 | 0,284 |
+
+Ba mô hình lớn chênh nhau trong sai số, không mô hình nào có lợi khi chấm bài của chính mình. Bản 2.21.0 dùng Opus làm người chấm chính, GPT làm ý kiến thứ hai khi đọc tay. Bộ đề này dễ ở chỗ thư tâm sự thật thường lan man, có lỗi gõ, còn bài máy gọn và dựng cảnh; phép thử chưa có người Việt chấm mù để so.
 
 ## Kết quả bản 2.20.0
 

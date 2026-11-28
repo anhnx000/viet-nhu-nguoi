@@ -2,6 +2,19 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.21.0
+
+The checker now catches plain prose from current models, not just formatting, and the skill strips the storytelling frame when it edits machine-written text.
+
+- Data: Opus, Sonnet and Haiku 5.5 and GPT-6.2 wrote 80 everyday pieces without the skill, plus 180 plain-prose pieces written to the titles of real newspaper letters and columns. The human side is 686 reader letters, columns and opinion pieces from VnExpress published before November 2022, measured locally only. AI samples come from current models only.
+- On 2.20.0, plain prose from Sonnet and GPT scored about 1, the same as human writing: most of the old score came from bold, emoji and dashes.
+- New whole-document check in `scan.py`, "khuôn văn xuôi của mô hình", with 13 tells such as ages spelled out in words, "nhìn từ ngoài vào, ai cũng bảo", "viết những dòng này", "điều khiến tôi", a summary noun plus "ấy" opening a sentence, "cái giá", "thước đo". One tell does not count; two or more different tells add 8 points, 3 more for each extra, up to 14. On the tuning set, two or more tells appear in 25-50% of machine pieces and in 0 of 686 human ones.
+- On sets not used for tuning, the share scoring 10 or more: Opus 13% to 33%, Sonnet 0% to 20%, GPT 0% to 8%, Opus text already edited by 2.20.0 0% to 21%; human writing stays at 1%.
+- New catalogue item 68 (group N), and `references/edit.md` now removes the whole frame when editing machine-written prose. New case `sua-tam-su-khuon-ai`: 0/3 to 3/3; `viet-tam-su-du-chuyen` already passed and stays as a regression case. One run of the full suite on the new version: 84/84; held-out 11/14, the three misses unrelated to this release. The suite has 84 cases.
+- Honest limit: three blind model judges still recognised all 12 freshly edited letters as machine-written, on either version, from story structure (planted details, balanced lists, hinge sentences). The skill does not aim to pass AI detectors.
+- Judge selection on 252 blind excerpts with known answers: Opus 5.5 251 correct, Sonnet 5.5 250, GPT-6.2 248, Haiku 5.5 160.
+- `evals/run.py --de <file>` runs a custom prompt set.
+
 ## 2.20.0
 
 No Vietnamese chat shorthand in messages to a boss or anyone senior, and address rules saved to memory as a table by role.

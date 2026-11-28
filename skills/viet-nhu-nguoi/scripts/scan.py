@@ -573,7 +573,43 @@ def document_checks(text, hits):
         few = sum(1 for c in counts if c <= 3)
         hits.setdefault("đoạn ngắn đều nhau", []).append(
             (first, f"{few}/{len(counts)} đoạn chỉ 1-3 câu, không đoạn nào quá 4 câu"))
+    story_checks(text, hits)
     voice_checks(text, hits)
+
+
+# Khuôn của văn xuôi dài (tâm sự, bình luận, bài kể chuyện) mà mô hình đời mới hay dùng. Đo bản 2.21.0 trên
+# 180 bài Opus, Sonnet, GPT viết theo tiêu đề bài báo (văn xuôi, không Markdown) và 686 bài tâm sự, góc nhìn,
+# ý kiến độc giả đăng VnExpress trước 11/2022. Mỗi khuôn chỉ có ở 5-27% bài máy nên một khuôn chưa nói gì;
+# bài có từ hai khuôn khác nhau: máy 25-50%, người 0/686.
+STORY_TELLS = {
+    "danh từ tóm ý + \"ấy\" mở câu": r"(?:^|[.!?]\s+)(?:những |cái |câu |chuyện |việc |nỗi |cảm giác |sự |khoảnh khắc "
+                                     r"|cách |lời |điều )(?!lúc |hôm |ngày |khi )[^\s.,!?]+(?: [^\s.,!?]+)? ấy\b",
+    "\"điều khiến tôi\"": r"\bđiều (?:khiến|làm) (?:tôi|mình|em|anh|chị|tụi mình|chúng tôi|người ta|ta)\b",
+    "\"điều ... nhất là\"": r"\bđiều (?![^.,\n]{0,30}duy nhất)[^.,\n]{0,30}\bnhất\b[^.,\n]{0,20}\b(?:là|lại là|chính là|vẫn là)\b",
+    "\"... nằm ở\"": r"\b(?:vấn đề|điều|cái khó|chỗ khác|khác biệt|câu trả lời|giá trị|nguyên nhân|gốc rễ|điểm mấu chốt)"
+                     r"[^.,\n]{0,20} nằm ở\b",
+    "\"cái giá\"": r"\bcái giá\b",
+    "\"thước đo\"": r"\bthước đo\b",
+    "\"im lặng một lúc rồi\"": r"(?:im lặng|lặng đi|nhìn tôi|ngồi im) (?:một )?(?:lúc|hồi|lát) (?:lâu )?rồi\b",
+    "\"có thể bắt đầu từ\"": r"\bcó thể bắt đầu (?:từ|bằng)\b",
+    "\"thay vì chỉ\"": r"\bthay vì chỉ\b",
+    "tuổi viết bằng chữ": r"\b(?:hai|ba|bốn|năm|sáu) mươi(?: (?:mốt|hai|ba|bốn|tư|lăm|năm|sáu|bảy|tám|chín))? tuổi\b",
+    "\"viết những dòng này\"": r"\b(?:viết|gõ) (?:những )?dòng (?:này|chữ này)\b",
+    "\"nhìn từ ngoài vào\"": r"\bnhìn (?:từ )?(?:bên )?ngoài(?: vào)?\b|\bngười ngoài nhìn vào\b",
+    "\"không rượu chè, không cờ bạc\"": r"\bkhông (?:rượu chè|cờ bạc|gái gú|thuốc lá)[^.\n]{0,40}\bkhông "
+                                        r"(?:rượu chè|cờ bạc|gái gú|thuốc lá|trai gái|bồ bịch)\b",
+}
+
+
+def story_checks(text, hits):
+    low = "\n".join(s for _, s in prose_lines(text)).lower()
+    found = []
+    for name, rx in STORY_TELLS.items():
+        m = re.search(rx, low, re.MULTILINE)
+        if m:
+            found.append(f"{name}: {m.group(0).strip(' .!?')}")
+    if len(found) >= 2:
+        hits.setdefault("khuôn văn xuôi của mô hình", []).append((1, f"{len(found)} khuôn: " + "; ".join(found)))
 
 
 # Tiếng lóng đang thịnh hoặc vừa hết thịnh. Người thật mỗi tin thường chỉ một chữ, bản giả thì dồn
@@ -754,14 +790,17 @@ DOC_POINTS = {
 # Ba dấu hiệu cả bài này người viết thật cũng hay có (blog xuống dòng liên tục, truyện ngắn câu cụt,
 # bài hướng dẫn xưng "bạn"). Chỉ cộng điểm khi bài còn dính ít nhất một dấu hiệu mạnh.
 WEAK_DOC = ("đoạn ngắn đều nhau", "câu vụn", "đại từ dày")
-STRONG = {g for g, w in WEIGHTS.items() if w == 3} | (set(DOC_POINTS) - set(WEAK_DOC)) | {"tật lặp cả bài"}
-for _g in list(DOC_POINTS) + ["tật lặp cả bài"]:
+STRONG = ({g for g, w in WEIGHTS.items() if w == 3} | (set(DOC_POINTS) - set(WEAK_DOC))
+          | {"tật lặp cả bài", "khuôn văn xuôi của mô hình"})
+for _g in list(DOC_POINTS) + ["tật lặp cả bài", "khuôn văn xuôi của mô hình"]:
     WEIGHTS[_g] = 0
 
 
 def doc_points(hits):
     backed = any(g in hits for g in STRONG)
     points = sum(v for g, v in DOC_POINTS.items() if g in hits and (backed or g not in WEAK_DOC))
+    for _, found in hits.get("khuôn văn xuôi của mô hình", []):  # hai khuôn: 8 điểm, mỗi khuôn thêm 3, tối đa 14
+        points += min(14, 8 + 3 * (int(found.split()[0]) - 2))
     for group in TIC_GROUPS:  # một khuôn lặp 3 lần: 6 điểm, mỗi lần thêm 2 điểm, tối đa 15
         n = len(hits.get(group, []))
         if n >= 3 and "tật lặp cả bài" in hits:

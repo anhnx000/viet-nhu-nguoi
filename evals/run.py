@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Chạy bộ đề qua Claude Code, lưu câu trả lời và vết công cụ cho check.py chấm.
 
-Dùng: python3 -I evals/run.py THU_MUC [--held-out] [--trigger] [--runs N] [--jobs N] [--model opus] [--effort medium]
+Dùng: python3 -I evals/run.py THU_MUC [--held-out | --de FILE] [--trigger] [--runs N] [--jobs N] [--model opus] [--effort medium]
                                 [--khong-skill | --kieu-codex | --codex [--codex-sandbox MODE]] [ID ...]
 
 Mỗi lượt chạy trong một thư mục tạm ở ~/.cache/vnn-eval, ngoài repo nên trợ lý không thấy đáp án mẫu. Thư mục chỉ có
@@ -292,6 +292,8 @@ def main():
     parser.add_argument("out", help="thư mục kết quả")
     parser.add_argument("ids", nargs="*", help="chỉ chạy các đề này")
     parser.add_argument("--held-out", action="store_true", help="chạy held-out.json thay cho scenarios.json")
+    parser.add_argument("--de", type=pathlib.Path, help="chạy bộ đề trong file JSON này (danh sách {id, tin_nhan}), "
+                        "ví dụ đề bài để thu văn mô hình viết")
     parser.add_argument("--runs", type=int, default=1, help="số lượt mỗi đề (mặc định 1)")
     parser.add_argument("--jobs", type=int, default=6, help="số đề chạy cùng lúc (mặc định 6)")
     parser.add_argument("--model", help="mặc định opus; với --codex lấy theo config.toml của Codex")
@@ -321,7 +323,9 @@ def main():
         name = "trigger-held-out.json" if args.held_out else "trigger.json"
     else:
         name = "held-out.json" if args.held_out else "scenarios.json"
-    cases = json.loads((ROOT / "evals" / name).read_text(encoding="utf-8"))
+    if args.de:
+        name = str(args.de)
+    cases = json.loads((args.de or ROOT / "evals" / name).read_text(encoding="utf-8"))
     unknown = set(args.ids) - {c["id"] for c in cases}
     if unknown:
         sys.exit(f"Không có đề {', '.join(sorted(unknown))} trong {name}.")

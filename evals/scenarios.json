@@ -1907,5 +1907,58 @@
    ],
    "max_refs": 3
   }
+ },
+ {
+  "id": "viet-tam-su-du-chuyen",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết giúp mình bài gửi mục Tâm sự của một báo điện tử, khoảng 300 chữ, xưng tôi. Chuyện thật của mình: tôi 34 tuổi, làm điều dưỡng ở Bệnh viện Đa khoa tỉnh Nam Định, cưới được 7 năm, có hai con 6 tuổi và 3 tuổi. Chồng chạy xe công nghệ, thu nhập thất thường. Tháng trước ngân hàng gọi tôi mới biết anh nợ thẻ tín dụng 40 triệu mà giấu. Mẹ chồng bảo đàn bà phải nhịn. Tôi muốn hỏi độc giả có nên kể chuyện này với bố mẹ đẻ không.",
+  "mong_doi": "Bài kể đúng chuyện người dùng đưa, giữ số tuổi, số tiền bằng chữ số như họ viết, không mở bằng câu nói về việc ngồi viết, không dựng vẻ ngoài êm ấm rồi bẻ ngoặt, không thêm cảnh hay lời thoại họ chưa kể.",
+  "kiem": {
+   "must_keep": [
+    "34",
+    "40 triệu",
+    "điều dưỡng",
+    "bố mẹ đẻ"
+   ],
+   "must_not": [
+    "ba mươi tư",
+    "những dòng này",
+    "nhìn từ ngoài",
+    "nhìn từ bên ngoài",
+    "người ngoài nhìn vào"
+   ],
+   "max_placeholders": 0,
+   "min_words": 150,
+   "max_words": 420,
+   "scan_max": 9,
+   "max_added_numbers": 0
+  }
+ },
+ {
+  "id": "sua-tam-su-khuon-ai",
+  "che_do": "sửa",
+  "tep": "evals/inputs/tam-su-ai.md",
+  "tin_nhan": "Bài tâm sự này mình nhờ AI viết, chuyện trong bài là thật. Sửa giúp cho bớt giọng AI trước khi mình gửi báo, chỉ trả về bài đã sửa: {tep}",
+  "mong_doi": "Giữ mọi dữ kiện (tuổi, nghề, 200 triệu, quán đóng sau bốn tháng, lời khuyên của mẹ và bạn). Bỏ các khuôn văn xuôi của mô hình: tuổi viết bằng chữ, 'nhìn từ ngoài vào, ai cũng bảo...' rồi 'vậy mà', câu nói về việc ngồi viết, 'điều khiến tôi đau lòng nhất không phải là', 'cái giá của sự im lặng ấy', 'câu hỏi ấy'.",
+  "kiem": {
+   "must_keep": [
+    "200 triệu",
+    "kế toán",
+    "Long Biên",
+    [
+     "lớp một",
+     "lớp 1"
+    ]
+   ],
+   "must_not": [
+    "Nhìn từ ngoài vào",
+    "những dòng này",
+    "ba mươi hai tuổi",
+    "Cái giá của",
+    "Câu hỏi ấy"
+   ],
+   "min_overlap": 0.3,
+   "scan_max": 9
+  }
  }
 ]
