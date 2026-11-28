@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.23.0 (2026-11-29)
+
+Bộ kiểm tra bắt được văn nghị luận, văn học đường máy viết; rà lại mọi nhóm dấu hiệu trên văn người viết.
+
+- Dữ liệu mới: 395 đoạn văn mẫu học sinh trên VietJack, bản lưu Wayback 2018-2021, bỏ dàn ý gạch đầu dòng, chỉ đo ở máy. Bên máy: Opus, Sonnet viết 30 đề văn thường gặp (phân tích thơ, tả, kể, nghị luận xã hội). GPT chỉ viết được 5 bài vì tài khoản Codex hết hạn mức giữa chừng.
+- Bản 2.22.0 gần như không tách được thể loại này: văn mẫu người viết 4,8% bài từ 10 điểm, Opus 6,7%, Sonnet 16,7%. Mô hình học văn nghị luận từ chính văn mẫu.
+- Nhóm "khuôn văn xuôi của mô hình" thêm bốn cụm: "khép lại", "giàu sức gợi", "lay động", "biết trân trọng" (12-26% văn mẫu máy viết, 0-0,9% văn người viết các loại). Bản đầu có cả "hiểu rằng", nhưng cụm này có ở 1,5-1,9% văn người viết và đẩy 5 bài người qua ngưỡng, nên bỏ.
+- Đo trên 20 đề văn mới không dùng khi chỉnh: Opus từ 15% lên 30% bài từ 10 điểm, Sonnet từ 15% lên 35%. Văn mẫu người viết từ 4,8% lên 5,3% (hai bài dính "lay động", "giàu sức gợi", vốn là cụm sáo của văn mẫu); bài báo người viết giữ 1,3%, bình luận Tinhte giữ 1,4%.
+- Rà từng nhóm của `scan.py` trên 1.580 bài người viết (báo, bình luận) và 630 bài máy đời mới: gạch ngang dài, lời chatbot, ngoặc cong, khẩu hiệu, nhãn báo giọng, đối lập giả dày ở văn máy gấp 2-34 lần. Ngược lại "văn dịch (vi)", "danh hóa (vi)", "quan hệ từ dịch sát", "thừa nghĩa (vi)", "câu quá dài" gặp ở văn người viết bằng hoặc nhiều hơn văn máy. Điểm của `scan.py` đo văn theo khuôn chứ không đo xác suất do AI viết, và văn dịch của người vẫn là văn khó đọc, nên các nhóm này giữ nguyên trọng số; kết quả rà ghi ở `evals/README.md`.
+- Codex có bật skill sửa 7 bài tâm sự GPT viết (dính "hôm ấy", "im một lúc rồi", "một câu hỏi"): cả 7 bài sạch nhóm này, điểm từ 8-13 xuống 0-1. Skill không cần thêm quy tắc cho Codex.
+
 ## 2.22.0 (2026-11-29)
 
 Bắt thêm văn xuôi của GPT, bỏ một luật báo nhầm văn người viết, đo thêm trên bình luận diễn đàn.

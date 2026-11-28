@@ -607,6 +607,11 @@ STORY_TELLS = {
     "\"hình dung một\"": r"\bhình dung (?:một|cảnh)\b",
     "\"một câu hỏi\"": r"\bmột câu hỏi\b",
     "\"ghi vào\"": r"\bghi vào\b",
+    # Văn nghị luận, văn học đường máy viết: 12-26% bài máy, 0-0,9% văn người viết trước 2022
+    "\"khép lại\"": r"\bkhép lại\b",
+    "\"giàu sức gợi\"": r"\bgiàu sức gợi\b",
+    "\"lay động\"": r"\blay động\b",
+    "\"biết trân trọng\"": r"\bbiết trân trọng\b",
     "\"không rượu chè, không cờ bạc\"": r"\bkhông (?:rượu chè|cờ bạc|gái gú|thuốc lá)[^.\n]{0,40}\bkhông "
                                         r"(?:rượu chè|cờ bạc|gái gú|thuốc lá|trai gái|bồ bịch)\b",
 }
@@ -918,6 +923,8 @@ def main():
         slide_checks(deck, index, hits)
         where = slides_mod.labels(index)
     result = score(text, hits, burst=deck is None)
+    if "tật lặp cả bài" not in hits:  # "chứ không" lẻ không tính điểm, khỏi in ra cho đỡ rối
+        hits.pop(CHU_KHONG, None)
     details = personal_details(text) if deck is None and not args.meta else []
     loc = (lambda no: where.get(no, f"dòng {no}")) if deck is not None else (lambda no: f"dòng {no}")
     unit = f"{len(deck)} slide" if deck is not None else f"{total} dòng"

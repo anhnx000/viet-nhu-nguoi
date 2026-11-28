@@ -127,6 +127,33 @@ Không chênh lệch nào vượt sai số (kiểm định dấu, p từ 0,2 tr�
 
 Skill vì vậy giữ tiếng Việt. Bản dịch không giúp Sonnet làm tốt hơn, có thêm nó chỉ thêm một bản phải sửa cho khớp. Gemini chưa được thử.
 
+## Kết quả bản 2.23.0
+
+Văn mẫu học sinh: 395 đoạn VietJack bản lưu 2018-2021 so với văn Opus, Sonnet viết theo đề văn thường gặp.
+
+| Tỉ lệ bài từ 10 điểm | Bản 2.22.0 | Bản 2.23.0 |
+|---|---|---|
+| 395 đoạn văn mẫu người viết | 4,8% | 5,3% |
+| 686 bài báo người viết | 1,3% | 1,3% |
+| 20 bài Opus, đề văn để riêng | 15% | 30% |
+| 20 bài Sonnet, đề văn để riêng | 15% | 35% |
+
+Rà từng nhóm trên 1.580 bài người viết (686 bài báo, bình luận Tinhte bỏ trùng) và 630 bài máy đời mới, tỉ lệ bài có nhóm đó:
+
+| Nhóm | Người | Máy |
+|---|---|---|
+| gạch ngang dài | 0,6% | 21,7% |
+| lời chatbot | 0,5% | 6,0% |
+| ngoặc cong | 0,9% | 8,9% |
+| khẩu hiệu | 1,3% | 4,9% |
+| đối lập giả | 7,3% | 16,7% |
+| từ vựng AI (vi) | 7,2% | 13,3% |
+| văn dịch (vi) | 5,2% | 3,8% |
+| danh hóa (vi) | 8,4% | 5,7% |
+| câu quá dài | 8,9% | 1,1% |
+
+Nhóm cuối bảng không tách được người với máy đời mới, nhưng vẫn là văn khó đọc, nên giữ để báo khi sửa bài.
+
 ## Kết quả bản 2.22.0
 
 Đo thêm trên văn ngắn thường ngày: 818 bình luận Tinhte đăng trước 11/2022 (chỉ giữ bài thuộc đúng thread, bỏ trùng) và 120 bình luận Opus, Sonnet, Haiku, GPT viết theo tiêu đề các thread đó.

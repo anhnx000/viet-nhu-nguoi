@@ -2,6 +2,17 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.23.0
+
+The checker now catches machine-written school essays, and every scanner group was audited against human writing.
+
+- New human data: 395 passages of pre-2022 model essays from VietJack (Wayback copies, outlines removed), measured locally only. Machine side: Opus and Sonnet wrote 30 common essay prompts; GPT stopped after 5 when the Codex workspace ran out of credits.
+- 2.22.0 barely separated this genre (human model essays 4.8% scoring 10 or more, Opus 6.7%, Sonnet 16.7%): the models learned argumentative Vietnamese from those very essays.
+- Four new prose tells: "khép lại", "giàu sức gợi", "lay động", "biết trân trọng" (12-26% of machine essays, 0-0.9% of human text). "hiểu rằng" was tried and dropped: it appears in 1.5-1.9% of human text.
+- On 20 new essay prompts not used for tuning: Opus 15% to 30%, Sonnet 15% to 35%. Human model essays 4.8% to 5.3%, news pieces stay at 1.3%, forum comments at 1.4%.
+- Audit of every scanner group on 1,580 human and 630 current-model pieces: dashes, chatbot phrases, curly quotes, slogans, tone labels and false contrasts are 2-34 times more common in machine text; translationese, nominalisation and over-long sentences are as common or more common in human text. Those stay, since the score measures formulaic writing, not the odds a model wrote it.
+- Codex with the skill cleaned all 7 GPT-written letters of GPT tells (scores 8-13 down to 0-1).
+
 ## 2.22.0
 
 More GPT prose caught, one rule that flagged human writing removed, and a new check on forum comments.

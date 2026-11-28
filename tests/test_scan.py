@@ -986,6 +986,16 @@ class StoryTells(unittest.TestCase):
             self.assertIn(tell, found)
         self.assertNotIn("khuôn văn xuôi của mô hình", groups("Im đi, để tôi nói. Hôm nay tôi về muộn một lúc.\n"))
 
+    def test_school_essay_tells(self):
+        essay = ("Bài thơ khép lại bằng hình ảnh người mẹ, giản dị mà giàu sức gợi. Những câu thơ ấy lay động lòng "
+                 "người đọc và nhắc ta biết trân trọng những gì mình đang có.\n")
+        found = scan.scan(essay)[0]["khuôn văn xuôi của mô hình"][0][1]
+        for tell in ("khép lại", "giàu sức gợi", "lay động", "biết trân trọng"):
+            self.assertIn(tell, found)
+        # "hiểu rằng" có ở 1,5-1,9% văn người viết nên không tính
+        self.assertNotIn("khuôn văn xuôi của mô hình",
+                         groups("Lớn lên tôi mới hiểu rằng mẹ thương mình theo cách riêng. Bài thơ khép lại ở đó.\n"))
+
 
 if __name__ == "__main__":
     unittest.main()
