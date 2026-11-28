@@ -2,6 +2,17 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.22.0
+
+More GPT prose caught, one rule that flagged human writing removed, and a new check on forum comments.
+
+- New human data: Tinhte forum comments published before November 2022, keeping only posts from the thread itself. The first crawl mixed in sidebar posts repeated on every page (one appeared almost 300 times and may postdate 2022), so it was discarded and redone. Machine side: 120 comments by Opus, Sonnet, Haiku and GPT written to the same thread titles.
+- `scan.py` adds six tells that almost only GPT uses ("hôm ấy", "đối chiếu", "tôi hiểu vì sao", "hình dung một", "một câu hỏi", "ghi vào": 10-23% of GPT pieces, 0-0.4% of human ones). Held-out GPT prose scoring 10 or more: 8% to 50%; Opus 33% to 40%, Sonnet 20% to 27%; human news pieces stay at 1%.
+- "X chứ không Y" no longer counts as a false contrast on its own: it appears in 17% of human news pieces and only 2-7% of machine ones. It still counts toward a repeated-contrast tic when a piece has three or more contrasts. Catalogue item 1 drops it from the list of signs.
+- On 818 human Tinhte comments, the share scoring 10 or more falls from 2.2% to 1.3%.
+- Blind test on short comments: Opus picked 80 of 80, GPT 78 of 80, even when the machine was told to write like a person. Human comments carry typos, shorthand, lowercase starts and no final punctuation; machine ones are clean, cover every step and end by asking the poster a question. These are missing human traces rather than machine signs, so they are not scanner rules.
+- Two regression cases (`sua-review-chu-khong`, `viet-binh-luan-dien-dan`) that 2.21.0 already passed. The suite has 86 cases.
+
 ## 2.21.0
 
 The checker now catches plain prose from current models, not just formatting, and the skill strips the storytelling frame when it edits machine-written text.

@@ -1,0 +1,1 @@
+Theo mình thì mua được bác ạ. Mình dùng T480 được 3 năm rồi, con i5 8350U, RAM nâng lên 16GB, chạy VS Code với Docker ổn. Bản lề giờ vẫn chắc, còn pin zin thì chỉ được tầm 2 tiếng. Mình mua 7 triệu ở Hà Nội hồi 2023, bác lấy đó tham khảo giá nhé.

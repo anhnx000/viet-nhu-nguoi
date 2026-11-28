@@ -1,11 +1,11 @@
 # Bộ đề thử skill
 
-`scenarios.json` có 84 tình huống thường gặp, dùng khi chỉnh skill. `held-out.json` có 14 đề để riêng, chỉ chạy trên bản đã chốt. Mỗi đề có `tin_nhan` là lời người dùng, `tep` (nếu có) là file đầu vào, `mong_doi` là điều người đọc cần thấy trong câu trả lời, `kiem` là phần script đếm được. `trigger.json` có 41 lời nhờ để thử skill có tự bật đúng lúc không, `trigger-held-out.json` có 32 lời nhờ để riêng cho phần này. File trong `inputs/` là văn viết ra để thử, tên người và số liệu đều bịa.
+`scenarios.json` có 86 tình huống thường gặp, dùng khi chỉnh skill. `held-out.json` có 14 đề để riêng, chỉ chạy trên bản đã chốt. Mỗi đề có `tin_nhan` là lời người dùng, `tep` (nếu có) là file đầu vào, `mong_doi` là điều người đọc cần thấy trong câu trả lời, `kiem` là phần script đếm được. `trigger.json` có 41 lời nhờ để thử skill có tự bật đúng lúc không, `trigger-held-out.json` có 32 lời nhờ để riêng cho phần này. File trong `inputs/` là văn viết ra để thử, tên người và số liệu đều bịa.
 
 ## Chạy
 
 ```bash
-python3 -I evals/run.py evals/results/<bản> --runs 3            # 84 đề, mỗi đề 3 lượt
+python3 -I evals/run.py evals/results/<bản> --runs 3            # 86 đề, mỗi đề 3 lượt
 python3 -I evals/run.py evals/results/<bản>-held-out --held-out --runs 3
 python3 -I evals/run.py evals/results/<bản>-khong-skill --khong-skill   # cùng đề, không bật skill
 python3 -I evals/run.py evals/results/trigger-<bản> --trigger --runs 3   # skill có tự bật đúng lúc không
@@ -31,7 +31,7 @@ Sau phần tự động, đọc tay từng câu trả lời theo `mong_doi`, xem
 
 ## Đáp án mẫu
 
-Mỗi đề có một đáp án mẫu trong `dap-an/<id>.md`, phải qua `check.py`. `tests/test_package.py` kiểm điều này, và kiểm thêm chiều ngược lại: câu trả lời rỗng phải trượt mọi đề, chép nguyên file đầu vào phải trượt mọi đề có file (trừ ba đề mà bản gốc vốn đã tự nhiên). Sửa `kiem` mà đáp án mẫu trượt thì xem lại điều kiện trước khi sửa đáp án.
+Mỗi đề có một đáp án mẫu trong `dap-an/<id>.md`, phải qua `check.py`. `tests/test_package.py` kiểm điều này, và kiểm thêm chiều ngược lại: câu trả lời rỗng phải trượt mọi đề, chép nguyên file đầu vào phải trượt mọi đề có file (trừ bốn đề mà bản gốc vốn đã tự nhiên). Sửa `kiem` mà đáp án mẫu trượt thì xem lại điều kiện trước khi sửa đáp án.
 
 ## Đề để riêng
 
@@ -126,6 +126,19 @@ Không bật skill, Sonnet 5.5 qua 36/63 đề chính và 2/13 đề để riên
 Không chênh lệch nào vượt sai số (kiểm định dấu, p từ 0,2 trở lên). Bản tiếng Anh có 3 câu trả lời quay sang nói tiếng Anh với người dùng, kiểu "I'll draft the ready-to-use PR description now"; bản tiếng Việt có 1. Cả bốn đều trên Sonnet 5.
 
 Skill vì vậy giữ tiếng Việt. Bản dịch không giúp Sonnet làm tốt hơn, có thêm nó chỉ thêm một bản phải sửa cho khớp. Gemini chưa được thử.
+
+## Kết quả bản 2.22.0
+
+Đo thêm trên văn ngắn thường ngày: 818 bình luận Tinhte đăng trước 11/2022 (chỉ giữ bài thuộc đúng thread, bỏ trùng) và 120 bình luận Opus, Sonnet, Haiku, GPT viết theo tiêu đề các thread đó.
+
+| Tỉ lệ bài từ 10 điểm | Bản 2.20.0 | Bản 2.21.0 | Bản 2.22.0 |
+|---|---|---|---|
+| 818 bình luận người viết | 2,2% | 2,2% | 1,3% |
+| 686 bài báo người viết | 1,5% | 1,5% | 1,3% |
+| 120 bình luận máy viết | 5,0% | 5,0% | 0,8% |
+| 42 bài văn xuôi máy viết, để riêng | 21% | 21% | 38% |
+
+Bình luận máy viết gần như không còn bị bắt, vì phần lớn chỗ bị bắt trước đây là "chứ không", cụm người viết dùng còn nhiều hơn. `scan.py` vì vậy không đo được văn ngắn kiểu bình luận. Người chấm thì vẫn tách được: Opus đúng 80/80, GPT 78/80 trên 40 bình luận người trộn 40 bình luận máy đã dặn viết như người. Dấu hiệu họ nêu chủ yếu là thiếu dấu vết người (lỗi gõ, viết tắt, viết thường đầu câu, không dấu câu cuối) và bình luận đủ ý theo từng bước, kết bằng câu hỏi lại chủ thớt. Skill viết bình luận từ trải nghiệm thật thì không mắc hai lỗi sau (`viet-binh-luan-dien-dan`, 3/3 ở bản 2.21.0).
 
 ## Kết quả bản 2.21.0
 

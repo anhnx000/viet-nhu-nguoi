@@ -68,8 +68,11 @@ PATTERNS = {
         r"(^\W*|[.!?]\s+)(to be (honest|fair|clear)|let'?s be (honest|real|clear)|honestly|frankly|"
         r"simply put|put simply|long story short)\s*[,:]",
     ],
+    # "X chứ không Y" có ở 17% bài báo người viết trước 11/2022, nhiều hơn bài máy viết (2-7%), nên đứng riêng
+    # thì không tính điểm; chỉ đếm vào "tật lặp cả bài" khi cả bài có từ ba câu đối lập.
+    "\"chứ không\" (chỉ tính khi lặp)": [r"chứ không(?! thì)\b"],
     "đối lập giả": [
-        r"không (chỉ|đơn thuần|phải)\b.{0,80}?\bmà (còn|là)", r"chứ không(?! thì)\b",
+        r"không (chỉ|đơn thuần|phải)\b.{0,80}?\bmà (còn|là)",
         # "Câu hỏi không còn là X mà là Y"; "giá trị không nằm ở X, mà nằm ở Y"; "Không phải vì X." mở câu
         r"không (còn |chỉ )?(là|ở|nằm ở)\b[^.!?\n]{1,90}?\bmà (là|ở|nằm ở)\b",
         r"(^\W*|[.!?…]\s+)không phải (vì|để)\b[^.!?\n]{1,80}[.!?]",
@@ -414,6 +417,7 @@ def sentence_checks(prose, no, hits):
 
 
 TIC_GROUPS = ("đối lập giả", "nhãn báo giọng", "diễn giải lại", "ví von dắt tay")
+CHU_KHONG = "\"chứ không\" (chỉ tính khi lặp)"
 CLOSING_LABEL = re.compile(r"^(kết|kết luận|lời kết|kết bài|tóm lại|tổng kết|lời cuối)$")
 HASHTAG = re.compile(r"(?:^|\s)#[^\W\d_]\w+")
 LIST_ITEM = re.compile(r"^\s*([-*+>|]|\d+[.)])\s?")
@@ -477,9 +481,9 @@ def is_caps_heading(s):
 def document_checks(text, hits):
     """Dấu hiệu chỉ thấy khi nhìn cả bài, sau khi từng câu đã sạch."""
     for group in TIC_GROUPS:
-        n = len(hits.get(group, []))
-        if n >= 3:
-            hits.setdefault("tật lặp cả bài", []).append((hits[group][0][0], f"{group} x{n}"))
+        found = hits.get(group, []) + (hits.get(CHU_KHONG, []) if group == "đối lập giả" else [])
+        if len(found) >= 3:
+            hits.setdefault("tật lặp cả bài", []).append((min(found)[0], f"{group} x{len(found)}"))
     if len(hits.get("emoji đầu dòng", [])) >= 3:
         hits.setdefault("chia mục bằng emoji", []).append(
             (hits["emoji đầu dòng"][0][0], f"{len(hits['emoji đầu dòng'])} dòng mở bằng emoji"))
@@ -590,12 +594,19 @@ STORY_TELLS = {
                      r"[^.,\n]{0,20} nằm ở\b",
     "\"cái giá\"": r"\bcái giá\b",
     "\"thước đo\"": r"\bthước đo\b",
-    "\"im lặng một lúc rồi\"": r"(?:im lặng|lặng đi|nhìn tôi|ngồi im) (?:một )?(?:lúc|hồi|lát) (?:lâu )?rồi\b",
+    "\"im lặng một lúc rồi\"": r"(?:\bim(?: lặng)?(?: đi)?|lặng đi|nhìn tôi|ngồi im) (?:một )?(?:lúc|hồi|lát) (?:lâu )?rồi\b",
     "\"có thể bắt đầu từ\"": r"\bcó thể bắt đầu (?:từ|bằng)\b",
     "\"thay vì chỉ\"": r"\bthay vì chỉ\b",
     "tuổi viết bằng chữ": r"\b(?:hai|ba|bốn|năm|sáu) mươi(?: (?:mốt|hai|ba|bốn|tư|lăm|năm|sáu|bảy|tám|chín))? tuổi\b",
     "\"viết những dòng này\"": r"\b(?:viết|gõ) (?:những )?dòng (?:này|chữ này)\b",
     "\"nhìn từ ngoài vào\"": r"\bnhìn (?:từ )?(?:bên )?ngoài(?: vào)?\b|\bngười ngoài nhìn vào\b",
+    # Sáu khuôn dưới đây gần như chỉ GPT dùng: 10-23% bài GPT, 0-0,4% bài người
+    "\"hôm ấy\"": r"\bhôm ấy\b",
+    "\"đối chiếu\"": r"\bđối chiếu\b",
+    "\"tôi hiểu vì sao\"": r"\b(?:tôi|mình|em) (?:hiểu|biết) vì sao\b",
+    "\"hình dung một\"": r"\bhình dung (?:một|cảnh)\b",
+    "\"một câu hỏi\"": r"\bmột câu hỏi\b",
+    "\"ghi vào\"": r"\bghi vào\b",
     "\"không rượu chè, không cờ bạc\"": r"\bkhông (?:rượu chè|cờ bạc|gái gú|thuốc lá)[^.\n]{0,40}\bkhông "
                                         r"(?:rượu chè|cờ bạc|gái gú|thuốc lá|trai gái|bồ bịch)\b",
 }
@@ -792,7 +803,7 @@ DOC_POINTS = {
 WEAK_DOC = ("đoạn ngắn đều nhau", "câu vụn", "đại từ dày")
 STRONG = ({g for g, w in WEIGHTS.items() if w == 3} | (set(DOC_POINTS) - set(WEAK_DOC))
           | {"tật lặp cả bài", "khuôn văn xuôi của mô hình"})
-for _g in list(DOC_POINTS) + ["tật lặp cả bài", "khuôn văn xuôi của mô hình"]:
+for _g in list(DOC_POINTS) + ["tật lặp cả bài", "khuôn văn xuôi của mô hình", CHU_KHONG]:
     WEIGHTS[_g] = 0
 
 
@@ -802,7 +813,7 @@ def doc_points(hits):
     for _, found in hits.get("khuôn văn xuôi của mô hình", []):  # hai khuôn: 8 điểm, mỗi khuôn thêm 3, tối đa 14
         points += min(14, 8 + 3 * (int(found.split()[0]) - 2))
     for group in TIC_GROUPS:  # một khuôn lặp 3 lần: 6 điểm, mỗi lần thêm 2 điểm, tối đa 15
-        n = len(hits.get(group, []))
+        n = len(hits.get(group, [])) + (len(hits.get(CHU_KHONG, [])) if group == "đối lập giả" else 0)
         if n >= 3 and "tật lặp cả bài" in hits:
             points += min(15, 6 + 2 * (n - 3))
     return points

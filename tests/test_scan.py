@@ -667,9 +667,18 @@ class WholeDocument(unittest.TestCase):
     def test_contrast_variants(self):
         for text in ("Mình không cần bạn giỏi kernel. Mình cần bạn chịu đọc log.",
                      "Con số đó không nói Linux dở. Nó nói một điều khác.",
-                     "Việt Nam không đi theo lối mua chip, mà bắt đầu từ thiết kế.",
-                     "Driver nằm ở user space chứ không nhét vào kernel."):
+                     "Việt Nam không đi theo lối mua chip, mà bắt đầu từ thiết kế."):
             self.assertIn("đối lập giả", groups(text), text)
+
+    def test_chu_khong_counts_only_when_repeated(self):
+        # "chứ không" có ở 17% bài báo người viết, nhiều hơn bài máy viết: một câu thì không tính điểm
+        one = "Máy mình là 6s, lên iOS 10.2 thấy mượt hơn chứ không giật như bản cũ. Pin qua đêm cũng không sụt nữa."
+        hits, _ = scan.scan(one)
+        self.assertNotIn("đối lập giả", hits)
+        self.assertEqual(scan.score(one, hits)["score"], 0)
+        three = ("Driver nằm ở user space chứ không nhét vào kernel. Lỗi nằm ở bộ nhớ chứ không ở CPU. "
+                 "Mình cần người đọc log chứ không cần người giỏi lý thuyết.")
+        self.assertIn("tật lặp cả bài", groups(three))
 
     def test_khong_phai_meaning_need_not(self):
         self.assertNotIn("đối lập giả", groups("Khách tự xem tiến độ, không phải nhắn hỏi như trước."))
@@ -968,6 +977,14 @@ class StoryTells(unittest.TestCase):
 
     def test_ordinary_narrative_is_not_flagged(self):
         self.assertNotIn("khuôn văn xuôi của mô hình", groups(self.HUMAN))
+
+    def test_gpt_tells(self):
+        gpt = ("Hôm ấy tôi về muộn. Vợ tôi im một lúc rồi bảo anh ăn đi. Giờ ngồi nghĩ lại, tôi hiểu vì sao cô ấy "
+               "cứ đối chiếu từng khoản chi trong sổ.\n")
+        found = scan.scan(gpt)[0]["khuôn văn xuôi của mô hình"][0][1]
+        for tell in ("hôm ấy", "im lặng một lúc rồi", "tôi hiểu vì sao", "đối chiếu"):
+            self.assertIn(tell, found)
+        self.assertNotIn("khuôn văn xuôi của mô hình", groups("Im đi, để tôi nói. Hôm nay tôi về muộn một lúc.\n"))
 
 
 if __name__ == "__main__":

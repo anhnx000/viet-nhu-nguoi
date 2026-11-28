@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.22.0 (2026-11-29)
+
+Bắt thêm văn xuôi của GPT, bỏ một luật báo nhầm văn người viết, đo thêm trên bình luận diễn đàn.
+
+- Dữ liệu mới: bình luận Tinhte đăng trước 11/2022, lấy thẳng từ trang thread, chỉ giữ bài thuộc đúng thread và đăng trước 1/11/2022. Lượt tải đầu lẫn bài nổi bật ở thanh bên (một bài lặp gần 300 lần, có thể đăng sau 2022), nên đã bỏ và tải lại. Bên máy: 120 bình luận Opus, Sonnet, Haiku, GPT viết theo tiêu đề các thread đó, một nửa được dặn viết như người thật.
+- `scan.py`, nhóm "khuôn văn xuôi của mô hình" thêm sáu khuôn gần như chỉ GPT dùng: "hôm ấy", "đối chiếu", "tôi hiểu vì sao", "hình dung một", "một câu hỏi", "ghi vào" (10-23% bài GPT, 0-0,4% bài người); "im một lúc rồi" bắt cả khi không có chữ "lặng". Bộ GPT để riêng (12 bài văn xuôi) từ 8% lên 50% bài đạt từ 10 điểm; Opus từ 33% lên 40%, Sonnet từ 20% lên 27%. 686 bài báo người viết giữ 1%.
+- "X chứ không Y" thôi tính là đối lập giả khi đứng riêng: cụm này có ở 17% bài báo người viết, chỉ 2-7% bài máy viết. Giờ cụm này chỉ được đếm vào "tật lặp cả bài" khi cả bài có từ ba câu đối lập. Danh mục mục 1 bỏ "X chứ không phải Y" khỏi danh sách dấu hiệu. Bình luận máy viết bị chấm từ 10 điểm từ 5,0% xuống 0,8%, vì phần lớn chỗ bị bắt trước đây là "chứ không".
+- Đo trên 818 bình luận Tinhte người viết (đã bỏ trùng): bài bị chấm từ 10 điểm từ 2,2% (bản 2.20.0 và 2.21.0) xuống 1,3%.
+- Đề mới `sua-review-chu-khong` (review người dùng tự viết có một câu "chứ không") và `viet-binh-luan-dien-dan` (bình luận trả lời thớt có đủ trải nghiệm riêng). Bản 2.21.0 qua 3/3 cả hai, nên chỉ giữ làm chốt chặn, không thêm chữ vào skill. Bộ đề lên 86.
+- Phép thử mù trên văn ngắn: 40 bình luận người viết trộn 40 bình luận máy viết đã dặn viết như người, Opus đoán đúng 80/80, GPT 78/80. Lý do người chấm nêu: bình luận người có lỗi gõ, viết tắt, viết thường đầu câu, câu dài không ngắt, mã máy cụ thể; bình luận máy chính tả sạch, đủ ý theo từng bước, kết bằng câu hỏi lại chủ thớt. Đo lại: 58% bình luận người không có dấu câu cuối (máy 0-10%), 23% có câu mở bằng chữ thường (máy 0%), 32% có viết tắt (máy 2-8%). Đây là thiếu dấu vết người chứ không phải dấu hiệu máy, nên không đưa vào `scan.py`: người viết cẩn thận sẽ bị bắt oan. Emoji (người 0%, máy 22%) lệch thời đại nên cũng không dùng.
+
 ## 2.21.0 (2026-11-29)
 
 Bộ kiểm tra bắt được văn xuôi trơn của mô hình đời mới, không chỉ định dạng; skill gỡ khung kể chuyện khi sửa bài máy viết.

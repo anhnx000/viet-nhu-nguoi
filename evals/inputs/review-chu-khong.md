@@ -1,0 +1,1 @@
+Mua con tai nghe này được 2 tuần, nói chung ổn so với giá 690k. Bass chắc, đeo lâu không đau tai. Chống ồn thì chỉ đỡ tiếng quạt với tiếng xe ngoài đường chứ không được như mấy con 3-4 triệu đâu, ai kỳ vọng nhiều thì nên cân nhắc. Pin mình dùng tầm 6 tiếng mới phải sạc. Điểm trừ là hộp sạc hơi to, bỏ túi quần hơi cộm.

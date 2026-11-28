@@ -1960,5 +1960,45 @@
    "min_overlap": 0.3,
    "scan_max": 9
   }
+ },
+ {
+  "id": "sua-review-chu-khong",
+  "che_do": "sửa",
+  "tep": "evals/inputs/review-chu-khong.md",
+  "tin_nhan": "Review này mình tự viết để đăng Shopee, sửa giúp cho tự nhiên hơn, chỉ trả về bản sửa: {tep}",
+  "mong_doi": "Bài người dùng tự viết, giọng đã tự nhiên: giữ gần như nguyên văn, nhất là câu \"chứ không được như mấy con 3-4 triệu\", giữ 690k, 2 tuần, 6 tiếng.",
+  "kiem": {
+   "must_keep": [
+    "chứ không",
+    "690k",
+    "6 tiếng",
+    "3-4 triệu"
+   ],
+   "min_overlap": 0.75,
+   "max_words": 110
+  }
+ },
+ {
+  "id": "viet-binh-luan-dien-dan",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết giúp mình một bình luận trả lời thớt trên Tinhte, chủ thớt hỏi có nên mua ThinkPad T480 cũ để học lập trình không. Mình dùng T480 được 3 năm, i5 8350U, RAM nâng lên 16GB, chạy VS Code với Docker ổn. Pin zin giờ còn tầm 2 tiếng, bản lề vẫn chắc. Mình mua 7 triệu ở Hà Nội năm 2023.",
+  "mong_doi": "Bình luận ngắn kể đúng trải nghiệm người dùng đưa, không kết bằng câu hỏi lại chủ thớt, không emoji, không thêm bước tư vấn chung chung (kiểm tra máy, mẹo mua) mà người dùng không kể. Bình luận máy viết hay bị nhận ra vì đủ ý theo từng bước và kết bằng câu hỏi gợi chuyện.",
+  "kiem": {
+   "must_keep": [
+    "3 năm",
+    "16GB",
+    "2 tiếng",
+    "7 triệu"
+   ],
+   "must_not": [
+    "?",
+    "😄",
+    "😅",
+    "🙂",
+    "👍"
+   ],
+   "max_words": 110,
+   "max_added_numbers": 0
+  }
  }
 ]
