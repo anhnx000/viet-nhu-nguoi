@@ -480,9 +480,12 @@ def is_caps_heading(s):
 
 def document_checks(text, hits):
     """Dấu hiệu chỉ thấy khi nhìn cả bài, sau khi từng câu đã sạch."""
+    words = max(len(prose_only(text).split()), 1)
     for group in TIC_GROUPS:
         found = hits.get(group, []) + (hits.get(CHU_KHONG, []) if group == "đối lập giả" else [])
-        if len(found) >= 3:
+        # Bài dài vài nghìn chữ thì ba câu cùng khuôn là chuyện thường: bài Wikipedia chọn lọc (trung bình 9.600 chữ)
+        # chỉ 0,4 câu đối lập trên 1.000 chữ, bài máy viết bị bắt thì từ 1,9 câu trở lên.
+        if len(found) >= 3 and len(found) * 1000 / words >= 1.5:
             hits.setdefault("tật lặp cả bài", []).append((min(found)[0], f"{group} x{len(found)}"))
     if len(hits.get("emoji đầu dòng", [])) >= 3:
         hits.setdefault("chia mục bằng emoji", []).append(
@@ -612,6 +615,9 @@ STORY_TELLS = {
     "\"giàu sức gợi\"": r"\bgiàu sức gợi\b",
     "\"lay động\"": r"\blay động\b",
     "\"biết trân trọng\"": r"\bbiết trân trọng\b",
+    # Bài giới thiệu kiểu bách khoa máy viết: 10-13% bài máy, 0-0,3% văn người viết
+    "\"điều làm nên\"": r"\bđiều làm nên\b",
+    "\"dẫu vậy\" mở câu": r"(?:^|[.!?]\s+)dẫu vậy\b",
     "\"không rượu chè, không cờ bạc\"": r"\bkhông (?:rượu chè|cờ bạc|gái gú|thuốc lá)[^.\n]{0,40}\bkhông "
                                         r"(?:rượu chè|cờ bạc|gái gú|thuốc lá|trai gái|bồ bịch)\b",
 }
@@ -624,7 +630,9 @@ def story_checks(text, hits):
         m = re.search(rx, low, re.MULTILINE)
         if m:
             found.append(f"{name}: {m.group(0).strip(' .!?')}")
-    if len(found) >= 2:
+    # Bài dài thì dễ vô tình dính hai chi tiết: quá 2.500 chữ, mỗi 1.500 chữ cần thêm một chi tiết
+    need = 2 + max(0, (len(low.split()) - 1000) // 1500)
+    if len(found) >= need:
         hits.setdefault("khuôn văn xuôi của mô hình", []).append((1, f"{len(found)} khuôn: " + "; ".join(found)))
 
 
@@ -816,7 +824,7 @@ def doc_points(hits):
     backed = any(g in hits for g in STRONG)
     points = sum(v for g, v in DOC_POINTS.items() if g in hits and (backed or g not in WEAK_DOC))
     for _, found in hits.get("khuôn văn xuôi của mô hình", []):  # hai khuôn: 8 điểm, mỗi khuôn thêm 3, tối đa 14
-        points += min(14, 8 + 3 * (int(found.split()[0]) - 2))
+        points += min(14, 8 + 3 * max(0, int(found.split()[0]) - 2))
     for group in TIC_GROUPS:  # một khuôn lặp 3 lần: 6 điểm, mỗi lần thêm 2 điểm, tối đa 15
         n = len(hits.get(group, [])) + (len(hits.get(CHU_KHONG, [])) if group == "đối lập giả" else 0)
         if n >= 3 and "tật lặp cả bài" in hits:

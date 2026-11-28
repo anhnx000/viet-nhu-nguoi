@@ -29,6 +29,18 @@ Thư mục có nhiều lượt (`1/`, `2/`, `3/`) thì báo tỉ lệ lượt qu
 
 Sau phần tự động, đọc tay từng câu trả lời theo `mong_doi`, xem giọng có tự nhiên không, ghi chú có ngắn không, có chi tiết nào bịa không.
 
+## Đo bộ kiểm tra trên kho văn
+
+Thêm hay chỉnh ngưỡng trong `scan.py` thì đo trên hai kho: văn người viết đăng trước 11/2022 và văn mô hình đời mới viết không bật skill. Mỗi kho là một thư mục, mỗi file một bài (`.txt` thì dòng đầu là tiêu đề, bị bỏ khi chấm). Kho văn tự thu, để trong `evals/results/`, không đưa vào repo.
+
+```bash
+python3 -I evals/corpus.py diem <người>/ <máy>/ --scan <scan.py bản cũ>   # tỉ lệ bài từ 10 điểm, so hai bản
+python3 -I evals/corpus.py nhom --nguoi <người>/ --may <máy>/             # nhóm nào bắt người nhiều hơn máy
+python3 -I evals/corpus.py cum --nguoi <người>/ --may <máy>/              # cụm văn máy hay dùng, văn người hiếm dùng
+```
+
+Bản cũ của `scan.py` lấy bằng `git show <commit>:skills/viet-nhu-nguoi/scripts/scan.py > /tmp/scan_cu.py`, chép kèm `slides.py` vào cùng thư mục. Cụm tìm được bằng `cum` phải đo lại trên một kho khác, và trên văn người viết thuộc thể loại khác (báo, bình luận, văn mẫu), trước khi thành luật.
+
 ## Đáp án mẫu
 
 Mỗi đề có một đáp án mẫu trong `dap-an/<id>.md`, phải qua `check.py`. `tests/test_package.py` kiểm điều này, và kiểm thêm chiều ngược lại: câu trả lời rỗng phải trượt mọi đề, chép nguyên file đầu vào phải trượt mọi đề có file (trừ bốn đề mà bản gốc vốn đã tự nhiên). Sửa `kiem` mà đáp án mẫu trượt thì xem lại điều kiện trước khi sửa đáp án.

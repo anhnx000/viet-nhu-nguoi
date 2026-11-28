@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.24.0 (2026-11-29)
+
+Luật cả bài tính theo độ dài, đỡ báo nhầm bài dài; thêm `evals/corpus.py` để đo hai phía.
+
+- Dữ liệu mới: 89 bài Wikipedia tiếng Việt thuộc thể loại bài viết chọn lọc và bài viết tốt, lấy bản sửa trước 1/6/2021, chỉ đo ở máy. Bên máy: Opus, Sonnet viết bài giới thiệu theo đúng các tiêu đề đó, văn xuôi, không gạch đầu dòng.
+- Bản 2.23.0 chấm 34% bài Wikipedia người viết từ 10 điểm. Bài trung bình dài 9.600 chữ, nên ba câu đối lập là đủ thành "tật lặp cả bài" (29% bài dính), và hai khuôn văn xuôi rải rác trong cả bài cũng đủ thành nhóm "khuôn văn xuôi của mô hình". Khi bị tính tật lặp, bài Wikipedia chỉ có 0,4 câu đối lập trên 1.000 chữ, còn bài máy viết bị tính thì từ 1,9.
+- "Tật lặp cả bài" giờ cần từ ba câu cùng khuôn và dày từ 1,5 câu trên 1.000 chữ. "Khuôn văn xuôi của mô hình" cần hai chi tiết khác nhau với bài đến 2.500 chữ, dài hơn thì mỗi 1.500 chữ cần thêm một chi tiết. Bài Wikipedia từ 10 điểm từ 34% xuống 4,5%; bài báo, văn mẫu, bình luận người viết và mọi bộ văn máy giữ nguyên tỉ lệ. Phần còn lại phần lớn là bài dịch từ Wikipedia tiếng Anh, vẫn là văn dịch.
+- Nhóm "khuôn văn xuôi của mô hình" thêm "điều làm nên" và "dẫu vậy" mở câu (10-13% bài giới thiệu máy viết, 0-0,3% văn người viết các loại). Trên 20 bài giới thiệu viết theo tiêu đề chưa dùng khi chỉnh: từ 5% lên 10% bài từ 10 điểm. Văn bách khoa máy viết không có Markdown vẫn khó bắt bằng chữ bề mặt.
+- `evals/corpus.py` mới, chỉ dùng thư viện chuẩn, không tải gì từ mạng: `diem` so tỉ lệ bài từ 10 điểm giữa nhiều bản `scan.py`, `nhom` cho biết nhóm nào bắt văn người nhiều hơn văn máy, `cum` tìm cụm văn máy hay dùng mà văn người hiếm dùng. `AGENTS.md` và `evals/README.md` chỉ cách dùng khi chỉnh ngưỡng.
+- Phần báo nhầm còn lại trên bài báo và bình luận người viết (36/2.630 bài) rải qua nhiều nhóm, không còn nhóm nào gây ra phần lớn như "chứ không" trước đây.
+
 ## 2.23.0 (2026-11-29)
 
 Bộ kiểm tra bắt được văn nghị luận, văn học đường máy viết; rà lại mọi nhóm dấu hiệu trên văn người viết.

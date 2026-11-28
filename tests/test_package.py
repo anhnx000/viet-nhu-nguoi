@@ -454,5 +454,15 @@ class Evals(unittest.TestCase):
                         self.assertIn(name, names, f"{sid}: {key} nhắc tới {name}")
 
 
+
+class CorpusTool(unittest.TestCase):
+    def test_diem_runs_on_fixtures(self):
+        out = subprocess.run([sys.executable, "-I", str(ROOT / "evals/corpus.py"), "diem",
+                              str(ROOT / "tests/fixtures/nguoi-viet"), str(ROOT / "tests/fixtures/ai-opus")],
+                             capture_output=True, text=True, encoding="utf-8", check=True).stdout
+        self.assertIn("n=6", out)
+        self.assertIn("n=16", out)
+
+
 if __name__ == "__main__":
     unittest.main()

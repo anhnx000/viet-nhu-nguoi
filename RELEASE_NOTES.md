@@ -2,6 +2,16 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.24.0
+
+Whole-document checks now scale with length, so long human pieces stop being flagged, and a new `evals/corpus.py` measures both sides.
+
+- New human data: 89 featured and good articles from Vietnamese Wikipedia, revisions before June 2021, measured locally only. Machine side: Opus and Sonnet wrote plain-prose introductions to the same titles.
+- 2.23.0 scored 34% of those human articles at 10 or more. They average 9,600 words, so three contrasts were enough for a repeated-contrast tic and two scattered prose tells were enough for the prose check.
+- The tic now needs three or more of the same pattern and at least 1.5 per 1,000 words; the prose check needs two different tells up to 2,500 words and one more for every further 1,500. Human Wikipedia articles at 10 or more: 34% to 4.5%, with every other human and machine set unchanged.
+- Two more prose tells, "điều làm nên" and a sentence-initial "dẫu vậy" (10-13% of machine introductions, 0-0.3% of human text). Held-out machine introductions at 10 or more: 5% to 10%.
+- `evals/corpus.py` (standard library, no network): `diem` compares scanner versions on two folders of text, `nhom` shows which groups fire on human text as often as on machine text, `cum` finds phrases common in machine text and rare in human text.
+
 ## 2.23.0
 
 The checker now catches machine-written school essays, and every scanner group was audited against human writing.

@@ -986,6 +986,22 @@ class StoryTells(unittest.TestCase):
             self.assertIn(tell, found)
         self.assertNotIn("khuôn văn xuôi của mô hình", groups("Im đi, để tôi nói. Hôm nay tôi về muộn một lúc.\n"))
 
+    def test_long_document_needs_density(self):
+        filler = "Tàu được hạ thủy năm 1912 và phục vụ ở biển Bắc cùng các tàu khác trong hạm đội. " * 60
+        tells = "Cái giá của trận ấy rất lớn. Người ta nhìn từ bên ngoài thì thấy khác. "
+        contrasts = "Trận đó không phải thắng lợi mà là thất bại. "
+        long_doc = (filler + tells + filler + contrasts * 3 + filler) * 2
+        hits, _ = scan.scan(long_doc)
+        self.assertNotIn("khuôn văn xuôi của mô hình", hits)  # bài 6.000 chữ cần hơn hai chi tiết
+        self.assertNotIn("tật lặp cả bài", hits)              # 6 câu đối lập trong 6.000 chữ là thưa
+        self.assertIn("tật lặp cả bài", groups(contrasts * 3))
+
+    def test_explainer_tells(self):
+        text = "Điều làm nên tên tuổi của con tàu là tốc độ. Dẫu vậy, nó vẫn chìm sau ba năm.\n"
+        found = scan.scan(text)[0]["khuôn văn xuôi của mô hình"][0][1]
+        self.assertIn("điều làm nên", found)
+        self.assertIn("dẫu vậy", found)
+
     def test_school_essay_tells(self):
         essay = ("Bài thơ khép lại bằng hình ảnh người mẹ, giản dị mà giàu sức gợi. Những câu thơ ấy lay động lòng "
                  "người đọc và nhắc ta biết trân trọng những gì mình đang có.\n")
