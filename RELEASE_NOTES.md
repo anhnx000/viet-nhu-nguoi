@@ -2,6 +2,14 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.26.1
+
+The "write from real facts" blind test, extended to opinion columns and reader op-eds; no rule changes.
+
+- Columns: GPT recognised 5 of 12 skill-written pieces, Sonnet 2, Opus 12. Reader op-eds: GPT 12, Sonnet 10, Opus 12, flagged for "three reasons, first..." and sentences restating the one before; some source pieces were editorial round-ups, which made the first-person rewrite awkward.
+- A draft rule against restating the title was tried and dropped (still 12/12). Enumerated reasons are as common in human columns, so no rule.
+- Remaining Haiku failures come mostly from not opening `references/`; moving each rule into `SKILL.md` would grow the main file for rules Sonnet and Opus already follow. The skill targets Sonnet and up.
+
 ## 2.26.0
 
 Letters read less chopped, ghost-written pieces end without offers to do more, and story structure was tested with blind judges.

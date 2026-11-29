@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.26.1 (2026-11-29)
+
+Mở rộng phép thử "viết từ dữ kiện thật" sang bài bình luận và bài ý kiến; không đổi quy tắc.
+
+- Cách làm như bản 2.26.0: rút dữ kiện, ý chính của 12 bài VnExpress thật (trước 11/2022) thành gạch đầu dòng, cho skill viết lại, trộn với 12 bài thật khác cùng chuyên mục, ba mô hình chấm mù.
+- Góc nhìn (bình luận): GPT nhận ra 5/12 bài skill viết, Sonnet 2/12, Opus 12/12. Câu trung bình 19,5 chữ, bài thật 25,4.
+- Ý kiến độc giả: GPT 12/12, Sonnet 10/12, Opus 12/12. Lý do người chấm nêu: đếm "ba lý do. Thứ nhất...", câu sau nói lại câu trước, mở bài và kết bài nhắc lại tiêu đề. Một phần do cách dựng đề: vài bài gốc là bài tòa soạn tổng hợp ý kiến độc giả, viết lại với ngôi "tôi" thì gượng.
+- "Thứ nhất/thứ hai", "ba lý do" có ở 33% bài skill viết, nhưng cũng có ở 19-35% bài người viết cùng chuyên mục, nên không thành luật.
+- Thử thêm vào `draft.md` câu "bài ý kiến thì câu đầu nói luôn ý, không nhắc lại tiêu đề, câu sau thêm ý mới": người chấm vẫn nhận ra 12/12 (Sonnet 11/12), nên không giữ.
+- Về các đề Haiku còn trượt (20/87 sau bản 2.26.0): đã đọc từng câu trả lời. Phần lớn là Haiku không mở file trong `references/` (mẫu giọng, lưu memory, chữ tắt khi nhắn sếp) hoặc không dẫn số mục khi soi lỗi. Đưa từng quy tắc đó lên `SKILL.md` sẽ làm file chính dài thêm mà Opus, Sonnet đã làm đúng; lần thử với phần soi lỗi làm Sonnet kém đi. Skill vì vậy nhắm Sonnet trở lên, Haiku dùng được cho việc đơn giản.
+
 ## 2.26.0 (2026-11-29)
 
 Bài tâm sự kể liền mạch hơn, bản soạn hộ không kèm lời mời làm thêm; thử và đo cấu trúc truyện bằng người chấm mù.
