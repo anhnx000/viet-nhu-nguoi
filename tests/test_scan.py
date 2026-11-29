@@ -955,6 +955,22 @@ class BriefCheck(unittest.TestCase):
         self.assertEqual(check_facts.added(brief, draft), ([], False))
 
 
+class ThousandsInFacts(unittest.TestCase):
+    def test_same_value_in_different_spelling(self):
+        f = check_facts.facts
+        for other in ("lương 25.000 đồng/giờ", "lương 25 nghìn/giờ", "lương 25 ngàn/giờ", "lương 25K/giờ"):
+            self.assertEqual(check_facts.added(f("lương 25k/giờ"), f(other)), ([], False), other)
+        self.assertEqual(f("giá 1,5k")["số"], {"1500"})
+
+    def test_changed_magnitude_is_caught(self):
+        for new in ("lương 25 đồng/giờ", "lương 250k/giờ", "lương 30k/giờ"):
+            self.assertTrue(check_facts.added(check_facts.facts("lương 25k/giờ"), check_facts.facts(new))[1], new)
+
+    def test_ranges_and_thousand_billions_untouched(self):
+        self.assertEqual(check_facts.facts("giá 25-30k")["số"], check_facts.facts("giá 25-30k nhé")["số"])
+        self.assertNotIn("12000", check_facts.facts("vốn 12 nghìn tỷ")["số"])
+
+
 class StoryTells(unittest.TestCase):
     """Khuôn văn xuôi dài của mô hình: một khuôn chưa tính, từ hai khuôn khác nhau mới báo."""
 

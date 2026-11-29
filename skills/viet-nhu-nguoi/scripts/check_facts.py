@@ -76,6 +76,14 @@ def without_year(number, pool):
 LIST_NUMBER = re.compile(r"(?m)^[\s#>*_-]*\d{1,2}[.)](?=\s)")
 
 
+# "25k", "25 nghìn", "1,5k" là 25000, 25000, 1500. Khoảng ("25-30k") và "nghìn tỷ" để nguyên.
+THOUSANDS = re.compile(r"(?<![\w.,/\-–])(\d+)(?:[.,](\d{1,2}))?(?:k|\s(?:nghìn|ngàn))\b(?!\s(?:tỷ|tỉ))", re.IGNORECASE)
+
+
+def thousands(m):
+    return str(int(m.group(1)) * 1000 + (int(m.group(2).ljust(3, "0")) if m.group(2) else 0))
+
+
 def facts(text):
     no_code = LIST_NUMBER.sub("", CODE.sub(" ", URL.sub(" ", text)))
     low = no_code.lower()
@@ -83,7 +91,9 @@ def facts(text):
     mixed = "\n".join(line for line in no_code.splitlines()
                       if not (line == line.upper() and len(line.split()) >= 2 and any(c.isalpha() for c in line)))
     numbers = {}
-    for n in NUMBER.findall(no_code):
+    for m in THOUSANDS.finditer(no_code):
+        numbers.setdefault(thousands(m), m.group(0))
+    for n in NUMBER.findall(THOUSANDS.sub(" ", no_code)):
         n = n.rstrip(".,")
         numbers.setdefault(canon(n), n)
     return {

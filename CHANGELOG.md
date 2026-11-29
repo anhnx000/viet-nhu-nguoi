@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.27.0 (2026-11-29)
+
+`check_facts.py` hiểu "25k", "25 nghìn" và "25.000" là một số; đính chính phần Haiku.
+
+- Trước đây "25k" đọc thành 25, nên bài viết "25.000" bị báo là số tự thêm, còn "25 đồng" thay cho "25k" thì lọt. Khoảng như "25-30k" và "nghìn tỷ" để nguyên. Test hai chiều.
+- `viet-tuyen-phuc-vu` nhận cả "25.000", "25 nghìn". Chấm lại các lượt đã có: chỉ đề này trên Haiku đổi, từ 0/3 lên 3/3.
+- Haiku 5.5, cả bộ 87 đề, ba lượt: 196/261 lượt (75%; 193/261 trước khi sửa công cụ), 54 đề qua cả ba lượt. Ba lượt trước khi sửa qua 67, 64, 62 đề, nên "61 lên 67" ở bản 2.26.0 nằm trong dao động giữa các lượt.
+- Bản 2.26.1 ghi phần lớn đề Haiku trượt vì không mở `references/` là sai: trong 19 đề trượt của lượt đó, 12 đề có mở file, chỉ 3 đề sai đường đọc. Haiku đọc mà không làm theo: không dẫn số mục, in đậm nhiều, viết dài quá mức. Chưa tìm được cách sửa.
+
 ## 2.26.4 (2026-11-29)
 
 Đo lại ba thay đổi còn lại trên dữ liệu chưa dùng. Không đổi quy tắc.

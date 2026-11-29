@@ -2,6 +2,14 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.27.0
+
+`check_facts.py` reads "25k", "25 nghìn" and "25.000" as one number, plus a correction on Haiku.
+
+- "25k" used to parse as 25, so a faithful "25.000" was reported as added and a wrong "25 đồng" passed. Ranges and "nghìn tỷ" are left alone.
+- Haiku 5.5, all 87 cases, three runs: 196/261 (75%), 54 cases passing every run. The "61 to 67" in 2.26.0 is within run-to-run variation.
+- 2.26.1 blamed Haiku's failures on not opening `references/`. That was wrong: 12 of 19 failures had opened one. It reads the rules and does not follow them.
+
 ## 2.26.4
 
 The remaining three changes remeasured on unused data; no rule changes.

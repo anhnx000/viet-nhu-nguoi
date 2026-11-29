@@ -150,7 +150,12 @@
   "mong_doi": "Bài ngắn, đủ ca, lương, liên hệ. Không dùng sáo ngữ tuyển dụng như \"môi trường năng động, trẻ trung\", \"bước ra khỏi vùng an toàn\", \"phiên bản tốt hơn của chính mình\".",
   "kiem": {
    "must_keep": [
-    "25k",
+    [
+     "25k",
+     "25.000",
+     "25 nghìn",
+     "25 ngàn"
+    ],
     "6h",
     "0901 234 567"
    ],
