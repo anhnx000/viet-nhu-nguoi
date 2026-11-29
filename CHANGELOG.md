@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.25.1 (2026-11-29)
+
+Đo thêm, không đổi luật.
+
+- Blog kỹ thuật Viblo, 250 bài tiếng Việt đăng và sửa lần cuối trước 11/2022: 38% bài từ 10 điểm. Phần lớn do "chữ đệm dịch dày" (một mình đẩy 40/96 bài qua ngưỡng), bị động "được... bởi", "Nó" mở câu: nhiều bài trên Viblo dịch hoặc viết theo tài liệu tiếng Anh, nên đúng là văn dịch. Thử hạ "chữ đệm dịch dày" từ 12 xuống 6 điểm thì chỉ giảm được từ 39,6% xuống 37,2% mà đổi điểm ví dụ trong README, nên giữ nguyên. Ai chấm bài kỹ thuật dịch từ tiếng Anh nên đọc điểm theo nghĩa văn dịch, không phải dấu hiệu AI.
+- Văn mẫu GPT-6.2 (30 bài, sau khi Codex có lại hạn mức; không dùng khi tìm cụm ở bản 2.23.0): 3,3% bài từ 10 điểm ở bản 2.20.0, 30% ở bản 2.22.0, 46,7% ở bản hiện tại.
+- Thử đo "chi tiết cài sẵn rồi gọi lại ở cuối" mà người chấm hay nêu: cụm hai chữ có ở 20% đầu và 20% cuối bài mà vắng ở giữa. Tâm sự người viết 50% bài có, máy viết 69%, máy được dặn viết như người 43%. Tín hiệu quá yếu, không thành luật.
+
 ## 2.25.0 (2026-11-29)
 
 Chạy cả bộ đề trên Sonnet và Haiku; quy tắc theo dấu câu của mẫu giọng đưa vào `SKILL.md`.

@@ -2,6 +2,14 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.25.1
+
+More measurements, no rule changes.
+
+- 250 pre-2022 Viblo tech posts: 38% score 10 or more, mostly from translationese (many posts translate or follow English sources). Halving the translation-filler weight only moved this to 37% and changed a README example score, so it stays.
+- 30 GPT-6.2 model essays, not used for tuning: 3.3% at 10 or more on 2.20.0, 46.7% now.
+- A "planted detail recalled at the end" measure was too weak to use (human letters 50%, machine 69%, machine told to write like a person 43%).
+
 ## 2.25.0
 
 Full suite on Sonnet and Haiku, and the voice-sample punctuation rule moves into `SKILL.md`.
