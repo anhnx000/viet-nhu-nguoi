@@ -2,6 +2,13 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.26.3
+
+Corrections to figures published in 2.21.0-2.26.0, remeasured on untouched data. No rule changes.
+
+- Prose tells: the human set had been used to tune the rules and the "held-out" machine set was consulted repeatedly. On 1,688 untouched human pieces, 6.0% score 10 or more (6.4% on 2.20.0) and 1.2% hit the group. On 90 new machine pieces: Opus 0% to 33%, Sonnet 3% to 13%, GPT 0% to 23% (the earlier GPT 8% to 50% was 1 of 12 to 6 of 12).
+- The run-on clause: the drop in recognised letters did not replicate. On 20 new letters: GPT 7 to 8, Sonnet 0 to 4, Opus 20 to 16. Average sentence length did improve, 14.8 to 18.4 words.
+
 ## 2.26.2
 
 Held-out run on the final version, and `check.py` no longer counts numbers in notes to the user.

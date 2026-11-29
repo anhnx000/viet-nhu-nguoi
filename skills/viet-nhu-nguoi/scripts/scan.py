@@ -587,7 +587,7 @@ def document_checks(text, hits):
 # Khuôn của văn xuôi dài (tâm sự, bình luận, bài kể chuyện) mà mô hình đời mới hay dùng. Đo bản 2.21.0 trên
 # 180 bài Opus, Sonnet, GPT viết theo tiêu đề bài báo (văn xuôi, không Markdown) và 686 bài tâm sự, góc nhìn,
 # ý kiến độc giả đăng VnExpress trước 11/2022. Mỗi khuôn chỉ có ở 5-27% bài máy nên một khuôn chưa nói gì;
-# bài có từ hai khuôn khác nhau: máy 25-50%, người 0/686.
+# bài có từ hai khuôn khác nhau: máy 25-50%, người 0/686 trên kho đã gọt luật; kho chưa dùng là 21/1.688 bài người.
 STORY_TELLS = {
     "danh từ tóm ý + \"ấy\" mở câu": r"(?:^|[.!?]\s+)(?:những |cái |câu |chuyện |việc |nỗi |cảm giác |sự |khoảnh khắc "
                                      r"|cách |lời |điều )(?!lúc |hôm |ngày |khi )[^\s.,!?]+(?: [^\s.,!?]+)? ấy\b",

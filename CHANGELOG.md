@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.26.3 (2026-11-29)
+
+Đính chính số đo của các bản 2.21.0-2.26.0, đo lại trên dữ liệu chưa dùng. Không đổi quy tắc.
+
+- Luật khuôn văn xuôi: "người viết 0/686" và "báo nhầm 1%" đo trên chính kho dùng để gọt luật, bộ `lead/gen` gọi là để riêng thì đã xem lại nhiều lần khi chọn mức điểm. Trên 1.688 bài VnExpress chưa đụng tới: 6,0% bài từ 10 điểm (bản 2.20.0 là 6,4%), 21 bài (1,2%) dính nhóm này. Trên 90 bài viết mới: Opus 0% lên 33%, Sonnet 3% lên 13%, GPT 0% lên 23%. Con số "GPT 8% lên 50%" ở bản 2.22.0 chỉ là 1/12 lên 6/12 bài.
+- Câu "kể liền mạch" (2.26.0): kết quả "GPT 7 xuống 5, Sonnet 4 xuống 1" đo trên đúng 12 bộ dữ kiện đã gợi ra câu đó và không lặp lại. Trên 20 thư mới, so với chính bản skill bỏ câu đó: GPT 7/20 lên 8/20, Sonnet 0/20 lên 4/20, Opus 20/20 xuống 16/20. Câu trung bình 14,8 lên 18,4 chữ, không bài nào thêm số. Giữ câu này vì câu văn gần thư thật hơn, không phải vì khó bị nhận ra hơn.
+
 ## 2.26.2 (2026-11-29)
 
 Đề để riêng chạy trên bản đã chốt; `check.py` thôi tính số trong ghi chú gửi người dùng.

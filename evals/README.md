@@ -145,10 +145,12 @@ Rút dữ kiện của bài người viết đăng trước 11/2022 thành gạc
 
 | Thể loại | GPT | Sonnet | Opus |
 |---|---|---|---|
-| Thư tâm sự | 5 | 1 | 12 |
+| Thư tâm sự (20 thư mới, đo lại ở bản 2.26.3) | 8/20 | 4/20 | 16/20 |
 | Bình luận Góc nhìn | 5 | 2 | 12 |
 | Ý kiến độc giả | 12 | 10 | 12 |
 | Bài đăng diễn đàn 60-200 chữ kể trải nghiệm (nguồn: bình luận Tinhte) | 5 | 0 | 11 |
+
+Mẫu nhỏ, người chấm đều là mô hình, bài của người viết trong bộ nào cũng chỉ 12-20 bài: chênh vài bài chưa nói lên gì. Câu "kể liền mạch" trong `draft.md` đo trên 20 thư mới, so với chính bản skill bỏ câu đó: câu trung bình 14,8 lên 18,4 chữ, nhưng số bài bị nhận ra là GPT 7 lên 8, Sonnet 0 lên 4, Opus 20 xuống 16, nên chưa có bằng chứng nó làm bài khó nhận ra hơn.
 
 Bài skill sửa từ truyện mô hình bịa thì bị nhận ra 12/12 ở cả ba người chấm. Status Facebook thì chuyên mục Dấu chân (du lịch) phần lớn là bài phóng viên kể chuyện người khác, lọc chặt còn chưa tới chục bài độc giả tự kể; ép bài ngôi thứ ba sang ngôi "mình" làm người chấm nhận ra ngay, nên lượt đó không tính. Bài đăng diễn đàn dùng bình luận Tinhte 60-200 chữ kể trải nghiệm riêng làm nguồn thay thế (24 bài, 12 nguồn, 12 đối chứng). Email thì không có kho công khai: thử với thông báo của Trường ĐH Công nghệ (19 bài) thì ba người chấm nhận ra 9/9, vì skill đặt việc cần làm lên đầu, còn văn bản hành chính thật mở bằng "Căn cứ". Đây là khác thể loại chứ không phải lỗi, nên lượt này cũng không tính.
 
@@ -191,6 +193,19 @@ Nhóm cuối bảng không tách được người với máy đời mới, như
 | 42 bài văn xuôi máy viết, để riêng | 21% | 21% | 38% |
 
 Bình luận máy viết gần như không còn bị bắt, vì phần lớn chỗ bị bắt trước đây là "chứ không", cụm người viết dùng còn nhiều hơn. `scan.py` vì vậy không đo được văn ngắn kiểu bình luận. Người chấm thì vẫn tách được: Opus đúng 80/80, GPT 78/80 trên 40 bình luận người trộn 40 bình luận máy đã dặn viết như người. Dấu hiệu họ nêu chủ yếu là thiếu dấu vết người (lỗi gõ, viết tắt, viết thường đầu câu, không dấu câu cuối) và bình luận đủ ý theo từng bước, kết bằng câu hỏi lại chủ thớt. Skill viết bình luận từ trải nghiệm thật thì không mắc hai lỗi sau (`viet-binh-luan-dien-dan`, 3/3 ở bản 2.21.0).
+
+## Đo lại luật khuôn văn xuôi trên dữ liệu chưa dùng (bản 2.26.3)
+
+Số ở các mục 2.21.0-2.24.0 lạc quan quá: 686 bài báo người viết đã dùng để gọt luật, còn bộ `lead/gen` gọi là để riêng thì được xem lại nhiều lần khi chọn mức điểm (GPT "8% lên 50%" là 1/12 lên 6/12 bài). Đo lại trên 1.688 bài VnExpress chưa đụng tới và 90 bài viết mới theo tiêu đề chưa dùng:
+
+| Bài từ 10 điểm | Bản 2.20.0 | Bản 2.26.3 |
+|---|---|---|
+| 1.688 bài người viết | 6,4% | 6,0% |
+| 30 bài Opus | 0% | 33% |
+| 30 bài Sonnet | 3% | 13% |
+| 30 bài GPT | 0% | 23% |
+
+21/1.688 bài người viết (1,2%) dính nhóm khuôn văn xuôi.
 
 ## Kết quả bản 2.21.0
 
