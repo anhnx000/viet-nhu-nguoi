@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.26.2 (2026-11-29)
+
+Đề để riêng chạy trên bản đã chốt; `check.py` thôi tính số trong ghi chú gửi người dùng.
+
+- 14 đề để riêng, ba lượt, Opus mức medium: 35/42 lượt qua. Hai đề trượt cả ba lượt vì "tự thêm số", đọc tay thì đều là số đúng: ghi chú sau dòng `---` chỉ ra quãng 1-3/1/2027 chưa có cách chấm công, và slide tính "tăng 2 điểm phần trăm, tức tăng 50%" từ 4% lên 6%.
+- `max_added_numbers` giờ chỉ xét phần trước dòng `---` đầu tiên: ghi chú cho người dùng (vì sao bài ngắn, chỗ còn hở) không tới người nhận. Đáp án mẫu vẫn qua, câu trả lời rỗng hay chép nguyên bản gốc vẫn trượt. Đề để riêng chấm lại: 38/42 lượt, 12/14 đề qua cả ba lượt; đề slide vẫn trượt vì số tính ra nằm trong ghi chú thuyết trình, vốn là một phần của bài. `viet-tam-su-du-chuyen` trên bộ chính hết bị tính oan vì ghi chú nêu số chữ.
+
 ## 2.26.1 (2026-11-29)
 
 Mở rộng phép thử "viết từ dữ kiện thật" sang bài bình luận và bài ý kiến; không đổi quy tắc.

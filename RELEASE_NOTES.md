@@ -2,6 +2,13 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.26.2
+
+Held-out run on the final version, and `check.py` no longer counts numbers in notes to the user.
+
+- 14 held-out cases, 3 runs: 35/42. Both cases that failed every run were flagged for added numbers that were correct: a note after `---` pointing out a gap in dates, and a slide computing a percentage-point change.
+- `max_added_numbers` now checks only the part before the first `---` line. Held-out regraded: 38/42, 12 of 14 cases passing all runs.
+
 ## 2.26.1
 
 The "write from real facts" blind test, extended to opinion columns and reader op-eds; no rule changes.

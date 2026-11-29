@@ -213,7 +213,10 @@ def check(scenario, reply, root=ROOT, saved=None):
     if "max_added_numbers" in rules:
         # số có trong câu trả lời mà không có trong lời người dùng hay file đầu vào: chi tiết trợ lý tự thêm
         brief = check_facts.facts(scenario["tin_nhan"] + "\n" + source)
-        lines, _ = check_facts.added(brief, check_facts.facts(POINTER.sub(" ", reply)))
+        # Chỉ xét bài để gửi: ghi chú cho người dùng sau dòng "---" (chỉ ra chỗ hở, nói vì sao bài ngắn) không tới
+        # người nhận, mà hay có số tính ra hoặc số chữ của bài.
+        deliverable = re.split(r"\n\s*-{3,}\s*\n", reply)[0]
+        lines, _ = check_facts.added(brief, check_facts.facts(POINTER.sub(" ", deliverable)))
         extra = [n for line in lines if line.startswith("[LỖI] số") for n in line.split(": ", 1)[1].split(", ")]
         need(len(extra) <= rules["max_added_numbers"], f"tự thêm số không có trong lời dặn: {', '.join(extra)}")
     if "min_mean_sentence" in rules:
