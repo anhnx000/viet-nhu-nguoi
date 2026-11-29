@@ -1,6 +1,6 @@
 # Viết như người · Vietnamese Humanizer
 
-Human voice for Vietnamese (chống giọng văn AI): let AI draft it and still sound like you. Ships the Vietnamese Humanizer Benchmark; release 2.13.0 ran its 76 cases on Claude and GPT, [results below](#vietnamese-humanizer-benchmark).
+Human voice for Vietnamese (chống giọng văn AI): let AI draft it and still sound like you. Ships the Vietnamese Humanizer Benchmark, now 87 cases, run on Opus, Sonnet and Haiku 5.5, [results below](#vietnamese-humanizer-benchmark).
 
 [![test](https://github.com/anhnx000/viet-nhu-nguoi/actions/workflows/test.yml/badge.svg)](https://github.com/anhnx000/viet-nhu-nguoi/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -191,6 +191,17 @@ The repo ships a benchmark for AI assistants writing Vietnamese. It checks two t
 
 Each case runs through `claude -p` or `codex exec` in a temp folder that holds only the skill and the input files. The grader, `evals/check.py`, uses only the Python standard library and counts what can be counted: facts that must survive, invented numbers, leftover stock phrases, length, follow-up questions, blanks left for the user, overlap with the original, which instruction files the assistant opened, and the checker score. Whether the voice sounds natural is read by hand, or judged blind in pairs by another model.
 
+Latest results with the skill on (releases 2.26-2.27, November 2026). The common cases are also used to tune the skill, so read them as a floor, not as a score on unseen prompts:
+
+| Model | Runs per case | Result |
+| --- | --- | --- |
+| Claude Opus 5.5, common cases | 1 | 86/86 |
+| Claude Opus 5.5, held-out cases | 3 | 38/42 runs (35/42 before the grader stopped counting numbers in notes to the user) |
+| Claude Sonnet 5.5, common cases | 1 | 77/86 |
+| Claude Haiku 5.5, common cases | 3 | 196/261 runs (75%) |
+
+Haiku reads the instructions but often does not follow them; use Sonnet or larger for anything that matters. Release 2.13.0 also ran on Codex and with the skill off:
+
 | Release 2.13.0, medium effort | Runs per case | 63 common cases | 13 held-out cases |
 | --- | --- | --- | --- |
 | Claude Opus 5.5, with skill | 1 | 60/63 | 10/13 |
@@ -212,7 +223,16 @@ python3 -I evals/check.py evals/results/try                     # grade
 
 `--model sonnet` switches the model, `--codex` runs on Codex, `--skill-dir` tests another copy of the skill. Failures, per-case answers and how to read the results are in [evals/README.md](evals/README.md) (Vietnamese).
 
-The instructions are written in Vietnamese. An English translation of them was run on Sonnet 5 and Sonnet 5.5 and scored no better. The checker only counts surface patterns; on AI-rewritten news it still misses more than half.
+The instructions are written in Vietnamese. An English translation of them was run on Sonnet 5 and Sonnet 5.5 and scored no better. The checker only counts surface patterns, and plain prose from current models mostly gets past it. Share of pieces scoring 10 or more, on articles not used to tune the rules:
+
+| | 2.20.0 | 2.26.3 |
+| --- | --- | --- |
+| 1,688 human pieces (VnExpress, before 11/2022) | 6.4% | 6.0% |
+| 30 by Opus 5.5 | 0% | 33% |
+| 30 by Sonnet 5.5 | 3% | 13% |
+| 30 by GPT-6.2 | 0% | 23% |
+
+Tech posts translated from English often score high because they are translationese. `evals/corpus.py` measures the checker on your own texts.
 
 ## Signs of AI writing
 

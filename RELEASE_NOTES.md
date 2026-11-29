@@ -2,6 +2,12 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.28.0
+
+Review mode gets one worked example line for smaller models.
+
+- Five review cases Haiku often failed, three runs: Haiku 3/15 to 7/15, Sonnet 11/15 to 12/15; all ten review cases pass on Opus. These are tuning cases, not yet measured on new ones.
+
 ## 2.27.0
 
 `check_facts.py` reads "25k", "25 nghìn" and "25.000" as one number, plus a correction on Haiku.

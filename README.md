@@ -1,6 +1,6 @@
 # Viết như người · Vietnamese Humanizer
 
-Skill cho Claude Code, Codex, Cursor: nhờ AI viết tiếng Việt mà đọc lên vẫn ra giọng mình. Bỏ câu sáo, xưng hô đúng vai, số liệu đưa sao để vậy. Bản 2.13.0 đã chạy 76 đề của bộ Vietnamese Humanizer Benchmark trên cả Claude lẫn Codex, [kết quả ở dưới](#vietnamese-humanizer-benchmark). Miễn phí, mã nguồn mở theo MIT, bản chép lại giữ nguyên dòng ghi nguồn, [xem mục Giấy phép](#giấy-phép).
+Skill cho Claude Code, Codex, Cursor: nhờ AI viết tiếng Việt mà đọc lên vẫn ra giọng mình. Bỏ câu sáo, xưng hô đúng vai, số liệu đưa sao để vậy. Bộ Vietnamese Humanizer Benchmark đi kèm nay có 87 đề, đã chạy trên Opus, Sonnet và Haiku 5.5, [kết quả ở dưới](#vietnamese-humanizer-benchmark). Miễn phí, mã nguồn mở theo MIT, bản chép lại giữ nguyên dòng ghi nguồn, [xem mục Giấy phép](#giấy-phép).
 
 [![test](https://github.com/anhnx000/viet-nhu-nguoi/actions/workflows/test.yml/badge.svg)](https://github.com/anhnx000/viet-nhu-nguoi/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -171,6 +171,17 @@ Repo kèm một bộ đề để đo trợ lý AI viết tiếng Việt theo hai
 
 Mỗi đề chạy qua `claude -p` hoặc `codex exec` trong một thư mục tạm chỉ có skill và file đầu vào. Script chấm `evals/check.py` chỉ dùng thư viện chuẩn của Python và đếm những gì đếm được: cụm phải giữ, số tự thêm, câu sáo còn sót, số chữ, số câu hỏi lại, chỗ để trống, phần giữ nguyên bản gốc, file hướng dẫn trợ lý đã mở, điểm của bộ kiểm tra. Còn giọng có tự nhiên không thì đọc tay, hoặc nhờ một mô hình khác chấm mù từng cặp bài.
 
+Kết quả gần nhất, có bật skill (các bản 2.26-2.27, tháng 11/2026). Đề thường gặp cũng là đề dùng khi chỉnh skill, nên đọc như mức sàn chất lượng, chưa phải điểm trên đề lạ:
+
+| Mô hình | Lượt mỗi đề | Kết quả |
+| --- | --- | --- |
+| Claude Opus 5.5, đề thường gặp | 1 | 86/86 |
+| Claude Opus 5.5, đề để riêng | 3 | 38/42 lượt (35/42 trước khi thôi tính số trong ghi chú gửi người dùng) |
+| Claude Sonnet 5.5, đề thường gặp | 1 | 77/86 |
+| Claude Haiku 5.5, đề thường gặp | 3 | 196/261 lượt (75%) |
+
+Haiku đọc hướng dẫn nhưng hay không làm theo, nên việc quan trọng thì dùng Sonnet trở lên. Bản 2.13.0 chạy cả Codex và cả khi không bật skill:
+
 | Bản 2.13.0, mức effort medium | Lượt mỗi đề | 63 đề thường gặp | 13 đề để riêng |
 | --- | --- | --- | --- |
 | Claude Opus 5.5, có skill | 1 | 60/63 | 10/13 |
@@ -192,7 +203,16 @@ python3 -I evals/check.py evals/results/thu                     # chấm
 
 `--model sonnet` đổi mô hình, `--codex` chạy trên Codex, `--skill-dir` thử một bản skill khác. Đề trượt, câu trả lời từng đề và cách đọc kết quả ghi ở [evals/README.md](evals/README.md).
 
-Skill viết bằng tiếng Việt. Bản dịch lời dặn sang tiếng Anh đã chạy thử trên Sonnet 5 và Sonnet 5.5, không làm tốt hơn. Bộ kiểm tra chỉ đếm dấu hiệu bề mặt: với tin tức do AI viết lại, nó vẫn bỏ sót hơn một nửa.
+Skill viết bằng tiếng Việt. Bản dịch lời dặn sang tiếng Anh đã chạy thử trên Sonnet 5 và Sonnet 5.5, không làm tốt hơn. Bộ kiểm tra chỉ đếm dấu hiệu bề mặt. Mô hình đời mới khi viết văn xuôi không Markdown thì phần lớn vẫn lọt. Đo trên bài báo chưa dùng khi chỉnh luật, tỉ lệ bài từ 10 điểm:
+
+| | Bản 2.20.0 | Bản 2.26.3 |
+| --- | --- | --- |
+| 1.688 bài người viết (VnExpress, trước 11/2022) | 6,4% | 6,0% |
+| 30 bài Opus 5.5 | 0% | 33% |
+| 30 bài Sonnet 5.5 | 3% | 13% |
+| 30 bài GPT-6.2 | 0% | 23% |
+
+Bài blog kỹ thuật dịch từ tiếng Anh hay bị điểm cao vì là văn dịch. Muốn đo lại trên kho văn của mình thì dùng `evals/corpus.py`, cách làm ở [evals/README.md](evals/README.md).
 
 ## Dấu hiệu văn AI
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.28.0 (2026-11-30)
+
+Soi lỗi: thêm một dòng mẫu cho mô hình nhỏ.
+
+- `references/review.md` thêm một dòng mẫu có trích đoạn, số mục, lý do, câu sửa. Năm đề `soi-*` đã biết là Haiku hay trượt, ba lượt: Haiku 3/15 lên 7/15 (so với lượt chạy ngày 29/11), Sonnet 11/15 lên 12/15. Mười đề soi lỗi trên Opus, một lượt, đều qua. Đây là các đề dùng để chỉnh, chưa đo trên đề mới. Lần thử mô tả bằng lời trong `SKILL.md` (bản 2.26.0) không cho kết quả rõ nên đã bỏ.
+- `soi-truyen-tron-vung` vẫn 0/3 trên cả Haiku lẫn Sonnet.
+
 ## 2.27.0 (2026-11-29)
 
 `check_facts.py` hiểu "25k", "25 nghìn" và "25.000" là một số; đính chính phần Haiku.
