@@ -168,7 +168,7 @@ class Evals(unittest.TestCase):
     def test_scenarios_are_well_formed(self):
         known = {"min_words", "max_words", "min_questions", "max_questions", "max_placeholders", "max_bold",
                  "must_keep", "must_not", "min_refs", "min_overlap", "max_overlap", "scan_max",
-                 "max_added_numbers", "lead_keep", "must_word", "write_keep", "must_read", "must_not_read", "allow_read", "max_refs"}
+                 "max_added_numbers", "lead_keep", "must_word", "write_keep", "min_mean_sentence", "must_read", "must_not_read", "allow_read", "max_refs"}
         self.assertGreaterEqual(len(self.scenarios), 16)
         for sid, sc in self.scenarios.items():
             self.assertTrue(sc["tin_nhan"] and sc["mong_doi"], sid)
