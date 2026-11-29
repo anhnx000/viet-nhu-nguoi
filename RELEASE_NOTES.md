@@ -2,6 +2,14 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.26.4
+
+The remaining three changes remeasured on unused data; no rule changes.
+
+- School-essay tells, 15 new essays per model and 127 unused human passages, against 2.22.0: Opus 13% to 33%, Sonnet 7% to 27%, GPT 40% to 53%, human 3.9% unchanged.
+- Length-aware checks, 19 unused Wikipedia articles: 2 to 0 at 10 or more.
+- The no-offer clause on Haiku, 32 unused requests against the same skill without it: 10 to 7 replies with an offer, one run each, within noise.
+
 ## 2.26.3
 
 Corrections to figures published in 2.21.0-2.26.0, remeasured on untouched data. No rule changes.

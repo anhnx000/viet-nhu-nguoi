@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.26.4 (2026-11-29)
+
+Đo lại ba thay đổi còn lại trên dữ liệu chưa dùng. Không đổi quy tắc.
+
+- Cụm văn mẫu (2.23.0), 15 đề văn mới mỗi mô hình và 127 đoạn văn mẫu VietJack chưa tải trước đó, tỉ lệ từ 10 điểm so với bản 2.22.0: Opus 13% lên 33%, Sonnet 7% lên 27%, GPT 40% lên 53%, người viết giữ 3,9%. Mỗi mô hình chỉ 15 bài.
+- Luật theo độ dài (2.24.0), 19 bài Wikipedia chưa dùng: từ 10 điểm từ 2 bài (10,5%) xuống 0. Mức giảm 34% xuống 4,5% báo ở bản 2.24.0 đo trên chính các bài đã gợi ra luật.
+- Câu bỏ lời mời làm thêm (2.26.0) trên Haiku, 32 lời nhờ chưa dùng để chỉnh, so với skill bỏ đúng câu đó: 10/32 xuống 7/32 bài còn lời mời, trung bình 155 xuống 138 chữ. Mỗi bên một lượt, chênh lệch nằm trong nhiễu. Mức tăng 61 lên 67 đề của Haiku trên cả bộ cũng là một lượt mỗi bên.
+
 ## 2.26.3 (2026-11-29)
 
 Đính chính số đo của các bản 2.21.0-2.26.0, đo lại trên dữ liệu chưa dùng. Không đổi quy tắc.
