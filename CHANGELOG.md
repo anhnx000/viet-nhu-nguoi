@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.25.0 (2026-11-29)
+
+Chạy cả bộ đề trên Sonnet và Haiku; quy tắc theo dấu câu của mẫu giọng đưa vào `SKILL.md`.
+
+- Cả bộ 86 đề, một lượt, bản 2.24.0: Sonnet 5.5 qua 78/86, Haiku 5.5 qua 61/86. Bốn đề trượt ở cả hai: `giong-mau-gach-ngang` (bỏ gạch ngang dài của mẫu, không mở `voice.md`), `giong-ten-thang` (việc cần làm không nằm ở đầu tin), `tra-loi-cau-hoi-thuong` (in đậm quá hai chỗ), `soi-truyen-tron-vung` (không dẫn số mục). Haiku còn tự thêm số, tin gửi sếp dài quá mức và giữ chữ gõ tắt.
+- Mô hình nhỏ ít mở file trong `references/`, nên quy tắc "mẫu dùng gạch ngang dài thì đoạn nối cũng ngắt như vậy" chỉ nằm ở `voice.md` thì không tới được. `SKILL.md` thêm vế: theo cả nhịp câu và dấu câu của mẫu, kể cả gạch ngang dài. `giong-mau-gach-ngang`, ba lượt: Sonnet từ 1/3 lên 3/3, Opus 3/3, Codex 2/2. Haiku vẫn 0/3: cả ba lượt viết ba câu ngắn sát dữ kiện, không dấu ngắt nào; không thêm chữ để ép riêng Haiku. 17 đề giọng và chat chạy lại một lượt trên Opus đều qua.
+
 ## 2.24.0 (2026-11-29)
 
 Luật cả bài tính theo độ dài, đỡ báo nhầm bài dài; thêm `evals/corpus.py` để đo hai phía.

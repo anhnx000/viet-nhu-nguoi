@@ -2,6 +2,13 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.25.0
+
+Full suite on Sonnet and Haiku, and the voice-sample punctuation rule moves into `SKILL.md`.
+
+- One run of all 86 cases on 2.24.0: Sonnet 5.5 passed 78, Haiku 5.5 passed 61. Four cases failed on both, among them `giong-mau-gach-ngang`, where the em dashes of the user's sample were dropped and `voice.md` was never opened.
+- Smaller models rarely open `references/`, so `SKILL.md` now says to follow the sample's rhythm and punctuation, em dashes included. That case: Sonnet 1/3 to 3/3, Opus 3/3, Codex 2/2; Haiku stays 0/3. 17 voice and chat cases still pass on Opus.
+
 ## 2.24.0
 
 Whole-document checks now scale with length, so long human pieces stop being flagged, and a new `evals/corpus.py` measures both sides.
