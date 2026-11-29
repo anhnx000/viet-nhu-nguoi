@@ -139,6 +139,18 @@ Không chênh lệch nào vượt sai số (kiểm định dấu, p từ 0,2 tr�
 
 Skill vì vậy giữ tiếng Việt. Bản dịch không giúp Sonnet làm tốt hơn, có thêm nó chỉ thêm một bản phải sửa cho khớp. Gemini chưa được thử.
 
+## Phép thử viết từ dữ kiện thật
+
+Rút dữ kiện của bài người viết đăng trước 11/2022 thành gạch đầu dòng, nhờ skill viết lại, rồi trộn với bài thật khác cùng chuyên mục cho ba mô hình chấm mù đoán người hay máy. Số bài skill viết bị nhận ra (12 bài mỗi thể loại, bản 2.26.0):
+
+| Thể loại | GPT | Sonnet | Opus |
+|---|---|---|---|
+| Thư tâm sự | 5 | 1 | 12 |
+| Bình luận Góc nhìn | 5 | 2 | 12 |
+| Ý kiến độc giả | 12 | 10 | 12 |
+
+Bài skill sửa từ truyện mô hình bịa thì bị nhận ra 12/12 ở cả ba người chấm. Chưa thử được status Facebook và email: chuyên mục Dấu chân (du lịch) phần lớn là bài phóng viên kể chuyện người khác, lọc chặt còn chưa tới chục bài độc giả tự kể; email tiếng Việt người viết thì không có kho công khai. Ép bài ngôi thứ ba sang ngôi "mình" làm người chấm nhận ra ngay, nên lượt thử đó không tính.
+
 ## Kết quả bản 2.23.0
 
 Văn mẫu học sinh: 395 đoạn VietJack bản lưu 2018-2021 so với văn Opus, Sonnet viết theo đề văn thường gặp.
