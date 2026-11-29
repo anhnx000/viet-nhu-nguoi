@@ -2,6 +2,14 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.28.1
+
+Story structure measured, a small email test, and a correction on GPT's reasoning effort. No rule changes; tables in `evals/README.md`.
+
+- Two GPT models marked five features on 100 letters, blind. Planted details and scene openings separate machine letters from human ones; hinge sentences, triplets and closing maxims do not, contrary to 2.26.0. Letters the skill writes from real facts sit at the human level on the first two.
+- Email: 10 short messages from one consenting writer. Opus recognised 9 of 10 skill versions, Sonnet 6. Too small to conclude from.
+- GPT ran at reasoning effort none in every measurement since 2.21.0. Judging redone at medium: 247/252 against 248/252, same conclusion.
+
 ## 2.28.0
 
 Review mode gets one worked example line for smaller models.

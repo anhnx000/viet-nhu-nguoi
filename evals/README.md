@@ -139,6 +139,20 @@ Không chênh lệch nào vượt sai số (kiểm định dấu, p từ 0,2 tr�
 
 Skill vì vậy giữ tiếng Việt. Bản dịch không giúp Sonnet làm tốt hơn, có thêm nó chỉ thêm một bản phải sửa cho khớp. Gemini chưa được thử.
 
+## Cấu trúc truyện, đo bằng mô hình đọc mù
+
+Đếm chữ không đo được cấu trúc truyện, nên thử cho hai mô hình GPT (`gpt-6-luna` và `gpt-6.2-sol`, mức suy luận none) đọc mù từng thư tâm sự, không biết ai viết, đánh dấu năm điều. Bảng ghi Luna / Sol, tỉ lệ thư có dấu hiệu:
+
+| | Chi tiết cài sớm, gọi lại sau | Mở bài bằng một cảnh | Câu bản lề | Hai chuỗi ba vế trở lên | Kết bằng câu đúc kết |
+|---|---|---|---|---|---|
+| 30 thư người viết | 0% / 10% | 3% / 7% | 37% / 33% | 40% / 40% | 23% / 23% |
+| 10 thư Opus, không skill | 20% / 40% | 20% / 10% | 40% / 60% | 40% / 60% | 0% / 0% |
+| 10 thư Sonnet, không skill | 20% / 60% | 70% / 40% | 40% / 60% | 70% / 70% | 10% / 10% |
+| 10 thư GPT, không skill | 90% / 80% | 90% / 80% | 50% / 30% | 50% / 10% | 10% / 0% |
+| 20 thư skill viết từ dữ kiện thật | 5% / 10% | 0% / 0% | 30% / 45% | 35% / 50% | 5% / 15% |
+
+Chỉ hai cột đầu tách được văn máy, còn câu bản lề, chuỗi ba vế thì thư người viết cũng có tới một phần ba, câu đúc kết thì người viết còn dùng nhiều hơn. Thư skill viết từ chuyện thật có hai dấu hiệu đầu ở mức ngang thư người. Hai bên khác đề (máy không skill phải tự bịa chuyện, skill viết từ dữ kiện), mỗi mô hình chỉ 10 thư, hai người đọc cùng một hãng. Ghép ba cụm chữ ("Vậy mà"..., "không X, không Y", lời thoại) thành luật `scan.py` thì chỉ bắt được Opus (3/10) và báo nhầm 4% trong 206 thư người viết, nên không thêm.
+
 ## Phép thử viết từ dữ kiện thật
 
 Rút dữ kiện của bài người viết đăng trước 11/2022 thành gạch đầu dòng, nhờ skill viết lại, rồi trộn với bài thật khác cùng chuyên mục cho ba mô hình chấm mù đoán người hay máy. Số bài skill viết bị nhận ra (12 bài mỗi thể loại, bản 2.26.0):
@@ -152,7 +166,7 @@ Rút dữ kiện của bài người viết đăng trước 11/2022 thành gạc
 
 Mẫu nhỏ, người chấm đều là mô hình, bài của người viết trong bộ nào cũng chỉ 12-20 bài: chênh vài bài chưa nói lên gì. Câu "kể liền mạch" trong `draft.md` đo trên 20 thư mới, so với chính bản skill bỏ câu đó: câu trung bình 14,8 lên 18,4 chữ, nhưng số bài bị nhận ra là GPT 7 lên 8, Sonnet 0 lên 4, Opus 20 xuống 16, nên chưa có bằng chứng nó làm bài khó nhận ra hơn.
 
-Bài skill sửa từ truyện mô hình bịa thì bị nhận ra 12/12 ở cả ba người chấm. Status Facebook thì chuyên mục Dấu chân (du lịch) phần lớn là bài phóng viên kể chuyện người khác, lọc chặt còn chưa tới chục bài độc giả tự kể; ép bài ngôi thứ ba sang ngôi "mình" làm người chấm nhận ra ngay, nên lượt đó không tính. Bài đăng diễn đàn dùng bình luận Tinhte 60-200 chữ kể trải nghiệm riêng làm nguồn thay thế (24 bài, 12 nguồn, 12 đối chứng). Email thì không có kho công khai: thử với thông báo của Trường ĐH Công nghệ (19 bài) thì ba người chấm nhận ra 9/9, vì skill đặt việc cần làm lên đầu, còn văn bản hành chính thật mở bằng "Căn cứ". Đây là khác thể loại chứ không phải lỗi, nên lượt này cũng không tính.
+Bài skill sửa từ truyện mô hình bịa thì bị nhận ra 12/12 ở cả ba người chấm. Status Facebook thì chuyên mục Dấu chân (du lịch) phần lớn là bài phóng viên kể chuyện người khác, lọc chặt còn chưa tới chục bài độc giả tự kể; ép bài ngôi thứ ba sang ngôi "mình" làm người chấm nhận ra ngay, nên lượt đó không tính. Bài đăng diễn đàn dùng bình luận Tinhte 60-200 chữ kể trải nghiệm riêng làm nguồn thay thế (24 bài, 12 nguồn, 12 đối chứng). Email thì thử nhỏ trên 10 tin ngắn (trung bình 41 chữ) của một người cho phép dùng, viết trước 11/2022, đã che tên và không đưa vào repo: skill viết lại từ ý chính thì Opus nhận ra 9/10, Sonnet 6/10, không tin thật nào bị cho là máy. Lý do nêu là dấu câu đủ, không lỗi gõ, mỗi câu một ý, tức thiếu dấu vết gõ vội chứ không có câu nào gượng. Một người viết, 10 tin thì chưa nói được gì về email nói chung. Trước đó, email không có kho công khai: thử với thông báo của Trường ĐH Công nghệ (19 bài) thì ba người chấm nhận ra 9/9, vì skill đặt việc cần làm lên đầu, còn văn bản hành chính thật mở bằng "Căn cứ". Đây là khác thể loại chứ không phải lỗi, nên lượt này cũng không tính.
 
 ## Kết quả bản 2.23.0
 
@@ -247,7 +261,7 @@ Câu hỏi: mô hình nào đọc tiếng Việt tốt nhất để làm ngườ
 | GPT-6.2, qua Codex | 248 | 0,082 |
 | Haiku 5.5 | 160 | 0,284 |
 
-Ba mô hình lớn chênh nhau trong sai số, không mô hình nào có lợi khi chấm bài của chính mình. Bản 2.21.0 dùng Opus làm người chấm chính, GPT làm ý kiến thứ hai khi đọc tay. Bộ đề này dễ ở chỗ thư tâm sự thật thường lan man, có lỗi gõ, còn bài máy gọn và dựng cảnh; phép thử chưa có người Việt chấm mù để so.
+Ba mô hình lớn chênh nhau trong sai số, không mô hình nào có lợi khi chấm bài của chính mình. GPT ở bảng trên chạy mức suy luận none vì lệnh bỏ qua cấu hình; chấm lại mức medium thì đúng 247/252, Brier ở bộ khó nhất 0,089, kết luận không đổi. Trong bộ thứ hai, 12 trong 14 đoạn của skill là câu hỏi lại người dùng nên ai cũng đoán đúng. Mọi bài GPT dùng làm kho văn máy cũng viết ở mức none. Bản 2.21.0 dùng Opus làm người chấm chính, GPT làm ý kiến thứ hai khi đọc tay. Bộ đề này dễ ở chỗ thư tâm sự thật thường lan man, có lỗi gõ, còn bài máy gọn và dựng cảnh; phép thử chưa có người Việt chấm mù để so.
 
 ## Kết quả bản 2.20.0
 

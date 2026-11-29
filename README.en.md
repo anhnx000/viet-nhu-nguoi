@@ -230,7 +230,7 @@ The instructions are written in Vietnamese. An English translation of them was r
 | 1,688 human pieces (VnExpress, before 11/2022) | 6.4% | 6.0% |
 | 30 by Opus 5.5 | 0% | 33% |
 | 30 by Sonnet 5.5 | 3% | 13% |
-| 30 by GPT-6.2 | 0% | 23% |
+| 30 by GPT-6.2 (reasoning effort none) | 0% | 23% |
 
 Tech posts translated from English often score high because they are translationese. `evals/corpus.py` measures the checker on your own texts.
 

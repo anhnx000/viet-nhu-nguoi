@@ -210,7 +210,7 @@ Skill viết bằng tiếng Việt. Bản dịch lời dặn sang tiếng Anh đ
 | 1.688 bài người viết (VnExpress, trước 11/2022) | 6,4% | 6,0% |
 | 30 bài Opus 5.5 | 0% | 33% |
 | 30 bài Sonnet 5.5 | 3% | 13% |
-| 30 bài GPT-6.2 | 0% | 23% |
+| 30 bài GPT-6.2 (mức suy luận none) | 0% | 23% |
 
 Bài blog kỹ thuật dịch từ tiếng Anh hay bị điểm cao vì là văn dịch. Muốn đo lại trên kho văn của mình thì dùng `evals/corpus.py`, cách làm ở [evals/README.md](evals/README.md).
 

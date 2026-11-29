@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.28.1 (2026-11-30)
+
+Đo cấu trúc truyện, thử nhỏ trên email, đính chính mức suy luận của GPT. Không đổi quy tắc. Bảng số ở `evals/README.md`.
+
+- Cấu trúc truyện: hai mô hình GPT đọc mù 100 thư tâm sự, đánh dấu năm điều. Chi tiết cài sớm rồi gọi lại, mở bài bằng một cảnh thì tách được văn máy (nhất là GPT, 80-90% so với 0-10% ở người). Câu bản lề, chuỗi ba vế, câu đúc kết thì không: thư người viết dùng ngang hoặc nhiều hơn. Bản 2.26.0 ghi cả liệt kê cân đối và câu bản lề là dấu hiệu theo lời người chấm, số đo này không ủng hộ.
+- Thư skill viết từ dữ kiện thật: hai dấu hiệu đầu ở mức 0-10%, ngang thư người.
+- Email: 10 tin ngắn của một người cho phép dùng. Opus nhận ra 9/10 bản skill viết, Sonnet 6/10. Mẫu quá nhỏ để kết luận.
+- GPT trong mọi phép đo từ 2.21.0 chạy mức suy luận none vì `--ignore-user-config` bỏ qua cấu hình. Chấm lại ba bộ chọn người chấm ở mức medium: 247/252 (mức none 248/252), kết luận không đổi.
+
 ## 2.28.0 (2026-11-30)
 
 Soi lỗi: thêm một dòng mẫu cho mô hình nhỏ.
