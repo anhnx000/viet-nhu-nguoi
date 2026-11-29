@@ -148,8 +148,9 @@ Rút dữ kiện của bài người viết đăng trước 11/2022 thành gạc
 | Thư tâm sự | 5 | 1 | 12 |
 | Bình luận Góc nhìn | 5 | 2 | 12 |
 | Ý kiến độc giả | 12 | 10 | 12 |
+| Bài đăng diễn đàn 60-200 chữ kể trải nghiệm (nguồn: bình luận Tinhte) | 5 | 0 | 11 |
 
-Bài skill sửa từ truyện mô hình bịa thì bị nhận ra 12/12 ở cả ba người chấm. Chưa thử được status Facebook và email: chuyên mục Dấu chân (du lịch) phần lớn là bài phóng viên kể chuyện người khác, lọc chặt còn chưa tới chục bài độc giả tự kể; email tiếng Việt người viết thì không có kho công khai. Ép bài ngôi thứ ba sang ngôi "mình" làm người chấm nhận ra ngay, nên lượt thử đó không tính.
+Bài skill sửa từ truyện mô hình bịa thì bị nhận ra 12/12 ở cả ba người chấm. Status Facebook thì chuyên mục Dấu chân (du lịch) phần lớn là bài phóng viên kể chuyện người khác, lọc chặt còn chưa tới chục bài độc giả tự kể; ép bài ngôi thứ ba sang ngôi "mình" làm người chấm nhận ra ngay, nên lượt đó không tính. Bài đăng diễn đàn dùng bình luận Tinhte 60-200 chữ kể trải nghiệm riêng làm nguồn thay thế (24 bài, 12 nguồn, 12 đối chứng). Email thì không có kho công khai: thử với thông báo của Trường ĐH Công nghệ (19 bài) thì ba người chấm nhận ra 9/9, vì skill đặt việc cần làm lên đầu, còn văn bản hành chính thật mở bằng "Căn cứ". Đây là khác thể loại chứ không phải lỗi, nên lượt này cũng không tính.
 
 ## Kết quả bản 2.23.0
 
