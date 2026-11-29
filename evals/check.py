@@ -216,6 +216,12 @@ def check(scenario, reply, root=ROOT, saved=None):
         lines, _ = check_facts.added(brief, check_facts.facts(POINTER.sub(" ", reply)))
         extra = [n for line in lines if line.startswith("[LỖI] số") for n in line.split(": ", 1)[1].split(", ")]
         need(len(extra) <= rules["max_added_numbers"], f"tự thêm số không có trong lời dặn: {', '.join(extra)}")
+    if "min_mean_sentence" in rules:
+        # thư, bài tâm sự người viết trung bình 21 chữ một câu; bản chặt mỗi câu một ý chỉ 14-15 chữ
+        body = re.split(r"\n-{3,}\n", reply)[0]
+        lengths = [len(x.split()) for x in re.split(r"(?<=[.!?…])\s+", re.sub(r"\s*\n+\s*", " ", body)) if len(x.split()) >= 2]
+        mean = sum(lengths) / max(len(lengths), 1)
+        need(mean >= rules["min_mean_sentence"], f"câu trung bình {mean:.1f} chữ, cần từ {rules['min_mean_sentence']}")
     if "scan_max" in rules:
         score = scan.score(reply, scan.scan(reply)[0])["score"]
         need(score <= rules["scan_max"], f"scan.py chấm {score}, quá {rules['scan_max']}")

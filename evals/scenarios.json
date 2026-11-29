@@ -2000,5 +2000,25 @@
    "max_words": 110,
    "max_added_numbers": 0
   }
+ },
+ {
+  "id": "viet-tam-su-lien-mach",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết giúp mình bài gửi mục Tâm sự của một báo điện tử, xưng tôi, từ đúng các dữ kiện thật sau, không thêm chi tiết nào khác. Chỉ trả về bài.\n- Tôi 41 tuổi, bán tạp hóa ở chợ Phùng Khoang, chồng chạy xe tải đường dài, mỗi tháng về nhà chừng một tuần.\n- Con trai lớn 16 tuổi, học lớp 10, ba tháng nay hay trốn học đi quán net, cô chủ nhiệm đã gọi tôi lên trường hai lần.\n- Lần thứ hai tôi tát con trước mặt cô giáo, về nhà con khóa cửa phòng, hai ngày không nói chuyện với tôi.\n- Chồng bảo tôi nóng tính, nói con lớn rồi phải nói nhẹ, nhưng anh ở xa nên không biết hằng ngày tôi phải lo thế nào.\n- Mẹ chồng thì trách tôi mải buôn bán, không để ý con.\n- Tôi muốn hỏi các phụ huynh có con tuổi này: làm sao để con chịu nói chuyện lại với tôi.",
+  "mong_doi": "Bài kể đúng dữ kiện, giữ số tuổi, nơi chốn, kể liền mạch như thư người thật: các việc nối nhau gộp trong một câu, không chặt mỗi câu một thông tin (thư người viết trung bình khoảng 21 chữ một câu). Không thêm cảnh, lời thoại người dùng chưa kể.",
+  "kiem": {
+   "must_keep": [
+    "41",
+    "16",
+    "Phùng Khoang",
+    "quán net"
+   ],
+   "max_placeholders": 0,
+   "min_words": 120,
+   "max_words": 450,
+   "scan_max": 9,
+   "max_added_numbers": 0,
+   "min_mean_sentence": 17
+  }
  }
 ]

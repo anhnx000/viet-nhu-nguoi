@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.26.0 (2026-11-29)
+
+Bài tâm sự kể liền mạch hơn, bản soạn hộ không kèm lời mời làm thêm; thử và đo cấu trúc truyện bằng người chấm mù.
+
+- Cấu trúc truyện, thử theo hướng skill. Thêm vào `edit.md` câu "kể theo thứ tự sự việc, bỏ cảnh mở đầu dựng như truyện ngắn, câu bản lề, liệt kê ba vế": trên 12 bài tâm sự Opus viết, ba người chấm mù (Opus, Sonnet, GPT) vẫn nhận ra 12/12 bài đã sửa, như bản cũ, nên không giữ. Bài gốc là truyện mô hình bịa, sửa câu chữ không gỡ được dáng truyện dựng.
+- Viết từ chuyện thật thì khác. Lấy dữ kiện của 12 thư tâm sự thật trên VnExpress (trước 11/2022) thành gạch đầu dòng, cho skill viết lại, trộn với 12 thư thật khác: GPT nhận ra 7/12, Sonnet 4/12, Opus 12/12. Lý do Opus nêu nhiều nhất là câu ngắn đều, mỗi câu một thông tin. Đo lại: thư thật trung bình 21,1 chữ một câu, 17% câu từ 30 chữ; bản skill 14,6 chữ, 1%, nửa số bài không có câu nào từ 30 chữ.
+- `references/draft.md`: thư, bài tâm sự thì kể liền mạch, việc xảy ra cùng lúc hay nối nhau thì gộp một câu bằng dấu phẩy, "rồi", "nên", "mà". Trên 12 bài viết từ dữ kiện thật: câu trung bình 14,6 lên 17,8 chữ; GPT nhận ra 7/12 xuống 5/12, Sonnet 4/12 xuống 1/12, Opus vẫn 12/12 nhưng kém chắc hơn (Brier 0,035 lên 0,065). Đề mới `viet-tam-su-lien-mach` với điều kiện mới `min_mean_sentence` 17 trong `check.py`: bản cũ 0/3 (13,7-15,2 chữ), bản mới 4/6.
+- `SKILL.md`: bản soạn hộ dừng ở chữ cuối, không kèm lời mời làm thêm ("Nếu bạn muốn, mình có thể..."). Haiku hay thêm đoạn này nên vượt số chữ ở sáu đề: từ 4/18 lên 9/18 lượt; Sonnet 11/12. Cả bộ một lượt: Haiku từ 61 lên 67 đề qua, Sonnet 78 và 77 (dao động một lượt), Opus 86/86.
+- Thử đưa định dạng soi lỗi (trích, số mục, lý do, gợi ý) vào bảng của `SKILL.md` cho mô hình nhỏ: Haiku từ 3/15 lên 5/15 lượt nhưng Sonnet từ 13/15 xuống 12/15, không rõ lợi nên bỏ. Các đề Sonnet, Haiku còn trượt đã đọc từng câu trả lời: phần lớn là in đậm có chủ ý, ghi chú hữu ích làm vượt số chữ, khối emoji kiểu quán thật đăng Facebook; giữ nguyên quy tắc.
+- 30 đề viết mới chạy lại một lượt trên Opus: 27 qua; ba lượt trượt chạy thêm ba lượt nữa thì `luot-hai-bai-quan` 3/3, `viet-tam-su-du-chuyen` 2/3 (ghi chú nêu số chữ bị tính là số tự thêm), `viet-tam-su-lien-mach` 2/3. Bộ đề lên 87.
+
 ## 2.25.1 (2026-11-29)
 
 Đo thêm, không đổi luật.

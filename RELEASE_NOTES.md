@@ -2,6 +2,16 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.26.0
+
+Letters read less chopped, ghost-written pieces end without offers to do more, and story structure was tested with blind judges.
+
+- Telling the editor to drop staged openings and hinge sentences did not help: three blind judges still recognised all 12 edited machine-made letters.
+- Writing from real facts does help: from the facts of 12 real VnExpress letters, GPT recognised 7 of 12 skill-written versions and Sonnet 4 of 12 (Opus 12). The main tell left was short, even sentences: real letters average 21.1 words per sentence, the skill 14.6.
+- `draft.md` now asks letters to run on as people write them. Average sentence 14.6 to 17.8 words; GPT 7/12 to 5/12, Sonnet 4/12 to 1/12, Opus still 12/12 but less sure. New case `viet-tam-su-lien-mach` with a new `min_mean_sentence` check: 0/3 before, 4/6 after.
+- `SKILL.md`: ghost-written pieces end at the last word, with no "if you want, I can..." offer. Haiku on six affected cases: 4/18 to 9/18. Full suite, one run: Haiku 61 to 67, Sonnet 78 to 77 (noise), Opus 86/86.
+- A review-format hint for small models was tried and dropped (Haiku up, Sonnet down). The suite has 87 cases.
+
 ## 2.25.1
 
 More measurements, no rule changes.
