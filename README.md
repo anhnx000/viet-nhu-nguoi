@@ -1,6 +1,6 @@
 # Viết như người · Vietnamese Humanizer
 
-Skill cho Claude Code, Codex, Cursor: nhờ AI viết tiếng Việt mà đọc lên vẫn ra giọng mình. Bỏ câu sáo, xưng hô đúng vai, số liệu đưa sao để vậy. Bộ Vietnamese Humanizer Benchmark đi kèm nay có 87 đề, đã chạy trên Opus, Sonnet và Haiku 5.5, [kết quả ở dưới](#vietnamese-humanizer-benchmark). Miễn phí, mã nguồn mở theo MIT, bản chép lại giữ nguyên dòng ghi nguồn, [xem mục Giấy phép](#giấy-phép).
+Skill cho Claude Code, Codex, Cursor: nhờ AI viết tiếng Việt mà đọc lên vẫn ra giọng mình. Bỏ câu sáo, xưng hô đúng vai, số liệu đưa sao để vậy. Bộ Vietnamese Humanizer Benchmark đi kèm nay có 89 đề. Xem [kết quả các đợt thử trước với Opus, Sonnet và Haiku 5.5](#vietnamese-humanizer-benchmark). Miễn phí, mã nguồn mở theo MIT, bản chép lại giữ nguyên dòng ghi nguồn, [xem mục Giấy phép](#giấy-phép).
 
 [![test](https://github.com/anhnx000/viet-nhu-nguoi/actions/workflows/test.yml/badge.svg)](https://github.com/anhnx000/viet-nhu-nguoi/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -164,7 +164,7 @@ Dấu hiệu xếp theo nhóm, nhóm nào cũng kèm số dòng và cụm bị b
 
 Repo kèm một bộ đề để đo trợ lý AI viết tiếng Việt theo hai ý: bài viết ra có đọc như người Việt viết không, và tên, số, ngày, lời phủ định của người nhờ có còn nguyên không. Skill đổi chỗ nào thì chạy lại cả bộ. Bộ đề cũng chạy được khi không bật skill, để biết mô hình tự viết được tới đâu.
 
-- 87 đề thường gặp: 25 đề sửa bài, 30 đề viết mới, 18 đề trả lời tin nhắn theo giọng người gửi, 10 đề soi lỗi, thêm tóm tắt, slide, câu hỏi thường và một đề phải chép nguyên văn.
+- 89 đề thường gặp: 27 đề sửa bài, 30 đề viết mới, 18 đề trả lời tin nhắn theo giọng người gửi, 10 đề soi lỗi, thêm tóm tắt, slide, câu hỏi thường và một đề phải chép nguyên văn.
 - 14 đề để riêng, không dùng khi chỉnh skill, để biết skill có học thuộc bộ đề hay không.
 - 73 lời nhờ thử xem skill có tự bật đúng lúc không, trong đó có câu hỏi về code, kiến thức, phép tính mà skill phải đứng ngoài.
 - File đầu vào viết riêng cho bộ đề, tên người và số liệu đều bịa. Đề nào cũng có đáp án mẫu, và đáp án mẫu phải qua mọi điều kiện chấm của đề đó.
@@ -196,7 +196,7 @@ Bật đúng lúc: Claude bật 68/68 lượt nên bật và không bật nhầm
 Chạy lại trên máy mình (cần Claude Code hoặc Codex CLI):
 
 ```bash
-python3 -I evals/run.py evals/results/thu --runs 3              # 87 đề, mỗi đề 3 lượt
+python3 -I evals/run.py evals/results/thu --runs 3              # 89 đề, mỗi đề 3 lượt
 python3 -I evals/run.py evals/results/thu-goc --khong-skill     # cùng đề, không bật skill
 python3 -I evals/check.py evals/results/thu                     # chấm
 ```
@@ -272,6 +272,10 @@ Bài xưng "mình", "tôi" thì bộ kiểm tra liệt kê thêm các chi tiết
 python3 -I skills/viet-nhu-nguoi/scripts/check_facts.py goc.md moi.md
 python3 -I skills/viet-nhu-nguoi/scripts/check_facts.py --brief loi-dan.txt bai.md
 ```
+
+Thay một tên file bằng `-` để đọc văn bản từ stdin. Ví dụ, `python3 -I skills/viet-nhu-nguoi/scripts/check_facts.py goc.md -` nhận bản sửa qua stdin.
+
+Script coi `8h05` và `08:05` là cùng giờ. Đổi `5 triệu` thành `5 tỷ` hay bỏ chữ “đừng” thì script nhắc đọc lại. Bạn vẫn cần so xem số nào đi với ai. Nếu đổi tiền công của Lan và Mai cho nhau, hai con số vẫn còn đủ.
 
 </details>
 

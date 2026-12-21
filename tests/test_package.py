@@ -29,7 +29,7 @@ LESSONS = {
     "JuliusBrussee/caveman": "scripts/check_facts.py <gốc> <mới>",
     "addyosmani/agent-skills": "thiếu nội dung chính thì hỏi trước",
     "Leonxlnx/taste-skill": "eval:doi-lich-dat-phong",
-    "pbakaus/impeccable": "Kiểm trên chính bản sắp gửi",
+    "pbakaus/impeccable": "Soát lại chính bản sắp gửi",
     "Egonex-AI/Understand-Anything": "File dài thì đọc từng phần cho tới hết",
     "career-ops-hq/career-ops": "ghi một ghi chú Markdown ở nơi họ chọn",
     "ComposioHQ/awesome-claude-skills": "Dữ kiện của bài mới lấy từ lời dặn",
@@ -165,6 +165,18 @@ class Evals(unittest.TestCase):
         self.scenarios = {s["id"]: s for s in cases}
         self.assertEqual(len(self.scenarios), len(cases), "trùng ID đề thử")
 
+    def test_check_selected_ids(self):
+        command = [sys.executable, "-I", str(ROOT / "evals/check.py")]
+        with tempfile.TemporaryDirectory() as d:
+            sid = "spoken-phu-dinh"
+            name = sid + ".md"
+            pathlib.Path(d, name).write_bytes((ROOT / "evals/dap-an" / name).read_bytes())
+            for ids, code, expected in (([sid], 0, "1/1"), ([sid, "sua-thong-bao"], 1, "1/2"),
+                                        (["sai-id"], 2, "Không có đề sai-id")):
+                result = subprocess.run([*command, d, "--ids", *ids], capture_output=True, encoding="utf-8")
+                self.assertEqual(result.returncode, code, result.stderr)
+                self.assertIn(expected, result.stdout + result.stderr)
+
     def test_scenarios_are_well_formed(self):
         known = {"min_words", "max_words", "min_questions", "max_questions", "max_placeholders", "max_bold",
                  "must_keep", "must_not", "min_refs", "min_overlap", "max_overlap", "scan_max",
@@ -233,6 +245,26 @@ class Evals(unittest.TestCase):
         buried = ("Anh ơi, sáng nay bên em kiểm tra thì thấy phòng họp tầng ba đang sửa điện, thợ báo "
                   "phải làm hết buổi sáng mới xong, cả nhóm đã bàn lại với nhau rồi. Nhờ anh đổi lịch sang 14h.")
         self.assertTrue(self.check.check(sc, buried))
+
+    def test_personal_story_stays_with_the_brief(self):
+        sc = self.scenarios["viet-tam-su-du-chuyen"]
+        reply = read("evals/dap-an/viet-tam-su-du-chuyen.md")
+        for extra in ("Tôi trực đêm về.", "Anh bảo để anh tự lo.", "Tôi không cãi lại bà."):
+            self.assertTrue(self.check.check(sc, reply + extra), extra)
+        self.assertTrue(self.check.check(sc, reply.replace("Nam Định", "Hà Nam")))
+
+    def test_pr_revert_warning(self):
+        sc = self.scenarios["mo-ta-pr-xoa-cot"]
+        body = "Migration 0042 xóa first_name. Cả 128 test đều qua. API v1 sẽ lỗi, đã báo nhóm mobile."
+        self.assertTrue(self.check.check(sc, body))
+        self.assertTrue(self.check.check(sc, body + " Có thể revert code."))
+        self.assertFalse(self.check.check(sc, body + " Revert code không đưa được hai cột cũ về."))
+
+    def test_pronoun_is_not_part_of_khong(self):
+        sc = self.scenarios["spoken-su-co"]
+        reply = "tui đang kiểm tra bản sao lưu, chưa biết khôi phục được không. đừng ghi thêm dữ liệu."
+        self.assertTrue(self.check.check(sc, reply))
+        self.assertFalse(self.check.check(sc, reply.replace("đừng", "ông đừng")))
 
     def test_word_terms_match_whole_words_only(self):
         sc = {"kiem": {"must_keep": ["mùng 4"], "must_not": ["ông", "=))"]}}

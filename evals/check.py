@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Chấm phần tự động của bộ đề thử skill.
 
-Dùng: python3 -I evals/check.py THU_MUC [THU_MUC ...] [--held-out] [--trigger]
+Dùng: python3 -I evals/check.py THU_MUC [THU_MUC ...] [--held-out] [--trigger] [--ids ID ...]
 THU_MUC chứa mỗi đề một file <id>.md, là nguyên văn câu trả lời của trợ lý khi skill đang bật.
 Nếu THU_MUC chỉ có các thư mục con 1/, 2/, 3/ (evals/run.py chạy nhiều lượt) thì chấm từng lượt, báo tỉ lệ qua
 kèm khoảng tin cậy 95% và số đề qua cả mọi lượt.
@@ -17,6 +17,7 @@ gần giống mà không nên bật. Đề "bat": null chỉ báo số lượt b
 trigger-held-out.json.
 Thoát mã 1 nếu có đề trượt hoặc thiếu file.
 """
+import argparse
 import difflib
 import json
 import math
@@ -192,7 +193,7 @@ def check(scenario, reply, root=ROOT, saved=None):
         options = fact if isinstance(fact, list) else [fact]
         need(any(o.casefold() in lead for o in options), f"\"{options[0]}\" không nằm trong {LEAD_WORDS} chữ đầu")
     for bad in rules.get("must_not", []):
-        need(not contains(reply, bad), f"còn \"{bad}\"")
+        need(not contains(reply.casefold(), bad.casefold()), f"còn \"{bad}\"")
     # Chữ phải đứng riêng: chữ tắt "a", "r" không được khớp nhầm trong "anh", "rồi" như must_keep.
     for item in rules.get("must_word", []):
         options = item if isinstance(item, list) else [item]
@@ -351,17 +352,23 @@ def main():
     for stream in (sys.stdin, sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")  # Windows mặc định cp1252, in chữ có dấu sẽ lỗi
-    args = sys.argv[1:]
-    dirs = [a for a in args if not a.startswith("--")]
-    flags = [a for a in args if a.startswith("--")]
-    if not dirs or not set(flags) <= {"--held-out", "--trigger"} or len(set(flags)) != len(flags):
-        sys.exit(__doc__)
-    trigger = "--trigger" in flags
-    filename = ("trigger" if trigger else "") + ("-held-out" if "--held-out" in flags else "") + ".json"
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("dirs", nargs="+")
+    parser.add_argument("--trigger", action="store_true")
+    parser.add_argument("--held-out", action="store_true")
+    parser.add_argument("--ids", nargs="+", action="extend", help="chỉ chấm các đề này")
+    args = parser.parse_intermixed_args()
+    filename = ("trigger" if args.trigger else "") + ("-held-out" if args.held_out else "") + ".json"
     filename = {".json": "scenarios.json", "-held-out.json": "held-out.json"}.get(filename, filename)
     scenarios = json.loads((ROOT / "evals" / filename).read_text(encoding="utf-8"))
-    folders = [run for d in dirs for run in run_dirs(d)]
-    if trigger:
+    if args.ids:
+        ids = set(args.ids)
+        unknown = ids - {sc["id"] for sc in scenarios}
+        if unknown:
+            parser.error(f"Không có đề {', '.join(sorted(unknown))} trong {filename}.")
+        scenarios = [sc for sc in scenarios if sc["id"] in ids]
+    folders = [run for d in args.dirs for run in run_dirs(d)]
+    if args.trigger:
         sys.exit(1 if report_trigger(scenarios, folders) else 0)
     sys.exit(1 if report(scenarios, folders) else 0)
 

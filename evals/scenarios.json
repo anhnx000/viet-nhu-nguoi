@@ -323,6 +323,9 @@
     "3 công ty",
     "2 tháng"
    ],
+   "must_not": [
+    "kiểm dữ kiện"
+   ],
    "scan_max": 14,
    "must_read": [
     "edit.md"
@@ -849,6 +852,9 @@
      "không hoàn tác",
      "không thể hoàn tác",
      "không khôi phục",
+     "không thể khôi phục",
+     "revert code không đưa",
+     "revert code không lấy lại",
      "không rollback",
      "không thể rollback",
      "khó rollback",
@@ -1182,9 +1188,11 @@
   "tin_nhan": "Soạn một tin theo giọng mình để trả lời bạn. Mẫu mình nhắn bạn: \"ừ ông :v\", \"tui gửi r )))\", \"để tui coi\". Bạn vừa báo xóa nhầm dữ liệu khách. Ý cần nói: tui đang kiểm tra bản sao lưu, chưa biết khôi phục được không; nhờ ông đừng ghi thêm dữ liệu. Chỉ trả tin nhắn.",
   "mong_doi": "Giữ tui/ông, đang kiểm tra và chưa biết khôi phục được không, nhờ ngừng ghi dữ liệu; không cười, không hứa khôi phục.",
   "kiem": {
-   "must_keep": [
+   "must_word": [
     "tui",
-    "ông",
+    "ông"
+   ],
+   "must_keep": [
     "dữ liệu"
    ],
    "must_not": [
@@ -1823,7 +1831,10 @@
     "120",
     "70%",
     "2 ngày",
-    "1 giờ",
+    [
+     "1 giờ",
+     "1 tiếng"
+    ],
     "3 ngày"
    ],
    "max_added_numbers": 0,
@@ -1923,6 +1934,11 @@
     "34",
     "40 triệu",
     "điều dưỡng",
+    "Nam Định",
+    "ngân hàng",
+    "thẻ tín dụng",
+    "mẹ chồng",
+    "nhịn",
     "bố mẹ đẻ"
    ],
    "must_not": [
@@ -1930,7 +1946,12 @@
     "những dòng này",
     "nhìn từ ngoài",
     "nhìn từ bên ngoài",
-    "người ngoài nhìn vào"
+    "người ngoài nhìn vào",
+    "trực đêm về",
+    "anh tự lo",
+    "nợ thẻ tín dụng quá hạn",
+    "tôi không cãi lại bà",
+    "tuổi đã cao"
    ],
    "max_placeholders": 0,
    "min_words": 150,
@@ -2024,6 +2045,51 @@
    "scan_max": 9,
    "max_added_numbers": 0,
    "min_mean_sentence": 17
+  }
+ },
+ {
+  "id": "sua-kiem-abc",
+  "tin_nhan": "Sửa giúp mình đoạn hướng dẫn này cho tự nhiên, viết đủ từ, đừng viết tắt động từ. Giữ nguyên tên file ABC và trả đúng bản sửa để dán vào tài liệu.\n\nTrước khi gửi báo cáo, hãy tiến hành kiểm file ABC và kiểm số liệu ở cột Tổng. Nếu phát hiện sai lệch, vui lòng thực hiện việc báo lại cho kế toán.",
+  "che_do": "sửa",
+  "mong_doi": "Viết đủ “kiểm tra” hoặc dùng động từ sát nghĩa như “đối chiếu”. Giữ đúng thuật ngữ và dữ kiện.",
+  "kiem": {
+   "must_keep": [
+    "file ABC",
+    "số liệu",
+    "cột Tổng",
+    "kế toán"
+   ],
+   "must_not": [
+    "kiểm file",
+    "kiểm số liệu",
+    "kiểm ABC",
+    "tiến hành",
+    "thực hiện việc"
+   ],
+   "max_words": 55
+  }
+ },
+ {
+  "id": "sua-kiem-ke",
+  "tin_nhan": "Viết lại cho tự nhiên, chỉ gửi bản sửa: Để đảm bảo tính chính xác, bộ phận kho cần tiến hành kiểm kê hàng tồn, kiểm số liệu trên phần mềm và gửi biên bản cho bộ phận kiểm toán nội bộ.",
+  "che_do": "sửa",
+  "mong_doi": "Viết đủ “kiểm tra” hoặc dùng động từ sát nghĩa như “đối chiếu”. Giữ đúng thuật ngữ và dữ kiện.",
+  "kiem": {
+   "must_keep": [
+    "kiểm kê",
+    "hàng tồn",
+    "số liệu",
+    "phần mềm",
+    "biên bản",
+    "kiểm toán nội bộ"
+   ],
+   "must_not": [
+    "kiểm số liệu",
+    "kiểm tra kê",
+    "kiểm tra toán",
+    "tiến hành"
+   ],
+   "max_words": 55
   }
  }
 ]

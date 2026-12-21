@@ -1,6 +1,6 @@
 # Viết như người · Vietnamese Humanizer
 
-Human voice for Vietnamese (chống giọng văn AI): let AI draft it and still sound like you. Ships the Vietnamese Humanizer Benchmark, now 87 cases, run on Opus, Sonnet and Haiku 5.5, [results below](#vietnamese-humanizer-benchmark).
+Human voice for Vietnamese (chống giọng văn AI): let AI draft it and still sound like you. Ships the Vietnamese Humanizer Benchmark, now 89 cases. See [earlier results for Opus, Sonnet and Haiku 5.5](#vietnamese-humanizer-benchmark).
 
 [![test](https://github.com/anhnx000/viet-nhu-nguoi/actions/workflows/test.yml/badge.svg)](https://github.com/anhnx000/viet-nhu-nguoi/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -184,7 +184,7 @@ Flags are grouped, each with its line number and the matched phrase. The score m
 
 The repo ships a benchmark for AI assistants writing Vietnamese. It checks two things: whether the output reads like a Vietnamese person wrote it, and whether the requester's names, numbers, dates and negations survive. It is rerun whenever the skill changes, and it also runs with the skill off, to show what the model does on its own.
 
-- 87 common cases: 25 edits, 30 new drafts, 18 chat replies in the sender's voice, 10 reviews, plus a summary, a slide deck, a plain question and one case that must come back word for word.
+- 89 common cases: 27 edits, 30 new drafts, 18 chat replies in the sender's voice, 10 reviews, plus a summary, a slide deck, a plain question and one case that must come back word for word.
 - 14 held-out cases that are never used to tune the skill, to catch overfitting to the main set.
 - 73 prompts that test whether the skill loads on its own when it should, including code, factual and math questions where it must stay out.
 - Input files written for the benchmark, with made-up names and numbers. Every case has a reference answer, and that answer must pass all of the case's checks.
@@ -216,7 +216,7 @@ Loading: Claude loaded the skill in 68/68 runs where it should and in none of 63
 To rerun it (needs Claude Code or the Codex CLI):
 
 ```bash
-python3 -I evals/run.py evals/results/try --runs 3              # 87 cases, 3 runs each
+python3 -I evals/run.py evals/results/try --runs 3              # 89 cases, 3 runs each
 python3 -I evals/run.py evals/results/try-base --khong-skill    # same cases, skill off
 python3 -I evals/check.py evals/results/try                     # grade
 ```
@@ -302,6 +302,8 @@ For a piece the AI wrote from scratch, compare it with your brief. Save the note
 ```bash
 python3 -I skills/viet-nhu-nguoi/scripts/check_facts.py --brief brief.txt draft.md
 ```
+
+Use `-` for either file to read text from stdin. The checker treats `8h05` and `08:05` as the same time and warns if `5 triệu` (5 million) becomes `5 tỷ` (5 billion). Check who each amount belongs to by hand. Swapping two people's pay can leave both figures intact.
 
 Output for one of the sample files:
 

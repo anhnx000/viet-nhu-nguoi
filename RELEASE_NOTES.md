@@ -2,6 +2,14 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.28.2
+
+The skill now calls for complete verbs even in editorial notes. The scanner flags clipped phrases such as “kiểm file” and suggests “kiểm tra”. Two new editing cases cover this wording and established terms such as “kiểm kê”. Use `evals/check.py --ids` to grade selected cases.
+
+Two sample letters now stick to the supplied facts. The scanner and fact checker recognize Vietnamese prose with decomposed accents. Code and links retain their original Unicode spelling.
+
+`check_facts.py` now catches changed minutes and minus signs, compares Vietnamese mobile numbers across formats, and warns about changed units and dropped negations. It also handles parentheses in links and accepts one text input from stdin with `-`.
+
 ## 2.28.1
 
 Story structure measured, a small email test, and a correction on GPT's reasoning effort. No rule changes; tables in `evals/README.md`.

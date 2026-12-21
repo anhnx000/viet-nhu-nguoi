@@ -353,8 +353,16 @@ def main():
 
     with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
         errors = sum(pool.map(work, jobs))
-    print(f"\nXong {len(jobs) - errors}/{len(jobs)} lượt. Chấm: python3 -I evals/check.py {args.out}"
-          + (" --trigger" if args.trigger else "") + (" --held-out" if args.held_out else ""))
+    print(f"\nXong {len(jobs) - errors}/{len(jobs)} lượt.")
+    if not args.de:
+        command = ["python3", "-I", "evals/check.py", args.out]
+        if args.trigger:
+            command.append("--trigger")
+        if args.held_out:
+            command.append("--held-out")
+        if args.ids:
+            command.extend(["--ids", *args.ids])
+        print("Chấm:", shlex.join(command))
     sys.exit(1 if errors else 0)
 
 

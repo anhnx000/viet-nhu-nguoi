@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.28.2 (2026-12-21)
+
+`scan.py` nhắc viết đủ “kiểm tra” ở những chỗ như “kiểm ABC”, “kiểm file”, “kiểm số liệu”. Giữ “kiểm kê”, “kiểm thử”, “kiểm toán”. Sửa cách viết cụt trong tài liệu hướng dẫn. Thử 10 lời nhờ qua Claude Code (mỗi đề hai lượt Opus, một lượt Sonnet), chưa thấy lỗi này trong 30 câu trả lời. Khi chạy cả bộ, Opus viết “script kiểm dữ kiện” trong ghi chú sau bài LinkedIn. Đã sửa hướng dẫn, thêm hai đề sửa văn và chấm cả lỗi ở phần ghi chú.
+
+Bộ quét và công cụ so dữ kiện đọc được cả chữ Việt có dấu lưu rời. Mã lệnh vẫn được so nguyên văn.
+
+`check_facts.py` giữ cả phút trong `8h15`, nhận ra dấu âm và nhận ra cùng một số di động Việt Nam dù viết liền hay tách nhóm. Đổi `5 triệu` thành `5 tỷ` hay bỏ chữ “không”, “đừng”, “chẳng” thì có lời nhắc đọc lại. Dấu chấm cuối câu không còn dính vào link. Có thể đọc một bản từ stdin bằng dấu `-`.
+
+`evals/check.py --ids` chấm riêng các đề đã chọn. Đề sửa đoạn văn về làm việc từ xa chấp nhận cả “1 giờ” và “1 tiếng”. Đề mô tả PR nhận thêm cách nói về việc không khôi phục được dữ liệu. Cụm cấm được so cả khi khác chữ hoa, chữ thường.
+
+Sửa hai đáp án mẫu từng kể thêm chuyện ngoài lời dặn. Với đề về khoản nợ thẻ, bộ chấm nhắc khi thiếu nơi làm việc, nguồn tin, lời mẹ chồng hoặc có một số chi tiết bịa từng gặp. Vẫn phải đọc tay để tìm chi tiết khác. Khi dữ kiện ít, bài có thể trượt yêu cầu độ dài.
+
+Chạy Claude Code với Opus 5.5, mỗi đề một lượt. Phần tự động qua 85/89 đề thường và 12/14 đề để riêng. Kết quả này chưa cho biết giọng văn có tự nhiên không.
+
+- Bốn đề thường trượt vì in đậm quá nhiều (`tra-loi-cau-hoi-thuong`), viết “không” thay cho “ko” (`chat-teams-nhan-em`), bài ngắn (`viet-tam-su-du-chuyen`) và độ dài trung bình của câu dưới ngưỡng (`viet-tam-su-lien-mach`).
+- Hai đề để riêng trượt vì bộ chấm tính cả số thứ tự slide và số tự tính từ dữ kiện (`slide-ket-qua-quy`), hoặc in đậm quá nhiều (`hoi-ma-loi-http`). Không dùng hai đề này để chỉnh skill.
+
 ## 2.28.1 (2026-11-30)
 
 Đo cấu trúc truyện, thử nhỏ trên email, đính chính mức suy luận của GPT. Không đổi quy tắc. Bảng số ở `evals/README.md`.

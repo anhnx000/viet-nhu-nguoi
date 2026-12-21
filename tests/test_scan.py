@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import unicodedata
 import unittest
 import zipfile
 
@@ -31,7 +32,39 @@ def groups(text):
     return set(hits)
 
 
+class VietnameseUnicode(unittest.TestCase):
+    def test_decomposed_scan(self):
+        draft = "Mình gửi rồi.\nNhóm tiến hành thực hiện việc rà soát."
+        self.assertIn("động từ rỗng (vi)", groups(draft))
+        self.assertEqual(scan.scan(unicodedata.normalize("NFD", draft)), scan.scan(draft))
+        self.assertFalse(groups(unicodedata.normalize("NFD", "Mẹ đón con ở cổng nhé.")))
+
+    def test_decomposed_facts(self):
+        source = "Mình chưa gửi cho chị Thảo 25 nghìn đồng lúc 8 giờ 05 phút."
+        a, b = map(check_facts.facts, (source, unicodedata.normalize("NFD", source)))
+        self.assertEqual(check_facts.compare(a, b), ([], False))
+        self.assertEqual(check_facts.added(b, a), ([], False))
+
+    def test_code_and_links_stay_literal(self):
+        for source in ("`tên`", "https://example.org/tên"):
+            a, b = map(check_facts.facts, (source, unicodedata.normalize("NFD", source)))
+            self.assertTrue(check_facts.compare(a, b)[1])
+
+
 class DetectsAiTells(unittest.TestCase):
+    def test_shortened_kiem(self):
+        for phrase in ("script kiểm dữ kiện", "Kiểm ABC", "kiểm XYZ", "kiểm DNS", "kiểm file ABC", "kiểm số liệu", "kiểm cấu hình", "kiểm API",
+                       "kiểm lại log", "kiểm kết nối", "kiểm phiên bản", "kiểm dữ liệu"):
+            with self.subTest(phrase=phrase):
+                self.assertIn("viết thiếu “tra” trong “kiểm tra”", groups(phrase))
+
+    def test_legitimate_kiem(self):
+        for phrase in ("Kiểm tra ABC", "KIỂM TRA ABC", "KIỂM KÊ", "kiểm kê", "kiểm toán", "kiểm thử API", "kiểm soát dữ liệu",
+                       "kiểm lỗi", "kiểm định", "kiểm chứng", "kiểm điểm", "đăng kiểm xe", "kiểm hàng",
+                       "bảng kiểm số liệu", "hậu kiểm hồ sơ", "bộ kiểm tra", "`kiểm file`", "kiểm tra lại log"):
+            with self.subTest(phrase=phrase):
+                self.assertNotIn("viết thiếu “tra” trong “kiểm tra”", groups(phrase))
+
     def test_translationese_passive(self):
         self.assertIn("văn dịch (vi)", groups("Tính năng được phát triển bởi đội kỹ sư."))
 
@@ -230,6 +263,87 @@ class CheckFacts(unittest.TestCase):
             b.write_text(new, encoding="utf-8")
             return subprocess.run([sys.executable, "-I", str(FACTS_PATH), str(a), str(b)],
                                   capture_output=True, text=True, encoding="utf-8")
+
+    def test_time_and_sign_changes(self):
+        for old, new in (("8h sáng", "8h tối"), ("8h30p", "8h40p"),
+                         ("lúc 8h15", "lúc 8h45"), ("lúc 8 giờ 05 phút", "lúc 8 giờ 15 phút"),
+                         ("từ 8h15-9h30", "từ 8h15-9h35"), ("-3,5%", "3,5%"),
+                         ("nhiệt độ −5°C", "nhiệt độ 5°C"), ("-5. Trời lạnh.", "Còn 5. Trời lạnh."), ("lỗ -25k", "lỗ 25k"),
+                         ("tăng 12 %", "tăng 12")):
+            with self.subTest(old=old, new=new):
+                a, b = map(check_facts.facts, (old, new))
+                self.assertTrue(check_facts.compare(a, b)[1])
+                self.assertTrue(check_facts.added(a, b)[1])
+
+    def test_equivalent_formats(self):
+        for old, new in (("8h05", "08:05"), ("9h tối", "21h"), ("2h30 chiều", "14:30"),
+                         ("12h trưa", "12:00"), ("8h30p", "08:30"), ("8 giờ 05 phút", "8h05"),
+                         ("8h", "08:00"), ("8 giờ", "8h"), ("8h15-9h30", "08:15–09:30"),
+                         ("−25k", "-25.000"), ("12 %", "12%"), ("- 3 khách", "3 khách"),
+                         ("1.250,50", "1,250.50"), ("8 giờ 2 ngày", "8h 2 ngày"),
+                         ("0,5k", "500"), ("8h 15 khách", "08:00 có 15 khách")):
+            with self.subTest(old=old, new=new):
+                a, b = map(check_facts.facts, (old, new))
+                self.assertEqual(a["số"], b["số"])
+                self.assertEqual(check_facts.added(a, b), ([], False))
+
+    def test_hours_in_words(self):
+        for old, new in (("đợi 3 giờ", "đợi ba giờ"), ("mất hai giờ", "mất 2 giờ"), ("1 tiếng", "1 giờ")):
+            a, b = map(check_facts.facts, (old, new))
+            self.assertEqual(check_facts.compare(a, b), ([], False))
+            self.assertEqual(check_facts.added(a, b), ([], False))
+        a, b = map(check_facts.facts, ("ba khách", "3 giờ"))
+        self.assertTrue(check_facts.compare(a, b)[1])
+
+    def test_negation(self):
+        for word in ("không", "đừng", "chẳng"):
+            lines, failed = check_facts.compare(check_facts.facts(f"Bạn {word} gửi đi."),
+                                                check_facts.facts("Bạn gửi đi."))
+            self.assertFalse(failed)
+            self.assertIn(f"{word} 1→0", " ".join(lines))
+        for phrase in ("không quá 3 ngày", "không gian"):
+            lines, _ = check_facts.compare(check_facts.facts(phrase), check_facts.facts("tối đa 3 ngày"))
+            self.assertNotIn("không 1→0", " ".join(lines))
+
+    def test_links_in_sentences(self):
+        url = "https://example.org/a_(b)?x=1&y=2"
+        for text in (f"Xem {url}.", f"[xem]({url})", f"“{url}”", f"({url}),"):
+            self.assertEqual(check_facts.facts(text)["link"], {url})
+        self.assertTrue(check_facts.compare(check_facts.facts(url), check_facts.facts(url[:-1] + "3"))[1])
+
+    def test_changed_units_warn_even_when_numbers_match(self):
+        for old, new in (("giá 5 triệu", "giá 5 tỷ"), ("đợi 3 ngày", "đợi 3 tuần"),
+                         ("5 kg và 7 g", "7 kg và 5 g"), ("tệp 10MB", "tệp 10GB")):
+            for check in (check_facts.compare, check_facts.added):
+                with self.subTest(old=old, new=new, check=check):
+                    lines, failed = check(check_facts.facts(old), check_facts.facts(new))
+                    self.assertFalse(failed)
+                    self.assertIn("[xem lại] đơn vị", " ".join(lines))
+
+    def test_unit_aliases_and_context(self):
+        for old, new in (("5 tỉ", "5 tỷ đồng"), ("3 kg", "3kg"), ("5 triệu", "5 triệu đồng"),
+                         ("12 tháng trước", "12 tháng sau"), ("3 ngày, 3 tuần", "3 tuần, 3 ngày"),
+                         ("3 người", "3 ngày"), ("5 triệu", "6 tỷ")):
+            lines, _ = check_facts.compare(check_facts.facts(old), check_facts.facts(new))
+            self.assertNotIn("đơn vị", " ".join(lines))
+
+    def test_mobile_numbers(self):
+        for number in ("0900 123 456", "090.012.3456", "090-012-3456", "+84 900 123 456"):
+            a = check_facts.facts(number)
+            self.assertEqual(a["số"], {"0900123456"})
+            self.assertTrue(check_facts.added(a, check_facts.facts("0900 123 465"))[1])
+        self.assertEqual(check_facts.facts("0900 123\n456")["số"], {"0900", "123", "456"})
+
+    def test_read_one_side_from_stdin(self):
+        with tempfile.TemporaryDirectory() as d:
+            source = pathlib.Path(d, "goc.md")
+            source.write_text("Họp lúc 8h15.", encoding="utf-8")
+            for args, expected in (([str(source), "-"], 0), (["--brief", "-", str(source)], 0),
+                                   (["-", "-"], 2)):
+                result = subprocess.run([sys.executable, "-I", str(FACTS_PATH), *args],
+                                        input="Họp lúc 08:15.", capture_output=True, encoding="utf-8")
+                self.assertEqual(result.returncode, expected, result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
 
     def test_same_facts_pass(self):
         r = self.run_check("Bản 2.3 được phát hành bởi đội Android lúc 15:00 ngày 30/4.",

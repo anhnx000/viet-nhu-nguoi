@@ -1,11 +1,11 @@
 # Bộ đề thử skill
 
-`scenarios.json` có 87 tình huống thường gặp, dùng khi chỉnh skill. `held-out.json` có 14 đề để riêng, chỉ chạy trên bản đã chốt. Mỗi đề có `tin_nhan` là lời người dùng, `tep` (nếu có) là file đầu vào, `mong_doi` là điều người đọc cần thấy trong câu trả lời, `kiem` là phần script đếm được. `trigger.json` có 41 lời nhờ để thử skill có tự bật đúng lúc không, `trigger-held-out.json` có 32 lời nhờ để riêng cho phần này. File trong `inputs/` là văn viết ra để thử, tên người và số liệu đều bịa.
+`scenarios.json` có 89 tình huống thường gặp, dùng khi chỉnh skill. `held-out.json` có 14 đề để riêng, chỉ chạy trên bản đã chốt. Mỗi đề có `tin_nhan` là lời người dùng, `tep` (nếu có) là file đầu vào, `mong_doi` là điều người đọc cần thấy trong câu trả lời, `kiem` là phần script đếm được. `trigger.json` có 41 lời nhờ để thử skill có tự bật đúng lúc không, `trigger-held-out.json` có 32 lời nhờ để riêng cho phần này. File trong `inputs/` là văn viết ra để thử, tên người và số liệu đều bịa.
 
 ## Chạy
 
 ```bash
-python3 -I evals/run.py evals/results/<bản> --runs 3            # 87 đề, mỗi đề 3 lượt
+python3 -I evals/run.py evals/results/<bản> --runs 3            # 89 đề, mỗi đề 3 lượt
 python3 -I evals/run.py evals/results/<bản>-held-out --held-out --runs 3
 python3 -I evals/run.py evals/results/<bản>-khong-skill --khong-skill   # cùng đề, không bật skill
 python3 -I evals/run.py evals/results/trigger-<bản> --trigger --runs 3   # skill có tự bật đúng lúc không
@@ -22,6 +22,8 @@ python3 -I evals/run.py evals/results/<tên> --de <file.json>      # chạy bộ
 ```bash
 python3 -I evals/check.py evals/results/<bản> [--held-out]
 ```
+
+Khi chỉ chạy vài đề, thêm `--ids` sau tên thư mục để chấm đúng nhóm đó. Ví dụ, `python3 -I evals/check.py evals/results/thu --ids spoken-phu-dinh sua-thong-bao` chấm hai đề. Nếu thiếu bài của một trong hai đề, lượt ấy vẫn trượt. Bỏ `--ids` thì chấm cả bộ.
 
 Phần nội dung quyết định đề qua hay trượt, gồm số chữ, cụm phải giữ, cụm cấm, số liệu tự thêm, điểm `scan.py`. Đường đọc (`must_read`, `must_not_read`, `max_refs`, tức trợ lý có mở đúng file trong `references/` không) chấm riêng thành một chỉ số, không làm đề trượt, vì câu trả lời đúng thì quan trọng hơn đường đi tới nó. Đường đọc vẫn đáng xem, vì nó cho biết câu trả lời đúng là nhờ skill hay nhờ mô hình tự biết.
 
@@ -43,7 +45,7 @@ Bản cũ của `scan.py` lấy bằng `git show <commit>:skills/viet-nhu-nguoi/
 
 ## Đáp án mẫu
 
-Mỗi đề có một đáp án mẫu trong `dap-an/<id>.md`, phải qua `check.py`. `tests/test_package.py` kiểm điều này, và kiểm thêm chiều ngược lại: câu trả lời rỗng phải trượt mọi đề, chép nguyên file đầu vào phải trượt mọi đề có file (trừ bốn đề mà bản gốc vốn đã tự nhiên). Sửa `kiem` mà đáp án mẫu trượt thì xem lại điều kiện trước khi sửa đáp án.
+Mỗi đề có một đáp án mẫu trong `dap-an/<id>.md`, phải qua `check.py`. `tests/test_package.py` kiểm tra cả chiều ngược lại: câu trả lời rỗng phải trượt mọi đề, chép nguyên file đầu vào phải trượt mọi đề có file (trừ bốn đề mà bản gốc vốn đã tự nhiên). Sửa `kiem` mà đáp án mẫu trượt thì xem lại điều kiện trước khi sửa đáp án.
 
 ## Đề để riêng
 
