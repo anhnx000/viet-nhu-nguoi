@@ -22,6 +22,7 @@ Chọn dòng sát việc được nhờ nhất. Chỉ mở thêm tài liệu khi
 | Soạn email, thông báo, báo cáo, bài viết từ dữ kiện | [Viết mới](references/draft.md) |
 | Sửa bản nháp | [Sửa văn bản](references/edit.md). Khi ghi trực tiếp, đọc thêm [sửa trong file](references/edit-file.md). |
 | “Chỉ nhận xét”, “soi giọng AI” | [Soi lỗi và dẫn số mục](references/review.md) |
+| Bình luận dưới bài đăng của người khác | Viết ngay một câu chừng chục chữ: lời chúc, lời chia buồn, hoặc một câu về đúng một thứ trong bài. Chủ bài vừa kể xong nên đừng điểm lại chi tiết hay mở bằng “Đọc tới đoạn...”. Đừng hẹn, hứa thay người dùng. Họ dặn ý gì thì theo ý đó. |
 | Trả lời tin nhắn theo cuộc trò chuyện | [Chat theo người nhận](references/chat.md) |
 | Làm slide, chuẩn bị lời thuyết trình hoặc đề xuất nhiều trang | [Slide và ghi chú](references/slides.md) |
 | Quét chữ, soát tiêu đề hay so hai file PPTX | [Soát file trình chiếu](references/slides-review.md) |

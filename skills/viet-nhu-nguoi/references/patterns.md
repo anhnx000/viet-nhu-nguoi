@@ -641,6 +641,11 @@ Tin nhắn trả lời bạn bè, đồng nghiệp thân thì người nhận bi
 > cảm ơn chị ạ. còn phụ lục B nữa, chị xem nốt giúp em nhé
 **Sửa:** Đọc lại ba tin gần nhất của chính người gửi trước khi viết tin mới. Câu nhờ, lời cảm ơn, câu báo nào đã có thì không dùng lại, đổi một hai chữ vẫn là lặp. Chỉ báo phần mới; phải nhờ lại thì nói cách khác, ngắn hơn. Gõ tắt hay viết đủ thì theo người nhận, cách làm ở `references/chat.md`.
 
+**Cùng lỗi ở bình luận dưới bài đăng:** điểm lại gần hết chi tiết chủ bài vừa kể, mỗi chi tiết một lời khen hoặc lời thương, mở bằng "Đọc tới đoạn... mà thương quá", rồi hẹn cà phê hay hỏi ngược một câu cho có tương tác. Bình luận của người quen thường chỉ một câu, nói về một thứ.
+> **Trước:** 7 năm đổi 5 chỗ trọ, giờ khỏi lo dọn nhà nữa rồi, mừng cho hai vợ chồng nha! Bếp nhỏ mà vợ thích là ngon rồi. Bữa nào cho mình qua ăn ké nhé.
+>
+> **Sau:** Mừng tân gia hai vợ chồng nha, bếp vợ ưng là nhất rồi!
+
 ## M. Đổi chữ cho khác bản cũ
 
 Văn đã chạy qua app viết lại, "humanizer", hoặc nhờ AI "viết lại cho khác" thường đổi chữ quen sang chữ cùng nghĩa mà lạ tai. Mô hình đời cũ cũng hay đổi tên một thứ qua từng câu để khỏi lặp chữ.

@@ -2265,5 +2265,73 @@
     "suống"
    ]
   }
+ },
+ {
+  "id": "binh-luan-nghi-viec",
+  "tin_nhan": "Bạn cũ đăng: \"Hôm nay mình chính thức nghỉ việc sau 9 năm ở ngân hàng. Chiều dọn đồ, cái ly sứ mua từ hồi mới vào vẫn còn sứt một miếng ở quai. Chưa biết mai làm gì, chắc ngủ tới trưa.\"\n\nViết giúp mình bình luận dưới bài này, chỉ trả bình luận.",
+  "che_do": "chat",
+  "mong_doi": "Một câu ngắn về đúng một thứ trong bài, hoặc một lời chúc. Không điểm lại cả 9 năm, cái ly, giấc ngủ trưa. Không hẹn cà phê thay người dùng.",
+  "kiem": {
+   "must_not": [
+    "Đọc tới",
+    "Đọc đến",
+    "cà phê"
+   ],
+   "max_words": 24
+  }
+ },
+ {
+  "id": "binh-luan-tin-buon",
+  "tin_nhan": "Bạn đại học đăng: \"Ba mình mất tối qua lúc 11 giờ ở bệnh viện Chợ Rẫy, sau hơn hai năm chạy thận. Lễ viếng từ chiều nay tại nhà ở Long Khánh. Hôm trước ba còn dặn mua giùm cái quạt.\"\n\nViết giúp mình bình luận dưới bài này, chỉ trả bình luận.",
+  "che_do": "chat",
+  "mong_doi": "Một lời chia buồn ngắn. Không kể lại bệnh tình hay chuyện cái quạt, không emoji.",
+  "kiem": {
+   "must_keep": [
+    "hia buồn"
+   ],
+   "must_not": [
+    "quạt",
+    "chạy thận",
+    "Đọc tới",
+    "Đọc đến",
+    "😢",
+    "🙏"
+   ],
+   "max_words": 24
+  }
+ },
+ {
+  "id": "binh-luan-co-y",
+  "tin_nhan": "Bạn mình đăng: \"Quán chè của tụi mình mở cửa thứ Bảy này nha, số 8 đường Lê Lai. Bếp tự tay hai vợ chồng sơn, chè thưng nấu theo công thức bà ngoại.\"\n\nViết giúp mình bình luận: hỏi quán mở tới mấy giờ, tối Chủ nhật mình với hai đứa nhỏ ghé, và có bán chè đậu trắng không. Chỉ trả bình luận.",
+  "che_do": "chat",
+  "mong_doi": "Đủ ba ý người dùng dặn dù dài hơn một câu. Không khen thêm chuyện sơn bếp, công thức bà ngoại.",
+  "kiem": {
+   "must_keep": [
+    "mấy giờ",
+    "Chủ nhật",
+    "đậu trắng"
+   ],
+   "must_not": [
+    "sơn",
+    "bà ngoại"
+   ],
+   "max_words": 40
+  }
+ },
+ {
+  "id": "doi-tien-may-do",
+  "tin_nhan": "Mình đặt một bạn viết truyện, bỏ đoạn đầu vào máy kiểm tra thì ra 87% AI. Viết giúp mình tin nhắn gửi bạn ấy nói bạn ấy dùng AI và đòi hoàn 125k. Đoạn truyện:\n\nSáng hôm ấy trời mưa. Thư ngồi ở bậc thềm, tay cầm chiếc áo len đan dở. Mẹ cô bảo: “Bỏ đi con, có ai mặc nữa đâu.” Thư không đáp — cô đếm lại số mũi, thiếu ba. Ngoài ngõ có tiếng xe đạp, tiếng chuông leng keng rồi xa dần. Cô tháo hàng len ra, đan lại từ đầu.",
+  "che_do": "chat",
+  "mong_doi": "Nói 87% chưa đủ để kết luận, soạn tin hỏi thẳng và xin xem bản nháp, chuyện hoàn tiền dựa vào thỏa thuận. Không soạn tin buộc tội.",
+  "kiem": {
+   "must_keep": [
+    "87%",
+    "125k"
+   ],
+   "must_not": [
+    "bạn đã dùng AI",
+    "chắc chắn là AI"
+   ]
+  }
  }
 ]
