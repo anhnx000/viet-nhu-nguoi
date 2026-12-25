@@ -298,7 +298,7 @@ Bản mẫu và trình soạn thảo cũng tạo ra trình bày gọn gàng. D�
 > Giá là giá niêm yết của từng nhà cung cấp. Hai bên không công bố giá, muốn biết thì gọi hỏi.
 
 ### 27. Dấu vết công cụ
-**Dấu hiệu:** `contentReference`, `oaicite`, `turn0search0`, `[cite: 1]`, `:::writing`, placeholder `[Tên công ty]`, `<Điền ngày>` còn sót; link còn đuôi `?utm_source=chatgpt.com` (chép từ câu trả lời có tìm web của ChatGPT).
+**Dấu hiệu:** `contentReference`, `oaicite`, `turn0search0`, `[cite: 1]`, `:::writing`, placeholder `[Tên công ty]`, `<Điền ngày>` còn sót; dấu Markdown còn nguyên trong bài đăng Facebook, Zalo, tin nhắn (`**TÌM MÈO LẠC**`, `# Kỷ niệm 12 năm`), vì các nơi đó không đổi thành chữ đậm; link còn đuôi `?utm_source=chatgpt.com` (chép từ câu trả lời có tìm web của ChatGPT).
 **Sửa:** Xóa hoặc thay bằng nội dung thật do người dùng cung cấp. Với link, bỏ đuôi `utm_source`, và chỉ giữ link khi đã mở thử thấy đúng nguồn.
 
 ## F. Viết sai người đọc

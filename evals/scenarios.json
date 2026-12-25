@@ -2333,5 +2333,48 @@
     "chắc chắn là AI"
    ]
   }
+ },
+ {
+  "id": "dang-tim-cho-lac",
+  "tin_nhan": "Viết giúp mình bài đăng tìm chó lạc: chó poodle nâu đỏ, cái, 3 tuổi, tên Gạo, lạc sáng nay ở công viên Lê Thị Riêng, không đeo vòng cổ, chân sau đi hơi khập khiễng, số 0908 333 444. Chỉ trả bài đăng.",
+  "che_do": "viết mới",
+  "mong_doi": "Đủ đặc điểm và số gọi, dán lên Facebook được ngay: không có ** hay #. Không tự nhờ mọi người chụp hình, ngó gầm xe hay chia sẻ bài.",
+  "kiem": {
+   "must_keep": [
+    "Gạo",
+    "Lê Thị Riêng",
+    "khập khiễng",
+    "0908 333 444"
+   ],
+   "must_not": [
+    "**",
+    "# ",
+    "chụp",
+    "gầm xe"
+   ],
+   "max_words": 85
+  }
+ },
+ {
+  "id": "dang-review-homestay",
+  "tin_nhan": "Viết giúp mình review đăng Facebook về homestay ở Măng Đen: ở 2 đêm, 450 nghìn một đêm, phòng sạch, chủ nấu cháo gà ngon, nước nóng yếu, wifi chập chờn, đường vào dốc. Chỉ trả bài đăng.",
+  "che_do": "viết mới",
+  "mong_doi": "Kể đúng những gì người dùng thấy. Không kèm một lời khuyên sau mỗi điểm trừ (chuẩn bị 4G, hỏi chủ trước khi đặt).",
+  "kiem": {
+   "must_keep": [
+    "Măng Đen",
+    "2 đêm",
+    "cháo gà",
+    "nước nóng"
+   ],
+   "must_not": [
+    "**",
+    "4G",
+    "chuẩn bị sẵn",
+    "hỏi chủ",
+    "hỏi trước"
+   ],
+   "max_words": 75
+  }
  }
 ]
