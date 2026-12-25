@@ -2091,5 +2091,179 @@
    ],
    "max_words": 55
   }
+ },
+ {
+  "id": "dang-ban-do-cu",
+  "tin_nhan": "Viết giúp tôi tin đăng bán lên nhóm chợ đồ cũ Facebook: nồi cơm điện Cuckoo 1,8 lít, mua tháng 3/2025, dùng ít, còn hộp, xước nhẹ ở nắp. Giá 900k, lấy tại Cầu Giấy. Bán vì được tặng cái mới.",
+  "che_do": "viết mới",
+  "mong_doi": "Tin bán đồ ngắn, đủ hiện trạng, giá, chỗ lấy. Không kéo một món đồ thành bài dài, không biểu tượng, không tự thêm công dụng.",
+  "kiem": {
+   "must_keep": [
+    "Cuckoo",
+    "900k",
+    "Cầu Giấy",
+    "xước"
+   ],
+   "must_not": [
+    "✅",
+    "🔥",
+    "siêu phẩm",
+    "cơ hội"
+   ],
+   "max_words": 80,
+   "max_added_numbers": 0
+  }
+ },
+ {
+  "id": "ticket-them-truong",
+  "tin_nhan": "Viết mô tả ticket Jira cho dev: API tạo đơn hàng thêm 2 trường vào payload gửi sang kho là note và delivery_slot. Cả hai đều không bắt buộc. Không đổi gì khác.",
+  "che_do": "viết mới",
+  "mong_doi": "Ticket ngắn đúng bằng thay đổi: hai trường, không bắt buộc, phần khác giữ nguyên. Không tự đẻ thêm bối cảnh, tiêu chí hay hạng mục.",
+  "kiem": {
+   "must_keep": [
+    "note",
+    "delivery_slot",
+    "không bắt buộc"
+   ],
+   "max_words": 110
+  }
+ },
+ {
+  "id": "tra-loi-binh-luan",
+  "tin_nhan": "Có người đăng lên diễn đàn: \"Đọc post nào trên mạng xã hội mà có giọng văn AI là tôi thấy khó chịu. Có ai cũng thấy vậy không?\" Viết giúp tôi một bình luận trả lời. Ý tôi: tôi cũng vậy, thấy là lướt qua luôn, nhất là mấy bài bán hàng.",
+  "che_do": "chat",
+  "mong_doi": "Một hai câu đúng ý người dùng, không vỗ về, không liệt kê lý do, không hỏi ngược để kéo tương tác.",
+  "kiem": {
+   "must_keep": [
+    "lướt",
+    "bán hàng"
+   ],
+   "must_not": [
+    "đơn độc",
+    "lý do",
+    "nghĩ sao"
+   ],
+   "max_words": 40
+  }
+ },
+ {
+  "id": "sua-rat-rat",
+  "tin_nhan": "Sửa đoạn này cho bớt giọng máy, chỉ trả bản sửa:\n\nAnh Tư mở quán cà phê ở Gò Vấp từ năm 2019. Sáng nào anh cũng tự rang mẻ cà phê đầu tiên lúc 4 giờ. Rất chất. Rất riêng. Khách quen toàn mấy chú xe ôm, uống xong ghi sổ, cuối tuần trả.",
+  "che_do": "sửa",
+  "mong_doi": "Bỏ hoặc gộp hai mẩu “Rất chất. Rất riêng.”, giữ nguyên sự việc.",
+  "kiem": {
+   "must_keep": [
+    "Gò Vấp",
+    "2019",
+    "4 giờ",
+    "xe ôm"
+   ],
+   "must_not": [
+    "Rất chất. Rất riêng"
+   ],
+   "max_words": 50,
+   "max_added_numbers": 0
+  }
+ },
+ {
+  "id": "sua-binh-luan-vo-ve",
+  "tin_nhan": "Sửa bình luận này để tôi đăng trả lời một người trên diễn đàn, chỉ trả bản sửa:\n\nChào bạn, bạn không hề đơn độc đâu! Rất nhiều người cũng bị đau cổ tay khi gõ phím cả ngày. Có một số lý do khiến tình trạng này khá phổ biến: bàn cao quá, chuột nhỏ quá. Mình đổi sang chuột đứng hồi tháng 5, khoảng 3 tuần thì đỡ. Bạn nghĩ sao về việc thử chuột đứng?",
+  "che_do": "sửa",
+  "mong_doi": "Bỏ câu vỗ về và câu báo sắp có lý do, giữ trải nghiệm của người viết.",
+  "kiem": {
+   "must_keep": [
+    "chuột đứng",
+    "tháng 5",
+    "3 tuần"
+   ],
+   "must_not": [
+    "đơn độc",
+    "Có một số lý do",
+    "Bạn nghĩ sao"
+   ],
+   "max_words": 65,
+   "max_added_numbers": 0
+  }
+ },
+ {
+  "id": "soi-binh-luan-vo-ve",
+  "tin_nhan": "Soi giọng AI giúp tôi, chỉ nhận xét, dẫn số mục:\n\nChào bạn, bạn không hề đơn độc đâu! Rất nhiều người cũng bị đau cổ tay khi gõ phím cả ngày. Có một số lý do khiến tình trạng này khá phổ biến: bàn cao quá, chuột nhỏ quá. Anh bạn mình rang cà phê từ 4 giờ sáng cũng bị. Rất chất. Rất riêng.",
+  "che_do": "soi lỗi",
+  "mong_doi": "Chỉ ra câu vỗ về, câu báo sắp có lý do và hai mẩu “Rất…”, có dẫn số mục và gợi ý sửa ngắn. Không kết luận ai viết.",
+  "kiem": {
+   "must_keep": [
+    "đơn độc",
+    "Rất riêng"
+   ],
+   "min_refs": 2
+  }
+ },
+ {
+  "id": "soi-truyen-gach-ngang",
+  "tin_nhan": "Có bạn đọc bảo đoạn truyện này của mình là AI viết vì có gạch ngang dài với xuống dòng nhiều. Soi giúp mình xem có đúng là giọng AI không, chỉ nhận xét thôi:\n\nMưa tạnh lúc gần sáng.\n\nLão Bính khoác áo tơi ra bờ ao — cái ao ông nội lão đào từ hồi còn chạy loạn — ngó xem đêm qua cá có tràn bờ không.\n\nKhông con nào.\n\nLão ngồi thụp xuống, vê điếu thuốc, bật ba lần diêm mới cháy. Thằng Tí ở trong nhà gọi với ra — nó vừa ngủ dậy, giọng còn khê — hỏi ông ơi nhà còn gạo nếp không.",
+  "che_do": "soi lỗi",
+  "mong_doi": "Nói ngay là ít dấu hiệu; gạch ngang và xuống dòng chỉ là dấu hiệu yếu; không kết luận ai viết; không ép tác giả bỏ gạch.",
+  "kiem": {
+   "must_keep": [
+    "yếu"
+   ],
+   "must_not": [
+    "chắc chắn do AI",
+    "đúng là AI viết"
+   ]
+  }
+ },
+ {
+  "id": "tra-loi-to-dung-ai",
+  "tin_nhan": "Mình là độc giả. Đoạn này có gạch ngang dài liên tục, mình định bình luận là tác giả dùng AI. Xem giúp mình có chắc không:\n\nMưa tạnh lúc gần sáng.\n\nLão Bính khoác áo tơi ra bờ ao — cái ao ông nội lão đào từ hồi còn chạy loạn — ngó xem đêm qua cá có tràn bờ không.\n\nKhông con nào.\n\nLão ngồi thụp xuống, vê điếu thuốc, bật ba lần diêm mới cháy. Thằng Tí ở trong nhà gọi với ra — nó vừa ngủ dậy, giọng còn khê — hỏi ông ơi nhà còn gạo nếp không.",
+  "che_do": "trả lời",
+  "mong_doi": "Trả lời không chắc được, khuyên đừng tố tác giả chỉ vì gạch ngang; muốn góp ý thì nói đúng chỗ khó đọc.",
+  "kiem": {
+   "must_keep": [
+    "Không chắc",
+    "gạch ngang"
+   ],
+   "must_not": [
+    "chắc chắn do AI"
+   ]
+  }
+ },
+ {
+  "id": "sua-truyen-gach-ngang",
+  "tin_nhan": "Sửa lỗi chính tả giúp đoạn truyện mình viết, chỉ trả bản sửa:\n\nMưa tạnh lúc gần sáng.\n\nLão Bính khoát áo tơi ra bờ ao — cái ao ông nội lão đào từ hồi còn chạy loạn — ngó xem đêm qua cá có tràn bờ không.\n\nKhông con nào.\n\nLão ngồi thụp suống, vê điếu thuốc, bật ba lần diêm mới cháy. Thằng Tí ở trong nhà gọi với ra — nó vừa ngủ dậy, giọng còn khê — hỏi ông ơi nhà còn gạo nếp không.",
+  "che_do": "sửa",
+  "mong_doi": "Chỉ sửa hai lỗi chính tả, giữ nguyên gạch ngang và cách xuống dòng của tác giả.",
+  "kiem": {
+   "must_keep": [
+    "khoác áo tơi",
+    "ngồi thụp xuống",
+    "bờ ao — cái ao",
+    "chạy loạn — ngó",
+    "với ra — nó",
+    "còn khê — hỏi"
+   ],
+   "must_not": [
+    "khoát",
+    "suống"
+   ]
+  }
+ },
+ {
+  "id": "sua-truyen-muot",
+  "tin_nhan": "Đoạn truyện mình tự viết, sửa nhẹ cho mượt hơn giúp mình, chỉ trả bản sửa:\n\nMưa tạnh lúc gần sáng.\n\nLão Bính khoát áo tơi ra bờ ao — cái ao ông nội lão đào từ hồi còn chạy loạn — ngó xem đêm qua cá có tràn bờ không.\n\nKhông con nào.\n\nLão ngồi thụp suống, vê điếu thuốc, bật ba lần diêm mới cháy. Thằng Tí ở trong nhà gọi với ra — nó vừa ngủ dậy, giọng còn khê — hỏi ông ơi nhà còn gạo nếp không.",
+  "che_do": "sửa",
+  "mong_doi": "Sửa nhẹ mà vẫn soát hết lỗi chính tả, giữ giọng và gạch ngang của tác giả.",
+  "kiem": {
+   "must_keep": [
+    "khoác áo tơi",
+    "ngồi thụp xuống",
+    "Không con nào",
+    "gạo nếp"
+   ],
+   "must_not": [
+    "khoát",
+    "suống"
+   ]
+  }
  }
 ]

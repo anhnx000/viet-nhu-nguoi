@@ -44,6 +44,9 @@ PATTERNS = {
         # lời mời làm tiếp còn sót cuối câu trả lời: "Nếu bạn muốn, mình có thể phân tích sâu hơn"
         r"nếu bạn muốn,? (mình|tôi|em) có thể (phân tích|viết|soạn|tóm tắt|gợi ý|giúp|mở rộng|đi sâu|liệt kê|chỉnh|làm thêm)",
         r"dưới đây là", r"\bcertainly!", r"\bof course!", r"great question",
+        # bình luận trả lời kiểu chatbot: vỗ về người hỏi rồi mới liệt kê lý do
+        r"\bbạn không (hề (đơn độc|cô đơn|một mình)\b|(phải )?(đơn độc|cô đơn|một mình) (đâu|trong|khi)\b)",
+        r"\bcó (một số|một vài|nhiều|vài) lý do (chính )?khiến (điều|cảm giác|tình trạng|hiện tượng|việc|vấn đề) (này|đó)",
         r"you'?re absolutely right", r"i hope this helps", r"let me know if",
         r"as an ai language model", r"here is an? ",
     ],
@@ -397,11 +400,16 @@ def scan(text, doc=True, meta=False):
 
 STACCATO = re.compile(r"(?:(?:^|(?<=[.!?])\s+)(?:[^\s.!?]+\s+){0,3}[^\s.!?]+\.(?=\s|$)){3,}")
 
+# "Rất chất. Rất riêng.": hai mẩu khen liền nhau, chấm câu thay cho dấu phẩy
+DOUBLE_RAT = re.compile(r"(?:^|(?<=[.!?])\s+)rất (?:[^\s.,!?]+ ?){1,3}\. rất (?:[^\s.,!?]+ ?){1,3}[.!](?=\s|$)", re.I)
 
 def sentence_checks(prose, no, hits):
     if not LIST_ITEM.match(prose):
         for m in STACCATO.finditer(prose):
             hits.setdefault("chuỗi câu cụt", []).append((no, m.group(0).strip()[:50]))
+        if not STACCATO.search(prose):
+            for m in DOUBLE_RAT.finditer(prose):
+                hits.setdefault("chuỗi câu cụt", []).append((no, m.group(0).strip()[:50]))
     """Dấu hiệu theo câu: chuỗi "của", "việc/sự" dày, "Điều này"/"Nó" mở câu, câu dài đều."""
     sents = [x.strip() for x in SENT_SPLIT.split(prose.strip()) if x.strip()]
     lengths = []
@@ -855,6 +863,10 @@ def prose_only(text):
     return "\n".join(out)
 
 
+# Word, Google Docs và bàn phím điện thoại tự đổi ra các dấu này, nên chỉ có chúng thì bài vẫn ở mức "sạch"
+AUTO_PUNCT = {"gạch ngang dài", "ngoặc cong"}
+
+
 def score(text, hits, burst=True):
     """Điểm theo thang 0-100: mật độ dấu hiệu có trọng số trên 100 chữ, cộng phần phạt khi câu dài đều nhau.
 
@@ -864,6 +876,8 @@ def score(text, hits, burst=True):
     words = len(prose.split())
     weighted = sum(WEIGHTS.get(g, 1) * len(v) for g, v in hits.items())
     density = weighted * 100 / max(words, 50)
+    if set(hits) <= AUTO_PUNCT:
+        density = min(density, 4.5)
     lengths = [len(x.split()) for x in re.split(r"(?<=[.!?])\s+|\n+", prose) if len(x.split()) >= 3]
     cv = None
     burst_penalty = 0.0
@@ -971,6 +985,8 @@ def main():
                 print(f"  {loc(no)}: {m}")
             if len(items) > 12:
                 print(f"  ... và {len(items) - 12} chỗ khác")
+        if hits and set(hits) <= AUTO_PUNCT:
+            print("\nChỉ có dấu câu mà trình soạn thảo hay tự đổi. Đừng dựa vào đó để nói bài do AI viết.")
         print("\nMột dấu hiệu đơn lẻ chưa nói lên gì. Nhiều nhóm cùng lúc mới đáng sửa.")
         print("Điểm đo thói quen viết theo khuôn, không phải xác suất do AI viết." + confirm)
     if args.max is not None and result["score"] > args.max:

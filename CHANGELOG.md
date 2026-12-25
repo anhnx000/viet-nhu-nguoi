@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.29.0 (2026-12-25)
+
+Lấy lời chê văn AI của người đọc trên VOZ, Tinh tế và Facebook làm đề thử, vá chỗ `scan.py` bỏ lọt, sửa một câu trong `SKILL.md` cho Opus 5.6.
+
+- `SKILL.md`: thư xin duyệt, xin lùi hạn thì mở bằng lời xin kèm số hoặc ngày mới, lý do để câu sau. Trên Opus 5.6, đề `giong-ten-thang` hay trượt vì thư báo trễ trước rồi mới xin: gộp các lượt, bản cũ mở bằng lời xin 2/10 bài, bản mới 4/4 (đề này dùng để chỉnh). Trên ba thư chưa dùng để chỉnh, mỗi thư ba lượt: 5/9 lên 9/9. Đặt luật ở `references/voice.md` thì không có tác dụng vì cả chín lượt mô hình không mở file đó.
+- `scan.py` bắt thêm câu vỗ về kiểu chatbot trong bình luận ("bạn không một mình đâu", "bạn không hề đơn độc", "có một số lý do khiến tình trạng này…") và hai mẩu "Rất… Rất…" tách thành câu riêng ("Rất chất. Rất riêng."). Test cả hai chiều.
+- Đo câu vỗ về trên 24 bình luận Opus 5.6 viết khi không bật skill, đề chưa dùng để chỉnh: bắt 9 bài. Cùng đề, bật skill: 0/24 bài có câu này. Cặp "Rất… Rất…" chưa gặp trong các bài đó nên chưa biết tỉ lệ bắt được.
+- Đo báo nhầm trên 50 bài VnExpress trước 11/2022 (42.760 chữ) và 484 bình luận của một thread VOZ, phần lớn từ năm 2020 (22.636 chữ): hai luật không báo bài nào. Hai kho này gần như không có lời an ủi, nên chưa biết luật báo nhầm bao nhiêu trên lời động viên người thật viết. Gặp câu đó trong văn người dùng tự viết thì hỏi trước khi bỏ.
+- Thêm sáu đề: `dang-ban-do-cu`, `ticket-them-truong`, `tra-loi-binh-luan`, `sua-rat-rat`, `sua-binh-luan-vo-ve`, `soi-binh-luan-vo-ve`. Bản 2.28.2 qua cả 18/18 lượt trên Opus 5.6, nên không thêm luật viết cho các lời chê này, chỉ giữ đề làm chốt chặn.
+- Chạy cả bộ trên Opus 5.6 với bản cuối, mỗi đề một lượt: 97/99 đề thường, 13/14 đề để riêng. Hai đề thường trượt là `luot-hai-bai-pm` (`scan.py` chấm 11, quá 9) và `viet-tam-su-lien-mach` (câu ngắn hơn ngưỡng). Lượt ngay trước khi sửa cách tính điểm dấu câu cũng qua 97/99, đề trượt là `viet-tin-cat-nuoc` thay cho `luot-hai-bai-pm`.
+- Hai lượt trước đó trên bộ 95 đề qua 93 và 89 đề. Năm đề mới trượt được chạy lại bốn lượt trên cả hai bản: bản cũ qua 13/20 lượt, bản mới 14/20, nên chênh lệch là dao động giữa các lượt. Vì vậy đừng coi 97/99 là tiến bộ so với hai lượt 93 và 89 đề.
+- Thêm ba đề theo chiều ngược lại: `soi-truyen-gach-ngang`, `tra-loi-to-dung-ai`, `sua-truyen-gach-ngang`. Trên Facebook, nhiều người viết và dịch truyện bực vì bị tố dùng AI chỉ do có gạch ngang dài, hay xuống dòng. Skill qua 9/9 lượt: coi gạch ngang là dấu hiệu yếu, khuyên đừng tố, giữ nguyên gạch khi chỉ được nhờ sửa chính tả.
+- `SKILL.md`: bài viết, truyện, email được nhờ sửa, kể cả sửa nhẹ, thì soát chính tả từng chữ. Nhờ "sửa nhẹ cho mượt" một đoạn có "khoát áo", bản trước để sót lỗi ở 5/6 lượt, bản này 0/3. Trên một đoạn mới có ba lỗi, bản trước sót một lỗi ở 1/3 lượt, bản này 0/3. Thêm đề `sua-truyen-muot`.
+- `scan.py`: bài chỉ có gạch ngang dài và ngoặc cong thì giữ ở mức "sạch" (dưới 10 điểm), kèm lời nhắc đừng dựa vào đó để nói bài do AI viết. Trước đây một đoạn kể chuyện thường có hai dấu này bị chấm 13 điểm. Có dấu hiệu khác đi kèm thì vẫn tính đủ. Sửa theo bình luận dưới hai bài Facebook: nhiều người bị nghi dùng AI vì những dấu mà Word, Google Docs, OnlyOffice hay bàn phím điện thoại tự tạo ra.
+- Trên Facebook đọc được một lời chê, ba bài phản đối việc tố oan và khoảng 30 bình luận dưới hai trong ba bài đó. Không đưa tên người, tên nhóm hay nguyên văn vào repo, ví dụ trong test là câu tự đặt.
+
 ## 2.28.2 (2026-12-21)
 
 `scan.py` nhắc viết đủ “kiểm tra” ở những chỗ như “kiểm ABC”, “kiểm file”, “kiểm số liệu”. Giữ “kiểm kê”, “kiểm thử”, “kiểm toán”. Sửa cách viết cụt trong tài liệu hướng dẫn. Thử 10 lời nhờ qua Claude Code (mỗi đề hai lượt Opus, một lượt Sonnet), chưa thấy lỗi này trong 30 câu trả lời. Khi chạy cả bộ, Opus viết “script kiểm dữ kiện” trong ghi chú sau bài LinkedIn. Đã sửa hướng dẫn, thêm hai đề sửa văn và chấm cả lỗi ở phần ghi chú.

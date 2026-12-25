@@ -2,6 +2,22 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.29.0
+
+This release starts from complaints Vietnamese readers posted about AI-sounding text on VOZ, Tinh tế and Facebook, and adjusts one rule for Opus 5.6.
+
+Requests for approval or a new deadline now open with the request and the new date or amount, with the reason after it. On three emails not used for tuning, three runs each, drafts that opened this way went from 5/9 to 9/9.
+
+The scanner flags chatbot-style comforting replies (“bạn không một mình đâu”) and paired “Rất… Rất…” fragments. The comforting phrase appeared in 9 of 24 forum replies written by Opus 5.6 without the skill and in none of 24 with it. Neither rule fired on 50 news articles from before November 2022 or on 484 forum comments, most of them from 2020. Those texts contain few words of comfort, so the false-positive rate on genuine encouragement is unknown.
+
+Vietnamese fiction writers on Facebook also complain about being accused of using AI over em dashes. Three new cases check that the skill treats dashes as weak evidence and keeps them when asked only to fix spelling. The previous rules already passed all nine runs.
+
+Text whose only signals are long dashes and curly quotes now stays in the “clean” band, because word processors and phone keyboards insert those marks on their own.
+
+Light edits of stories, articles and emails now include a word-by-word spelling check.
+
+Ten new benchmark cases bring the set to 99. One run of this version on Opus 5.6 passed 97/99 common cases and 13/14 held-out cases. Earlier runs during development passed 93/95 and 89/95, so single-run totals vary.
+
 ## 2.28.2
 
 The skill now calls for complete verbs even in editorial notes. The scanner flags clipped phrases such as “kiểm file” and suggests “kiểm tra”. Two new editing cases cover this wording and established terms such as “kiểm kê”. Use `evals/check.py --ids` to grade selected cases.

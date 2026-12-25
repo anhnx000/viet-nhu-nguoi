@@ -1,0 +1,1 @@
+Chào bạn, gõ phím cả ngày thì nhiều người cũng bị đau cổ tay lắm, thường là do bàn cao quá hoặc chuột nhỏ quá. Mình đổi sang chuột đứng hồi tháng 5, khoảng 3 tuần thì đỡ. Bạn thử chuột đứng xem sao?

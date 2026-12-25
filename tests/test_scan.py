@@ -96,6 +96,33 @@ class DetectsAiTells(unittest.TestCase):
         self.assertIn("dấu vết công cụ", groups("Theo [báo cáo](https://example.vn/a?utm_source=chatgpt.com), lãi tăng."))
         self.assertIn("dấu vết công cụ", groups("Nguồn: https://example.vn/a?id=3&utm_source=chatgpt.com"))
 
+    def test_chatbot_comforting_reply(self):
+        for ai in ("Chào bạn, bạn không hề đơn độc đâu! Nhiều người cũng thấy vậy.",
+                   "Bạn không một mình đâu, nhiều người cũng ngại gọi điện lắm.",
+                   "Có một số lý do khiến tình trạng này khá phổ biến: bàn cao, chuột nhỏ."):
+            self.assertIn("lời chatbot", groups(ai))
+        for human in ("Mình cũng bị y vậy, đổi chuột đứng ba tuần thì đỡ.",
+                      "Bà cụ sống đơn độc trong căn nhà cuối xóm.",
+                      "Tối nay bạn không một mình đi về được thì gọi mình đón.",
+                      "Có nhiều lý do khiến anh nghỉ việc, trong đó có chuyện lương trả chậm."):
+            self.assertNotIn("lời chatbot", groups(human))
+
+    def test_editor_punctuation_alone_stays_clean(self):
+        human = ("Mẹ dặn tôi trước lúc lên xe: “Tới nơi thì gọi, đừng để mẹ chờ.” Tôi ừ — rồi quên mất.\n\n"
+                 "Xe hỏng ở Phan Rang — bác tài chui gầm hì hục cả tiếng — khách ngồi gốc me ăn bánh tráng.\n\n"
+                 "Tối tôi mới nhớ ra. Mẹ bắt máy ngay — “Mẹ có chờ đâu, mẹ đang coi phim.”")
+        hits = scan.scan(human)[0]
+        self.assertIn("gạch ngang dài", hits)
+        self.assertLess(scan.score(human, hits)["score"], 10)
+        ai = human + "\n\nHy vọng bài viết này hữu ích — đừng ngần ngại liên hệ!"
+        self.assertGreaterEqual(scan.score(ai, scan.scan(ai)[0])["score"], 10)
+
+    def test_doubled_very_fragments(self):
+        self.assertIn("chuỗi câu cụt", groups("Anh tự rang cà phê lúc 4 giờ. Rất chất. Rất riêng."))
+        for human in ("Phim hay, rất đời, rất thật.", "Phở ngon. Rất nóng. Quán đông nên phải chờ.",
+                      "Rất vui được gặp anh. Rất mong anh ghé lại nhà em dịp Tết."):
+            self.assertNotIn("chuỗi câu cụt", groups(human))
+
     def test_chatbot_offer_to_go_deeper(self):
         self.assertIn("lời chatbot", groups("Nếu bạn muốn, mình có thể phân tích sâu hơn về cách nhận ra bài AI."))
 

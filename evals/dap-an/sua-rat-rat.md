@@ -1,0 +1,1 @@
+Anh Tư mở quán cà phê ở Gò Vấp từ năm 2019. Sáng nào anh cũng tự rang mẻ cà phê đầu tiên lúc 4 giờ. Khách quen toàn mấy chú xe ôm, uống xong ghi sổ, cuối tuần trả.

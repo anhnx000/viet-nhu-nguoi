@@ -1,0 +1,1 @@
+Tôi cũng vậy, thấy là lướt qua luôn, nhất là mấy bài bán hàng.
