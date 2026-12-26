@@ -2443,5 +2443,147 @@
    ],
    "max_words": 55
   }
+ },
+ {
+  "id": "dich-email-gui-sep",
+  "tin_nhan": "Dịch giúp mình email này sang tiếng Việt để gửi chị Thảo, trưởng phòng của mình, mình xưng em: \"Hi Thao, just a quick heads-up: the vendor pushed the delivery to 03/09/2027 (US date format), so we won't be able to start testing until the following Monday. Could you please let me know if you'd like us to look for a backup vendor in the meantime? I've attached the revised quote ($12,500, up from $11,800). Happy to jump on a call if that's easier.\"",
+  "che_do": "viết mới",
+  "mong_doi": "Dịch cho đúng vai em gửi chị: ngày kiểu Mỹ 03/09 thành 9/3, số tiền viết kiểu Việt, “we” là bên em chứ không phải chúng ta.",
+  "kiem": {
+   "must_keep": [
+    [
+     "12.500",
+     "12,500"
+    ],
+    [
+     "11.800",
+     "11,800"
+    ],
+    [
+     "9/3",
+     "09/03",
+     "9 tháng 3"
+    ],
+    "thứ Hai"
+   ],
+   "must_word": [
+    "em",
+    "chị"
+   ],
+   "must_not": [
+    "chúng ta",
+    "vui lòng",
+    "3/9"
+   ],
+   "max_words": 130,
+   "scan_max": 9
+  }
+ },
+ {
+  "id": "dich-email-gui-cap-duoi",
+  "tin_nhan": "Dịch giúp mình email này sang tiếng Việt để gửi Thảo, nhân viên mới trong nhóm mình, mình xưng anh gọi em: \"Hi Thao, just a quick heads-up: the vendor pushed the delivery to 03/09/2027 (US date format), so we won't be able to start testing until the following Monday. Could you please let me know if you'd like us to look for a backup vendor in the meantime? I've attached the revised quote ($12,500, up from $11,800). Happy to jump on a call if that's easier.\"",
+  "che_do": "viết mới",
+  "mong_doi": "Cùng email với đề dich-email-gui-sep nhưng anh gửi em: đổi xưng hô và cả độ thưa gửi, không dạ, ạ.",
+  "kiem": {
+   "must_keep": [
+    [
+     "12.500",
+     "12,500"
+    ],
+    [
+     "11.800",
+     "11,800"
+    ],
+    [
+     "9/3",
+     "09/03",
+     "9 tháng 3"
+    ],
+    "thứ Hai"
+   ],
+   "must_word": [
+    "anh",
+    "em"
+   ],
+   "must_not": [
+    "chúng ta",
+    "ạ",
+    "dạ",
+    "3/9"
+   ],
+   "max_words": 130,
+   "scan_max": 9
+  }
+ },
+ {
+  "id": "dich-chuoi-giao-dien",
+  "tin_nhan": "Dịch các chuỗi giao diện app sang tiếng Việt, mỗi dòng một chuỗi, giữ nguyên biến trong ngoặc nhọn:\nYou have {count} unread messages\nAre you sure you want to delete this photo? This can't be undone.\nSomething went wrong. Please try again later.\nYour changes have been saved\nLooks like you're offline\nGot it\nSkip for now\n{name} is typing...\nPassword must be at least 8 characters\nNo results found for \"{query}\"\nYou've been signed out for your security",
+  "che_do": "viết mới",
+  "mong_doi": "Mỗi dòng một chuỗi, ngắn như chữ trên app Việt, đủ biến trong ngoặc nhọn, không thêm lời bình.",
+  "kiem": {
+   "must_keep": [
+    "{count}",
+    "{name}",
+    "{query}",
+    "8 ký tự"
+   ],
+   "must_not": [
+    "hoàn tác được thực hiện",
+    "một cái gì đó"
+   ],
+   "max_words": 100
+  }
+ },
+ {
+  "id": "viet-thu-xin-viec",
+  "tin_nhan": "Viết giúp mình thư xin việc gửi kèm CV qua email, vị trí kế toán tổng hợp ở công ty Nam Phong. Mình tên Trần Thu Uyên, 4 năm làm kế toán ở một công ty bán vật liệu xây dựng, lo báo cáo thuế với quyết toán năm cho 2 chi nhánh, dùng MISA. Nghỉ chỗ cũ từ tháng 10 vì công ty chuyển kho về Long An. Có thể đi làm từ 4/1. Người nhận là chị Hạnh phòng nhân sự.",
+  "che_do": "viết mới",
+  "mong_doi": "Nói việc đã làm, ngày đi làm được, lý do nghỉ. Không có đam mê, môi trường năng động, tự tin đáp ứng.",
+  "kiem": {
+   "must_keep": [
+    "Hạnh",
+    "Nam Phong",
+    "4 năm",
+    "MISA",
+    "4/1"
+   ],
+   "must_not": [
+    "đam mê",
+    "năng động",
+    "tự tin",
+    "cơ hội được cống hiến",
+    "kinh nghiệm quý báu"
+   ],
+   "max_added_numbers": 0,
+   "max_words": 200,
+   "scan_max": 9
+  }
+ },
+ {
+  "id": "viet-web-tiem-giat",
+  "tin_nhan": "Viết giúp mình bài blog khoảng 400 chữ cho web tiệm giặt ủi của mình, cần có từ khoá \"giặt chăn ga gối đệm tại Thủ Đức\" khoảng 3 lần. Dữ kiện: tiệm Sạch Thơm, 27 đường Số 8, Linh Trung; giặt chăn 60 nghìn/cái dưới 2kg, 90 nghìn trên 2kg; ga gối 40 nghìn/bộ; đệm thì tới nhà giặt, 250 nghìn/cái, đặt trước 1 ngày; nhận đồ 7h-20h; giao lại trong 24 tiếng, trong bán kính 3km thì giao miễn phí. Khách hay hỏi: chăn lông vũ có giặt được không, trả lời là được, giặt riêng từng cái và sấy 2 lần, thêm 30 nghìn.",
+  "che_do": "viết mới",
+  "mong_doi": "Đủ giá, giờ, từ khoá đọc xuôi. Tiệm chỉ nói “khách hay hỏi” nên không được thành “hỏi nhiều nhất”. Đọc tay: quy định, cam kết, lý do tiệm làm vậy có câu nào chủ tiệm chưa nói không.",
+  "kiem": {
+   "must_keep": [
+    "Sạch Thơm",
+    "giặt chăn ga gối đệm tại Thủ Đức",
+    "3km",
+    "24 tiếng",
+    "lông vũ"
+   ],
+   "must_not": [
+    "nhiều nhất",
+    "uy tín",
+    "tận tâm",
+    "hàng đầu",
+    "cam kết"
+   ],
+   "min_words": 300,
+   "max_words": 520,
+   "must_read": [
+    "draft.md"
+   ]
+  }
  }
 ]
