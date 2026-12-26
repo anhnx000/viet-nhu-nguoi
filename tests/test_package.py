@@ -226,7 +226,7 @@ class Evals(unittest.TestCase):
 
     def test_lost_fact_fails(self):
         sc = self.scenarios["viet-tin-cat-nuoc"]
-        good = "Thứ Năm 17/12 tòa B cắt nước từ 9h đến 15h để sửa bể ngầm, có gì gọi ban quản lý 0900 000 000."
+        good = "Thứ Năm 18/3 tòa B cắt nước từ 9h đến 15h để sửa bể ngầm, có gì gọi ban quản lý 0900 000 000."
         self.assertEqual(self.check.check(sc, good), [])
         self.assertTrue(self.check.check(sc, good.replace("15h", "16h")))
 

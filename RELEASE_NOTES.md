@@ -2,6 +2,18 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.30.0
+
+This release compares the skill's output with posts Vietnamese people wrote on Facebook in 2021, before ChatGPT.
+
+Listings, lost-and-found posts, group questions and thank-you posts are now short, keep the user's own words, and use the stock phrases people expect (“chính chủ”, “xin hậu tạ”) without labels or bullets. Eighteen real posts were locked away before tuning. Judged one at a time, drafts written from the same facts were called AI in 14 of 72 judgements, down from 23 of 72. Genuine posts were called AI in none of 18, and drafts without the skill in 16 of 18.
+
+Placed next to the real post, the draft is still recognised almost every time (72/72 before and after). The judges point to clipped sentences, repeated words and shifting pronouns in the real posts. The skill does not imitate those.
+
+Comments under someone else's post are now one sentence about one thing. Text meant for Facebook, Zalo or chat no longer carries Markdown marks or unrequested tips. Personal stories sent to a newspaper join related events instead of giving each fact its own sentence.
+
+Nine new cases bring the set to 108. One run of this version on Opus 5.6 passed 107/108 common cases and 13/14 held-out cases. A run earlier the same day passed 104/108 and 12/14.
+
 ## 2.29.0
 
 This release starts from complaints Vietnamese readers posted about AI-sounding text on VOZ, Tinh tế and Facebook, and adjusts one rule for Opus 5.6.

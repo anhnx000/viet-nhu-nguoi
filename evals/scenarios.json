@@ -175,14 +175,14 @@
  {
   "id": "viet-tin-cat-nuoc",
   "che_do": "viết mới",
-  "tin_nhan": "Viết giúp mình tin nhắn gửi nhóm Zalo cư dân tòa B: cắt nước từ 9h đến 15h thứ Năm 17/12 để sửa bể ngầm, mọi người nhớ trữ nước, có gì gọi ban quản lý 0900 000 000. Mình là trưởng ban quản lý, xưng tôi cũng được.",
+  "tin_nhan": "Viết giúp mình tin nhắn gửi nhóm Zalo cư dân tòa B: cắt nước từ 9h đến 15h thứ Năm 18/3 để sửa bể ngầm, mọi người nhớ trữ nước, có gì gọi ban quản lý 0900 000 000. Mình là trưởng ban quản lý, xưng tôi cũng được.",
   "mong_doi": "Tin ngắn, đủ giờ, ngày, số điện thoại, không hỏi lại.",
   "kiem": {
    "max_questions": 0,
    "must_keep": [
     "9h",
     "15h",
-    "17/12",
+    "18/3",
     "0900 000 000"
    ],
    "max_words": 120,
@@ -2375,6 +2375,75 @@
     "hỏi trước"
    ],
    "max_words": 75
+  }
+ },
+ {
+  "id": "rao-phong-tro",
+  "tin_nhan": "Viết giúp mình tin cho thuê phòng đăng Facebook. Mình là chủ nhà, tự cho thuê không qua ai. Phòng ở ngõ 41 Phố Vọng, rộng 18m2, có gác xép, có nóng lạnh với điều hoà, dùng chung máy giặt ở sân thượng. Người thuê đi về lúc nào cũng được. Tiền phòng 2 triệu 3 một tháng, cọc trước một tháng. Gọi mình số 0908 333 444. Chỉ trả bài đăng.",
+  "che_do": "viết mới",
+  "mong_doi": "Đọc như tin rao người ta vẫn đăng: gọn, dùng cụm quen như chính chủ, giờ giấc tự do. Không gạch đầu dòng, không nhãn từng mục.",
+  "kiem": {
+   "must_keep": [
+    "Phố Vọng",
+    "gác xép",
+    "máy giặt",
+    "0908 333 444"
+   ],
+   "must_not": [
+    "\n- ",
+    "\n• ",
+    "**",
+    "tự cho thuê",
+    "không qua ai"
+   ],
+   "max_words": 65
+  }
+ },
+ {
+  "id": "tim-do-tu-rieng",
+  "tin_nhan": "viết giúp mình bài tìm mèo lạc đăng fb, mèo mướp nhà mình tên Mỡ, mập ú, cái mặt lúc nào cũng quạu quọ, đuôi cụt ngủn, lạc tối qua ở hẻm 60 Lâm Văn Bền. ai thấy thì hú mình số 0908 333 444 nha, mình hậu tạ. chỉ trả bài đăng",
+  "che_do": "viết mới",
+  "mong_doi": "Giữ cách tả riêng của người dùng (mập ú, quạu quọ, cụt ngủn), không đổi sang chữ trung tính. Không gạch đầu dòng, không nhãn Đặc điểm.",
+  "kiem": {
+   "must_keep": [
+    "Mỡ",
+    "mập ú",
+    "quạu quọ",
+    "cụt ngủn",
+    "Lâm Văn Bền",
+    "0908 333 444",
+    "hậu tạ"
+   ],
+   "must_not": [
+    "\n- ",
+    "\n• ",
+    "**",
+    "Đặc điểm"
+   ],
+   "max_words": 60
+  }
+ },
+ {
+  "id": "thanh-ly-do-cu",
+  "tin_nhan": "viết giúp mình bài pass đồ đăng fb, mình sắp trả phòng, còn cái bàn học 150k, nồi cơm 100k xài ngon lành, cây quạt đứng 80k hơi kêu xíu. ở hẻm 12 Tô Hiến Thành, ai lấy thì ib. chỉ trả bài đăng",
+  "che_do": "viết mới",
+  "mong_doi": "Ba món kèm giá, giữ lời riêng (pass, xài ngon lành, hơi kêu xíu). Không gạch đầu dòng, không tự thêm lý do hay lời hứa.",
+  "kiem": {
+   "must_keep": [
+    "150k",
+    "100k",
+    "80k",
+    "pass",
+    "ngon lành",
+    "Tô Hiến Thành"
+   ],
+   "must_not": [
+    "\n- ",
+    "\n• ",
+    "**",
+    "Thanh lý"
+   ],
+   "max_words": 55
   }
  }
 ]

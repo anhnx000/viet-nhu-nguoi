@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.30.0 (2026-12-26)
+
+So bài skill viết với bài người Việt thật đăng Facebook năm 2021, trước khi có ChatGPT, rồi sửa những chỗ khác nhau.
+
+- `SKILL.md`: thêm dòng cho bài rao, tìm đồ, tuyển người, hỏi nhóm, cảm ơn, chúc mừng: viết gọn, không nhãn hay gạch đầu dòng, giữ từ riêng của người dùng, dùng cụm quen như "chính chủ", "xin hậu tạ". Mục 67 có thêm ví dụ.
+- Đo trên 44 bài thật thuộc 19 loại: rút dữ kiện thành lời nhờ, cho skill viết lại, mỗi đề hai lượt, Opus 5.6 chấm giấu nguồn. 18 bài khoá riêng từ đầu, không dùng khi chỉnh. Trên 18 bài đó, chấm từng bài một, số bài bị cho là do AI viết từ 23/72 xuống 14/72 (chấm hai lần). Khi lời nhờ dùng từ của chính người đăng thì từ 5/36 xuống 2/36. Bài người thật là 0/18, không bật skill là 16/18. Mẫu nhỏ, nên đọc là có chiều giảm.
+- **Chưa đạt:** đặt bài người và bài máy cạnh nhau thì người chấm vẫn nhận ra gần hết, 72/72 ở cả hai bản (lời nhờ dùng từ của người đăng: 68/72 và 69/72). Lý do hay nêu là bài người thật câu cụt, lặp từ, đổi xưng hô giữa chừng, còn bài máy câu tròn và đều. Skill không bắt chước các chỗ đó, vì cố ý viết lủng củng là làm hỏng bài của người dùng.
+- `SKILL.md`: bình luận dưới bài đăng của người khác chỉ một câu, nói về một thứ, không điểm lại cả bài, không hẹn hay hứa thay người dùng. Hai đề chốt chặn từ 0/8 lên 8/8 lượt. Mục 66 có thêm ví dụ.
+- `SKILL.md`: bài dán lên Facebook, Zalo, tin nhắn không dùng dấu Markdown (từ 9/34 bài còn `**` xuống 0/34), không tự thêm ngày, lời nhờ, mẹo hay hướng dẫn.
+- `references/draft.md`: thêm ví dụ nối câu cho bài tâm sự. Opus 5.6 đọc lời dặn cũ mà vẫn chặt mỗi câu một ý. Đề `viet-tam-su-lien-mach` từ 1/4 lên 4/4 lượt. Một đề mới cùng loại từ khoảng 13 lên 17 chữ một câu; một lá thư và một bài đăng nhóm thì không đổi.
+- Thêm chín đề, thành 108: `binh-luan-nghi-viec`, `binh-luan-tin-buon`, `binh-luan-co-y`, `doi-tien-may-do`, `dang-tim-cho-lac`, `dang-review-homestay`, `rao-phong-tro`, `tim-do-tu-rieng`, `thanh-ly-do-cu`. Ba đề cuối: trước khi thêm dòng bài rao qua 4/12 lượt, sau khi thêm 12/12.
+- Đề `viet-tin-cat-nuoc` dùng ngày 17/12 nay đã qua, trợ lý nhắc là đúng mà bị chấm trượt. Đổi sang 18/3.
+- Chạy cả bộ trên Opus 5.6 với bản cuối, mỗi đề một lượt: 107/108 đề thường, 13/14 đề để riêng. Trượt `soi-truyen-gach-ngang` (trả lời đúng ý nhưng không dùng chữ "yếu") và `slide-ket-qua-quy` (tự tính thêm số, bản cũ cũng trượt). Lượt trước khi sửa `draft.md` và ngày của đề cúp nước qua 104/108 và 12/14.
+
 ## 2.29.0 (2026-12-25)
 
 Lấy lời chê văn AI của người đọc trên VOZ, Tinh tế và Facebook làm đề thử, vá chỗ `scan.py` bỏ lọt, sửa một câu trong `SKILL.md` cho Opus 5.6.
@@ -15,7 +29,6 @@ Lấy lời chê văn AI của người đọc trên VOZ, Tinh tế và Facebook
 - `SKILL.md`: bài viết, truyện, email được nhờ sửa, kể cả sửa nhẹ, thì soát chính tả từng chữ. Nhờ "sửa nhẹ cho mượt" một đoạn có "khoát áo", bản trước để sót lỗi ở 5/6 lượt, bản này 0/3. Trên một đoạn mới có ba lỗi, bản trước sót một lỗi ở 1/3 lượt, bản này 0/3. Thêm đề `sua-truyen-muot`.
 - `scan.py`: bài chỉ có gạch ngang dài và ngoặc cong thì giữ ở mức "sạch" (dưới 10 điểm), kèm lời nhắc đừng dựa vào đó để nói bài do AI viết. Trước đây một đoạn kể chuyện thường có hai dấu này bị chấm 13 điểm. Có dấu hiệu khác đi kèm thì vẫn tính đủ. Sửa theo bình luận dưới hai bài Facebook: nhiều người bị nghi dùng AI vì những dấu mà Word, Google Docs, OnlyOffice hay bàn phím điện thoại tự tạo ra.
 - Trên Facebook đọc được một lời chê, ba bài phản đối việc tố oan và khoảng 30 bình luận dưới hai trong ba bài đó. Không đưa tên người, tên nhóm hay nguyên văn vào repo, ví dụ trong test là câu tự đặt.
-- `SKILL.md`: thêm dòng cho bài rao, tìm đồ, tuyển người, hỏi nhóm, cảm ơn, chúc mừng trên Facebook, Zalo: viết gọn, không nhãn hay gạch đầu dòng, giữ từ riêng của người dùng, dùng cụm quen của loại bài, không diễn lại thành câu dài. So với bài người thật đăng năm 2021, 25 đề, mỗi đề hai lượt: chấm từng bài riêng, số bài bị cho là AI từ 21/52 còn 11/50, và từ 10/50 còn 4/50 khi lời nhờ dùng từ của chính người đăng (người thật 0/26). Các đề này dùng để chỉnh. Chấm theo cặp người và máy thì người chấm vẫn nhận ra 100/100, không đổi so với bản cũ. Chưa đo trên nhóm bài để riêng và chưa chạy lại cả bộ đề sau thay đổi này.
 
 ## 2.28.2 (2026-12-21)
 

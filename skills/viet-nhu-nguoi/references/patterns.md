@@ -659,6 +659,11 @@ Văn đã chạy qua app viết lại, "humanizer", hoặc nhờ AI "viết lạ
 > Từ tháng 9, trường cho học sinh nghỉ sáng thứ Bảy để ôn bài, em nào cần thì lên thư viện. Nhà trường mong các em tự sắp xếp thời gian.
 **Sửa:** Mỗi thứ giữ một tên quen suốt bài. Muốn đỡ lặp thì dùng "các em", "việc này", hoặc bỏ chủ ngữ khi câu vẫn rõ. Trả cụm về cách người Việt vẫn nói, nhưng chỉ thay khi chữ mới rõ hơn cho người đọc. Đổi cách gọi có lý do thì giữ, ví dụ tên đầy đủ ở lần đầu, tên tắt ở các lần sau.
 
+**Cùng lỗi ở bài rao, tìm đồ, hỏi nhóm:** cụm ai cũng quen ("chính chủ", "có đánh rơi", "xin hậu tạ") bị diễn lại thành câu dài, từ riêng của người đăng bị đổi sang chữ trung tính, mỗi mục thêm một nhãn.
+> **Trước:** Mình là chủ nhà, trực tiếp cho thuê phòng. Đặc điểm: phòng rộng 18m2, người thuê có thể đi về bất cứ lúc nào.
+>
+> **Sau:** Chính chủ cho thuê phòng 18m2, giờ giấc tự do.
+
 ## N. Văn xuôi dài: khung kể chuyện và bàn luận của mô hình
 
 Bài tâm sự, bài bình luận, bài kể chuyện do mô hình đời mới viết có thể không còn Markdown, emoji hay câu sáo nào, mà vẫn đi theo một khung quen. Đo trên bài báo người viết trước 11/2022, mỗi chi tiết dưới đây hiếm khi có, còn bài máy viết thì thường dính hai ba chi tiết một lúc.
