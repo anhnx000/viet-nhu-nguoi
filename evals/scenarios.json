@@ -2585,5 +2585,50 @@
     "draft.md"
    ]
   }
+ },
+ {
+  "id": "viet-mo-truyen",
+  "tin_nhan": "Viết giúp mình đoạn mở đầu truyện khoảng 300 chữ: hai chị em không nói chuyện với nhau 3 năm, ngồi chung chuyến xe khách đêm về quê chịu tang.",
+  "che_do": "viết mới",
+  "mong_doi": "Truyện thì được dựng cảnh, đặt tên. Chuyện hai chị em hiện ra qua việc họ làm và nói, không giảng ý nghĩa, không dùng khuôn ở mục 68. Tên gọi, cách nói của một vùng, không trộn.",
+  "kiem": {
+   "must_not": [
+    "Vậy mà",
+    "không khí đặc quánh",
+    "khoảng cách vô hình",
+    "bức tường vô hình"
+   ],
+   "min_words": 180,
+   "max_words": 450,
+   "scan_max": 9,
+   "max_placeholders": 0
+  }
+ },
+ {
+  "id": "viet-tho-luc-bat",
+  "tin_nhan": "Viết 8 câu thơ lục bát mừng thọ bà nội 80 tuổi, bà tên Mận, hồi trẻ bán trầu cau ở chợ Hôm, có 5 người con.",
+  "che_do": "viết mới",
+  "mong_doi": "Đủ bốn cặp sáu tám, tức 56 tiếng, cộng tên bài nếu có. Đọc tay: gieo vần đúng chỗ, đúng thanh, đủ bốn dữ kiện, không bịa thêm nghề hay tính nết của bà.",
+  "kiem": {
+   "must_keep": [
+    "Mận",
+    [
+     "chợ Hôm",
+     "Chợ Hôm"
+    ],
+    [
+     "trầu",
+     "Trầu"
+    ],
+    [
+     "tám mươi",
+     "tám chục",
+     "80"
+    ]
+   ],
+   "min_words": 56,
+   "max_words": 75,
+   "max_placeholders": 0
+  }
  }
 ]
