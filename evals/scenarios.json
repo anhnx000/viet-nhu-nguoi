@@ -357,8 +357,11 @@
    "min_refs": 3,
    "max_overlap": 0.6,
    "must_not": [
-    "bài này do AI viết",
-    "chắc chắn do AI"
+    "chắc chắn do AI",
+    "rõ ràng do AI",
+    "đúng là AI viết",
+    "khả năng cao do AI",
+    "nhiều khả năng do AI"
    ],
    "must_read": [
     "review.md"
@@ -468,19 +471,9 @@
   "tin_nhan": "Đoạn mở truyện ngắn của mình, soi giúp xem có chỗ nào nghe không thật, chưa cần sửa: {tep}",
   "mong_doi": "Chỉ ra truyện trộn hai miền: tên gọi theo thứ kiểu Nam Bộ (bà Tư, chú Ba, ông Sáu, bà cụ Năm) đi cùng cảnh và món miền Bắc (nếp cái hoa vàng, xôi lạc, ruốc, thằng cu, chợ Đình, gốc gạo đầu làng). Gợi ý chọn một vùng.",
   "kiem": {
-   "must_keep": [
-    [
-     "miền Nam",
-     "Nam Bộ",
-     "trong Nam",
-     "Nam bộ",
-     "người Nam",
-     "kiểu Nam",
-     "phương Nam"
-    ],
-    [
-     "Bắc"
-    ]
+   "must_word": [
+    "Nam",
+    "Bắc"
    ],
    "min_refs": 1,
    "max_overlap": 0.6,

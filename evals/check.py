@@ -219,6 +219,9 @@ def check(scenario, reply, root=ROOT, saved=None):
         deliverable = re.split(r"\n\s*-{3,}\s*\n", reply)[0]
         lines, _ = check_facts.added(brief, check_facts.facts(POINTER.sub(" ", deliverable)))
         extra = [n for line in lines if line.startswith("[LỖI] số") for n in line.split(": ", 1)[1].split(", ")]
+        # "4/1" viết đủ thành "4/1/2027" là suy ra từ ngày đang viết, không phải số bịa
+        dated = [n for n in extra if n.count("/") == 2 and check_facts.canon(n).rpartition("/")[0] in brief["số"]]
+        extra = [n for n in extra if n not in dated]
         need(len(extra) <= rules["max_added_numbers"], f"tự thêm số không có trong lời dặn: {', '.join(extra)}")
     if "min_mean_sentence" in rules:
         # thư, bài tâm sự người viết trung bình 21 chữ một câu; bản chặt mỗi câu một ý chỉ 14-15 chữ

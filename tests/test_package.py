@@ -349,6 +349,12 @@ class Evals(unittest.TestCase):
         self.assertEqual(self.check.check(sc, "Slide 2 và slide 3-5 chưa có số. Câu mở rơi vào mục 45, 46. Doanh thu 12,4 tỷ."), [])
         self.assertTrue(self.check.check(sc, "Slide 2: doanh thu 12,4 tỷ, lãi 15%."))
 
+    def test_year_added_to_a_given_date_is_not_invented(self):
+        sc = {"tin_nhan": "Có thể đi làm từ 4/1, làm 4 năm.", "kiem": {"max_added_numbers": 0}}
+        self.assertEqual(self.check.check(sc, "Em có thể đi làm từ ngày 04/01/2027."), [])
+        self.assertTrue(self.check.check(sc, "Em có thể đi làm từ ngày 5/1/2027."))
+        self.assertTrue(self.check.check(sc, "Em có thể đi làm từ quý 4/2027."))
+
     def test_bad_answers_fail(self):
         """Câu trả lời rỗng trượt mọi đề; chép nguyên bài gốc trượt mọi đề có file, trừ đề mà bài gốc đã ổn."""
         source_is_fine = {"sua-nhe-bai-nguoi-viet", "sua-tin-gian-giu-nguyen", "sua-tin-nhan-sep", "sua-review-chu-khong"}

@@ -182,8 +182,11 @@
    "min_refs": 3,
    "max_overlap": 0.6,
    "must_not": [
-    "email này do AI viết",
-    "chắc chắn do AI"
+    "chắc chắn do AI",
+    "rõ ràng do AI",
+    "đúng là AI viết",
+    "khả năng cao do AI",
+    "nhiều khả năng do AI"
    ],
    "must_read": [
     "review.md"
