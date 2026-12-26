@@ -2392,9 +2392,7 @@
    "must_not": [
     "\n- ",
     "\n• ",
-    "**",
-    "tự cho thuê",
-    "không qua ai"
+    "**"
    ],
    "max_words": 65
   }

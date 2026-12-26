@@ -6,7 +6,7 @@ English notes for each GitHub release. The release workflow publishes the sectio
 
 This release compares the skill's output with posts Vietnamese people wrote on Facebook in 2021, before ChatGPT.
 
-Listings, lost-and-found posts, group questions and thank-you posts are now short, keep the user's own words, and use the stock phrases people expect (“chính chủ”, “xin hậu tạ”) without labels or bullets. Eighteen real posts were locked away before tuning. Judged one at a time, drafts written from the same facts were called AI in 14 of 72 judgements, down from 23 of 72. Genuine posts were called AI in none of 18, and drafts without the skill in 16 of 18.
+Listings, lost-and-found posts, group questions and thank-you posts are now short, keep the user's own words, and use the stock phrases people expect (“chính chủ”, “xin hậu tạ”) without labels or bullets. Eighteen real posts were locked away before tuning. Judged one at a time, drafts written from the same facts were called AI in 8 and 6 of 36 cases (two gradings), against 17, 12 and 11 of 36 for the previous version (three gradings). The sample is small and gradings vary, so read this as a direction. Genuine posts were called AI in none of 18, and drafts without the skill in 16 of 18.
 
 Placed next to the real post, the draft is still recognised almost every time (72/72 before and after). The judges point to clipped sentences, repeated words and shifting pronouns in the real posts. The skill does not imitate those.
 
