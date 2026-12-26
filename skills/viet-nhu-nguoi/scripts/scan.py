@@ -700,6 +700,33 @@ QUOTED_SPEECH = re.compile(
     r'["“]([^"“”\n]{10,160}[?!])["”]')
 
 
+TONES = "\u0300\u0301\u0303\u0309\u0323"
+# Phụ âm đầu trái luật chính tả: ngh, gh chỉ đứng trước i, e, ê; ng, g, c thì ngược lại ("gì" là ngoại lệ).
+# So trên chữ đã bỏ dấu thanh và dấu mũ. Không xét k: "kó", "kủa" thường là viết kiểu teencode có chủ ý.
+BAD_ONSET = re.compile(r"ngh[aou]|gh[aou]|ng[ie]|ge|c[ie]")
+NOT_TYPO = {"êđê", "résumé", "môđun", "gét"}  # "gét gô" là tiếng lóng
+
+
+def typos(text):
+    """Chữ gõ sai chắc chắn: hai tiếng dính nhau ("đỡđược") và phụ âm đầu trái luật ("nghành").
+
+    Đây là lỗi gõ, không phải dấu hiệu văn AI, nên in riêng và không tính điểm. Bỏ qua tên riêng viết hoa, chữ không
+    dấu (có thể là tiếng Anh hay viết tắt). Lỗi ra một chữ có thật ("bảng họ" cho "bảo họ") thì phải đọc mới thấy.
+    """
+    found = []
+    for no, line in enumerate(unicodedata.normalize("NFC", prose_only(text, keep_lines=True)).splitlines(), 1):
+        for word in re.findall(r"[^\W\d_]+", line):
+            if word.isascii() or not word.islower() or word in NOT_TYPO:
+                continue
+            marks = unicodedata.normalize("NFD", word)
+            base = re.sub(r"[\u0300-\u036f]", "", marks)
+            if not re.search("[aeiouy]", base):  # chữ tắt như "sđt"
+                continue
+            if "đ" in word[1:] or sum(c in TONES for c in marks) > 1 or BAD_ONSET.match(base):
+                found.append((no, word))
+    return found
+
+
 def personal_details(text):
     """Chi tiết riêng trong bài xưng "mình", "tôi": máy không biết thật hay bịa, chỉ liệt kê để hỏi lại.
 
@@ -852,14 +879,17 @@ def doc_points(hits):
 BANDS = ((10, "sạch"), (30, "vài dấu hiệu"), (60, "nhiều dấu hiệu"), (101, "dày đặc"))
 
 
-def prose_only(text):
+def prose_only(text, keep_lines=False):
+    """Bỏ khối code, code trong dòng và URL. keep_lines=True để lại dòng trống thay cho khối code, giữ đúng số dòng."""
     out, in_code = [], False
     for line in text.splitlines():
-        if FENCE.match(line):
+        fence = FENCE.match(line)
+        if fence:
             in_code = not in_code
-            continue
-        if not in_code:
+        if not (fence or in_code):
             out.append(re.sub(r"`[^`]*`|https?://\S+", "", line))
+        elif keep_lines:
+            out.append("")
     return "\n".join(out)
 
 
@@ -965,7 +995,12 @@ def main():
         confirm = ("\nBài xưng \"mình\"/\"tôi\" có chi tiết riêng (không tính điểm). Nếu bài do AI viết hộ thì hỏi lại "
                    "người đứng tên xem có thật không: " + ", ".join(f"{m} (dòng {no})" for no, m in details[:10])
                    + (f", và {len(details) - 10} chỗ khác" if len(details) > 10 else "") + ".")
+    wrong = typos(text)
+    if wrong:
+        confirm += ("\nChữ có vẻ gõ sai, xem lại (không tính điểm): " + ", ".join(f"{m} ({loc(no)})" for no, m in wrong[:12])
+                    + (f", và {len(wrong) - 12} chỗ khác" if len(wrong) > 12 else "") + ".")
     if args.json:
+        result["typos"] = [{"line": no, "where": loc(no), "match": m} for no, m in wrong]
         result["to_confirm"] = [{"line": no, "match": m} for no, m in details]
         result["hits"] = {g: [{"line": no, "where": loc(no), "match": m} for no, m in v]
                           for g, v in hits.items()}

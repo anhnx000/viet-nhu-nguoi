@@ -65,6 +65,27 @@ class DetectsAiTells(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertNotIn("viết thiếu “tra” trong “kiểm tra”", groups(phrase))
 
+    def test_typos(self):
+        for phrase, typo in (("Lần tặng đó đỡđược 30 nghìn", "đỡđược"), ("Bàn phím hỏng nên mấtdấu cách", "mấtdấu"),
+                             ("Giá 60 đồngngười", "đồngngười"), ("Doanh nghiệp trong nghành may", "nghành"),
+                             ("Khách ngĩ khác", "ngĩ"), ("Mời anh gé quán", "gé"),
+                             ("Cái cẹp giấy", "cẹp"), (unicodedata.normalize("NFD", "trong nghành"), "nghành")):
+            with self.subTest(phrase=phrase):
+                self.assertEqual([m for _, m in scan.typos(phrase)], [typo])
+
+    def test_typos_leaves_normal_words(self):
+        for phrase in ("Nghỉ ngơi, nghiêng ngả, nghe ngóng, nghề, nghĩa, nguyễn, ngã, ngõ, nguệch ngoạc", "ghé, ghế, ghì, gì, giếng, gìn giữ, gỡ, gà",
+                       "kể, kỹ, kín, kiếm, kẹp, kêu, kỳ", "cả, cỡ, của, cằn cỗi, quê, quý, quả",
+                       "người Êđê, người êđê, tỉnh Đắk Lắk, Krông Búk", "résumé, café, Pokémon, ôtô, cátxê, xêmina", "ko đc đâu nha, đỡ quá trời, vãiiii", "có kó gì đâu, của kủa", "gét gô, sđt mình đây", "môđun",
+                       "`mấtdấu` và https://a.vn/mấtdấu", "mở API/đọc file, sáng/chiều"):
+            with self.subTest(phrase=phrase):
+                self.assertEqual(scan.typos(phrase), [])
+
+    def test_typos_do_not_score(self):
+        clean, dirty = "Lần đó đỡ được 30 nghìn.", "Lần đó đỡđược 30 nghìn."
+        self.assertEqual(scan.score(clean, scan.scan(clean)[0])["score"], scan.score(dirty, scan.scan(dirty)[0])["score"])
+        self.assertNotIn("đỡđược", str(scan.scan(dirty)[0]))
+
     def test_translationese_passive(self):
         self.assertIn("văn dịch (vi)", groups("Tính năng được phát triển bởi đội kỹ sư."))
 
