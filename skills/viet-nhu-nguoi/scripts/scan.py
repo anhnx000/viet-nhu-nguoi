@@ -698,9 +698,14 @@ def voice_checks(text, hits):
 FIRST_PERSON = re.compile(r"\b(mình|tôi|tụi mình|bọn mình)\b")
 _UNIT = (r"(năm|tháng|tuần|ngày|giờ|tiếng|phút|km|mét|kg|công ty|người|lần|buổi|triệu|tỷ|nghìn|tuổi|cuộc|dự án|khách|"
          r"đêm|trang|cuốn)")
+# "tháng 8 năm 2021", "thứ 7 ngày 10/3", "thứ hai ngày 9/3" là ngày tháng, không phải "8 năm", "7 ngày", "hai ngày"
+_NOT_DATE = r"(?<!thứ )(?:(?<!tháng )|(?!\S+\s?năm\b))"
+_TENS = r"(?:mười |(?:hai|ba|bốn|năm|sáu|bảy|tám|chín) mươi )"
 PERSONAL_DETAIL = re.compile(
-    rf"\b\d+(?:[.,]\d+)?\s?(?:{_UNIT}\b|%)|\b(?:tháng|năm|tuần|ngày|lần|km|lớp) thứ \w+|\blớp \d+|\b\d{{1,2}}h\d{{0,2}}\b|"
-    rf"\b(?:hai|ba|bốn|sáu|bảy|tám|chín|mười) {_UNIT}\b|\bnăm (?:năm|tuần|lần|buổi|công ty|người)\b")
+    rf"\b{_NOT_DATE}\d+(?:[.,]\d+)?\s?(?:{_UNIT}\b|%)|\b(?:tháng|năm|tuần|ngày|lần|km|lớp) thứ \w+|\blớp \d+|\b\d{{1,2}}h\d{{0,2}}\b|"
+    rf"\b{_NOT_DATE}{_TENS}(?:một|mốt|hai|ba|bốn|tư|lăm|sáu|bảy|tám|chín) {_UNIT}\b|"
+    rf"\b{_NOT_DATE}(?<!mười )(?<!mươi )(?<!trăm )(?:hai|ba|bốn|sáu|bảy|tám|chín|mười) {_UNIT}\b|"
+    rf"\b{_NOT_DATE}năm (?:năm|tuần|lần|buổi|công ty|người)\b")
 # Lời người khác nói, trích trong ngoặc kép: đứng sau động từ nói, hoặc là một câu hỏi, câu cảm.
 QUOTED_SPEECH = re.compile(
     r'\b(?:nói|bảo|dặn|hỏi|la|hét|kể|cười|nhắn|đáp|trả lời|khuyên|thì thầm|gọi)\b[^."“”\n]{0,25}["“]([^"“”\n]{10,160})["”]|'

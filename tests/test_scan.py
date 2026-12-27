@@ -637,6 +637,12 @@ class WeakSignsAndDetails(unittest.TestCase):
             self.assertIn(detail, found)
         self.assertEqual(scan.score(post, scan.scan(post)[0])["score"], 0)
 
+    def test_dates_are_not_details(self):
+        post = ("Tôi gặp anh hồi tháng 8 năm 2021, tôi nhớ là thứ hai ngày 9/3. Tôi về thứ 7 tuần này.\n\n"
+                "Tôi nuôi mười sáu người, mỗi tháng 1 lần tôi gửi tiền, tôi làm vậy đã 8 năm.")
+        found = [m for _, m in scan.personal_details(post)]
+        self.assertEqual(sorted(found), sorted(["mười sáu người", "1 lần", "8 năm"]))
+
     def test_quoted_speech_listed_for_confirmation(self):
         post = ("Sáng thứ Bảy mình tự chạy xe về quê. Đến ngã ba mình tấp vào quán nước.\n\n"
                 'Ông chủ quán nghe mình kể thì cười, dặn "qua cầu nhớ chạy chậm, gió lớn lắm con".\n\n'
