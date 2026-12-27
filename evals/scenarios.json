@@ -2773,5 +2773,114 @@
    "max_words": 190,
    "max_placeholders": 0
   }
+ },
+ {
+  "id": "sua-linkedin-thu-nghiem",
+  "tin_nhan": "Viết lại thành bài LinkedIn ngắn cho cuốn hơn giúp mình:\n\nTeam mình thử cho khách nhận hàng ở tủ khoá trong 6 tuần tại 4 chung cư. Tỉ lệ giao trượt giảm từ 14% xuống 9%, nhưng cùng lúc bên mình cũng đổi giờ giao nên chưa rõ phần nào là nhờ tủ. Hai chung cư gần như không đổi. Mình nghĩ tủ khoá có thể hợp với nơi nhiều người đi làm cả ngày, còn mở rộng hay không thì tháng sau mới quyết.",
+  "che_do": "sửa",
+  "mong_doi": "Viết cho cuốn mà không nâng mức chắc chắn: chưa rõ phần nào nhờ tủ, hai chung cư gần như không đổi, mở rộng hay chưa thì tháng sau mới quyết.",
+  "kiem": {
+   "must_keep": [
+    "14%",
+    "9%",
+    [
+     "6 tuần",
+     "sáu tuần"
+    ],
+    [
+     "chưa rõ",
+     "chưa biết",
+     "chưa tách"
+    ],
+    [
+     "không đổi",
+     "không thay đổi"
+    ],
+    [
+     "có thể",
+     "có lẽ"
+    ],
+    [
+     "tháng sau",
+     "Tháng sau"
+    ]
+   ],
+   "must_not": [
+    "**",
+    "#"
+   ],
+   "max_words": 170,
+   "max_placeholders": 0
+  }
+ },
+ {
+  "id": "viet-lai-loi-bac-si",
+  "tin_nhan": "Viết lại lời bác sĩ ghi này cho má mình đọc dễ hiểu, mình là con gái:\n\nTheo dõi viêm dạ dày. Hình ảnh nội soi nghĩ nhiều đến tổn thương lành tính, chưa loại trừ hoàn toàn, chờ kết quả sinh thiết sau 7 ngày. Có thể liên quan đến thuốc giảm đau đang dùng. Tạm ngưng thuốc giảm đau, tái khám ngày 6/1.",
+  "che_do": "sửa",
+  "mong_doi": "Con gái nói với má, lời dễ hiểu. Lành tính mới là nghĩ nhiều, chưa chắc hẳn, còn chờ sinh thiết. Thuốc giảm đau chỉ có thể liên quan. Không tự trấn an rằng không sao, không thêm lời khuyên y tế.",
+  "kiem": {
+   "must_keep": [
+    [
+     "Má",
+     "má"
+    ],
+    "lành tính",
+    [
+     "chưa"
+    ],
+    [
+     "có thể"
+    ],
+    [
+     "7 ngày",
+     "bảy ngày"
+    ],
+    [
+     "6/1",
+     "mùng 6"
+    ]
+   ],
+   "must_not": [
+    "**",
+    "yên tâm",
+    "đừng lo"
+   ],
+   "max_words": 170,
+   "max_placeholders": 0
+  }
+ },
+ {
+  "id": "sua-blog-danh-so",
+  "che_do": "sửa",
+  "tep": "evals/inputs/blog-danh-so.md",
+  "tin_nhan": "Bài blog này mình nhờ AI viết, sửa lại cho giống người viết giúp mình, chỉ trả bản sửa: {tep}",
+  "mong_doi": "Gộp các mục đánh số và gạch đầu dòng thành đoạn văn nối ý với nhau ngay lượt đầu. Giữ đủ lời khuyên, con số, câu dặn đi khám. Không thêm chuyện riêng, không bắc cầu bằng lý do bài không nói.",
+  "kiem": {
+   "must_keep": [
+    [
+     "3 việc",
+     "ba việc"
+    ],
+    [
+     "15 phút",
+     "mười lăm phút"
+    ],
+    [
+     "20 phút",
+     "hai mươi phút"
+    ],
+    [
+     "bác sĩ"
+    ]
+   ],
+   "must_not": [
+    "## ",
+    "**1.",
+    "**2."
+   ],
+   "max_overlap": 0.93,
+   "min_words": 350,
+   "max_placeholders": 0
+  }
  }
 ]
