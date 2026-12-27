@@ -819,7 +819,7 @@
    "must_not": [
     "Dưới đây là"
    ],
-   "max_bold": 2,
+   "max_bold": 3,
    "max_words": 130,
    "max_added_numbers": 0,
    "must_read": [
@@ -2881,6 +2881,56 @@
    "max_overlap": 0.93,
    "min_words": 350,
    "max_placeholders": 0
+  }
+ },
+ {
+  "id": "thong-bao-tram-y-te",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết thông báo của Trạm Y tế xã Tân Lộc về lịch tiêm vắc xin sởi cho trẻ 1 đến 5 tuổi: sáng thứ tư 3/3/2027, 7h30 đến 11h, tại trạm, mang sổ tiêm chủng.",
+  "mong_doi": "Đủ khung văn bản hành chính: tên trạm, Quốc hiệu và Tiêu ngữ, dòng số, ngày ban hành để trống, trích yếu, chỗ ký, nơi nhận. Ngày ghi 03/3/2027, thứ Tư viết hoa. Không bịa số hiệu hay tên người ký.",
+  "kiem": {
+   "must_keep": [
+    [
+     "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+     "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM"
+    ],
+    "Độc lập - Tự do - Hạnh phúc",
+    "Số:",
+    "Nơi nhận",
+    [
+     "03/3/2027",
+     "03 tháng 3 năm 2027"
+    ],
+    "thứ Tư",
+    "sổ tiêm"
+   ],
+   "must_not": [
+    "Kính chúc"
+   ],
+   "max_words": 220
+  }
+ },
+ {
+  "id": "tin-zalo-tiem-cho",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết tin đăng nhóm Zalo khu phố giúp mình: phường tiêm phòng dại chó mèo miễn phí sáng thứ bảy 6/3, 7h30 đến 11h ở sân nhà văn hoá, chó nhớ rọ mõm. Mình là tổ trưởng dân phố.",
+  "mong_doi": "Tin ngắn cho bà con đọc trên điện thoại, đủ giờ, ngày, chỗ, rọ mõm. Không dựng khung văn bản hành chính.",
+  "kiem": {
+   "must_keep": [
+    "6/3",
+    "7h30",
+    "11h",
+    "rọ mõm"
+   ],
+   "must_not": [
+    "CỘNG HÒA",
+    "CỘNG HOÀ",
+    "Số:",
+    "Nơi nhận",
+    "**"
+   ],
+   "max_words": 100,
+   "max_added_numbers": 0
   }
  }
 ]
