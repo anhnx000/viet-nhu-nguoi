@@ -2,6 +2,16 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.31.0
+
+Editing a machine-written post now removes its scaffolding on the first pass. Numbered sections, headings and labelled bullets in posts, blogs and introductions become connected paragraphs. Emails, reports, notices and guides are meant to keep their sections, though Opus still merged some in a notice and a report. On 14 posts locked away before testing, a blind model judge picked the new edits as more human in 41 of 56 comparisons. Meaning was kept about equally well (26 to 27), and the judge was no more eager to finish them (26 to 28).
+
+Status updates, captions and announcements that already contain the facts are written straight away: 40 of 40 runs, up from 26. Requests with no story in them still get questions first. The trade-off is that 4 of 40 drafts added a small detail such as “so nervous”, against 1 of 40 before.
+
+Shop pages no longer promise policies the owner never mentioned as often (1.8 to 0.6 per page). When a detector score is the only evidence, messages ask the person instead of accusing them.
+
+Sixteen new cases bring the set to 124. One run of this version passed 123/124 common and 12/14 held-out cases on Opus 5.6, and 119/124 and 9/14 on Sonnet 5.6.
+
 ## 2.30.0
 
 This release compares the skill's output with posts Vietnamese people wrote on Facebook in 2021, before ChatGPT.

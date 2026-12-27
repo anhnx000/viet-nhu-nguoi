@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.31.0 (2026-12-28)
+
+Sửa bài máy viết thì gỡ luôn khung bài, status và caption đã đủ chuyện thì viết ngay. Mỗi quy tắc mới đều được thử trên đề chưa dùng để chỉnh, ngưỡng ghi trước khi chạy. So cặp do Opus 5.6 chấm, giấu nguồn, đổi chỗ hai bài.
+
+- `references/edit.md`: bài đăng, blog, bài giới thiệu do máy viết thì gộp mục đánh số, tiêu đề, gạch đầu dòng thành đoạn văn ngay lượt đầu. Trước đây lượt đầu giữ gần nguyên khung, người dùng phải chê "vẫn giống AI" mới gỡ. Trên 14 bài khoá, một lượt mỗi mô hình (Sonnet 5.6, Opus 5.6): bản mới được chọn là giống người viết hơn 41/56 lượt chấm. Giữ đúng ý thì ngang nhau (26 – 27, ba lượt hoà). Số chỗ mất, thêm hay lệch ý giảm từ 2,57 xuống 2,00 mỗi bài. "Muốn đọc hết" không khác (26 – 28, hai lượt hoà).
+- Ba bài blog người thật viết năm 2021 có chia mục: bản mới giữ mục như bản cũ. Hướng dẫn giữ đủ mục. Opus có gộp bớt mục ở thông báo và báo cáo, nên hai loại này cần đọc lại.
+- `SKILL.md`, `references/draft.md`: status, caption, bài báo tin đã có sự việc thì viết ngay, không hỏi lại. Bài kể kinh nghiệm, bài giới thiệu mà lời nhờ trống nội dung thì vẫn hỏi. Trên đề khoá: viết ngay từ 26/40 lên 40/40 lượt, vẫn hỏi đủ 16/16 lượt cần hỏi. Đổi lại, 4/40 bài có một chi tiết tự thêm như "hồi hộp quá" (bản cũ 1/40), vừa đúng ngưỡng cho phép.
+- `references/draft.md`: bài web, bài giới thiệu cho cửa hàng không tự viết quy định, cam kết, quy trình mà chủ tiệm chưa nói. Trên đề khoá, chỗ hứa thay từ 1,8 xuống 0,6 mỗi bài, so cặp hoà 15 – 15.
+- `SKILL.md`: chỉ có điểm máy dò thì tin nhắn hỏi thẳng, không khẳng định người kia dùng AI, giữ mức xử lý kèm điều kiện. Trên đề khoá, số tin buộc tội của Sonnet từ 12/12 xuống 0/12, Opus vốn đã 0/12.
+- `scan.py` nhắc chữ dính nhau và phụ âm đầu trái luật chính tả, không tính vào điểm.
+- **Thử rồi bỏ:** hai bản quy tắc status (mỗi bản 9/40 bài tự thêm chi tiết), một bản gỡ khung (giống người viết hơn 47 – 17 nhưng tự thêm ý quá ngưỡng), sáu bản quy tắc dịch truyện (bớt khung câu tiếng Anh nhưng so cặp thua 27 – 37), dòng riêng cho tin tuyển dụng (thua 6 – 10), lời dặn nối câu cho bớt ngắn đều (thua 26 – 35).
+- Tóm tắt, viết lại bài có rào đón, sửa văn bản dài khoảng 3.000 chữ, thơ, truyện: bản cũ đã làm được nên không thêm quy tắc, chỉ giữ một số đề làm chốt chặn.
+- Còn hở: câu trong bài skill viết trung bình khoảng 14 chữ, blog người Việt viết khoảng 19 chữ.
+- Thêm 16 đề, thành 124. Chạy cả bộ một lượt với bản cuối: Opus 5.6 qua 123/124 đề thường và 12/14 đề để riêng, Sonnet 5.6 qua 119/124 và 9/14. `mo-ta-pr` trượt trên cả hai mô hình vì in đậm ba chỗ, đề cho tối đa hai.
+
 ## 2.30.0 (2026-12-26)
 
 So bài skill viết với bài người Việt thật đăng Facebook năm 2021, trước khi có ChatGPT, rồi sửa những chỗ khác nhau.
