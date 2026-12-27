@@ -45,6 +45,25 @@ class VietnameseUnicode(unittest.TestCase):
         self.assertEqual(check_facts.compare(a, b), ([], False))
         self.assertEqual(check_facts.added(b, a), ([], False))
 
+    def test_check_facts_nhac_khi_doi_muc(self):
+        """Mất "thường", "đôi khi", "một số", "nghi" là câu nói chắc hơn bản gốc."""
+        for a, b, word in (("Máy thường treo khi mở file lớn.", "Máy luôn treo khi mở file lớn.", "thường"),
+                           ("Thuốc đôi khi gây buồn ngủ.", "Thuốc gây buồn ngủ.", "đôi khi"),
+                           ("Một số khách chê giao chậm.", "Khách chê giao chậm.", "một số"),
+                           ("Nhóm nghi lỗi do bản vá.", "Lỗi do bản vá.", "có vẻ")):
+            lines, failed = check_facts.compare(check_facts.facts(a), check_facts.facts(b))
+            self.assertFalse(failed)
+            self.assertIn(f"{word} 1→0", "\n".join(lines))
+
+    def test_check_facts_khong_nhac_nham_muc(self):
+        for a, b in (("Hôm nay trời bình thường.", "Hôm nay trời vậy thôi."),
+                     ("Thông thường quán mở sớm.", "Quán hay mở sớm."),
+                     ("Nồi nước lèo nghi ngút khói.", "Nồi nước lèo bốc khói."),
+                     ("Lễ theo nghi thức cũ.", "Lễ theo lối cũ."),
+                     ("Máy thường treo.", "Máy treo thường xuyên."),
+                     ("Đôi khi máy treo.", "Thỉnh thoảng máy treo.")):
+            self.assertEqual(check_facts.compare(check_facts.facts(a), check_facts.facts(b)), ([], False), a)
+
     def test_code_and_links_stay_literal(self):
         for source in ("`tên`", "https://example.org/tên"):
             a, b = map(check_facts.facts, (source, unicodedata.normalize("NFD", source)))

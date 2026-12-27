@@ -5,7 +5,7 @@ Dùng: python3 -I check_facts.py GOC.md MOI.md       (hoặc GOC.pptx MOI.pptx)
 Thay một trong hai tên file bằng dấu - để đọc văn bản từ stdin.
 Thoát mã 1 nếu số, link hoặc code bị mất hay được thêm. Các mục "xem lại" chỉ cảnh báo, không
 đổi mã thoát: tên riêng (sửa câu có thể đổi chữ đứng đầu câu hoặc lược bớt tên lặp lại), số viết
-bằng chữ, thứ trong tuần, tháng, và các từ giữ nghĩa ("chưa", "vẫn", "chỉ", "có thể", "khoảng"...).
+bằng chữ, thứ trong tuần, tháng, và các từ giữ nghĩa ("chưa", "vẫn", "chỉ", "có thể", "thường"...).
 
 Số được so theo giá trị: "1.250" và "1250", "12,5%" và "12.5%", "3 khách" và "ba khách" coi là một.
 
@@ -77,6 +77,11 @@ SHADES = {
     "có thể": r"\bcó thể\b", "có lẽ": r"\bcó lẽ\b", "khoảng": r"\b(khoảng|chừng|tầm|gần)\s+\d",
     "ít nhất": r"\b(ít nhất|tối thiểu)\b", "tối đa": r"\b(tối đa|nhiều nhất|không quá)\b",
     "dự kiến": r"\bdự kiến\b", "hầu hết": r"\b(hầu hết|phần lớn|đa số)\b",
+    "thường": r"\b(?<!bình )(?<!thông )(?<!phi )(?<!khác )(?<!bất )(?<!coi )(?<!xem )(?<!tầm )"
+              r"thường\b(?! (?:ngày|lệ|trực|dân|niên|thức|phục|nhật|vụ|trú|kỳ)\b)",
+    "đôi khi": r"\b(đôi khi|đôi lúc|thỉnh thoảng|thi thoảng|có khi|có lúc)\b", "hiếm khi": r"\b(hiếm khi|ít khi)\b",
+    "một số": r"\b(một số|một vài|một phần)\b",
+    "có vẻ": r"\b(có vẻ|dường như|hình như|nghi ngờ|nghi là|nghi do|nghi)\b(?! (?:ngút|thức|lễ|vấn)\b)",
 }
 
 
