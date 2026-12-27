@@ -319,6 +319,8 @@ THIS_IT = re.compile(r"^(điều này|điều đó|nó)\b")
 
 
 OFFICIAL = re.compile(r"(?im)^\s*(số:\s*\d+\s*/|v/v\b|kính gửi:)")
+# Dòng Quốc hiệu đứng riêng, có thể in đậm hoặc nằm trong ô bảng cạnh tên cơ quan
+NATIONAL = re.compile(r"(?im)(?:^|\||\s{3})[\s*]*cộng h(?:òa|oà) xã hội chủ nghĩa việt nam[\s*]*(?:$|\|)")
 QUOTED_LINE = re.compile(r"^\s*[>|]")
 QUOTED_SPAN = re.compile(r'"[^"\n]*"|“[^”\n]*”')
 
@@ -387,14 +389,19 @@ def scan(text, doc=True, meta=False):
             if prose[m.start(1):m.end(1)].islower():  # bỏ qua viết tắt như (MIT), (API)
                 hits.setdefault("chêm tiếng Anh", []).append((no, m.group(0)))
         sentence_checks(prose, no, hits)
-    if OFFICIAL.search(text):  # công văn thật thì câu công văn là đúng chỗ
+    national = bool(NATIONAL.search(text))
+    if national or OFFICIAL.search(text):  # công văn thật thì câu công văn là đúng chỗ
         hits.pop("khuôn công văn", None)
+    if national:  # Nghị định 30 bắt in đậm Tiêu ngữ, tên loại, trích yếu, chức vụ người ký
+        hits.pop("in đậm làm tiêu đề", None)
     # Một dòng chúc mừng mở bằng emoji hay một nhãn in đậm lẻ thì chưa phải khuôn
     for group in ("emoji đầu dòng", "in đậm làm tiêu đề"):
         if len(hits.get(group, [])) < 2:
             hits.pop(group, None)
     if doc:
         document_checks(text, hits)
+        if national:  # tên cơ quan, tên loại, chức vụ viết hoa là thể thức, không phải tiêu đề mục bài đăng
+            hits.pop("bài đăng chia mục viết hoa", None)
     return hits, len(lines)
 
 

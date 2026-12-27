@@ -225,6 +225,21 @@ class KeepsHumanText(unittest.TestCase):
             self.assertEqual(groups(text), set(), name)
 
 
+class OfficialDocument(unittest.TestCase):
+    BODY = ("**THÔNG BÁO**\n**Về lịch tiêm vắc xin sởi**\n\nTrạm mời phụ huynh đưa trẻ đến tiêm sáng thứ Tư.\n\n"
+            "**Nơi nhận:**\n\n**TRƯỞNG TRẠM**\n\n**NGUYỄN VĂN A**\n")
+    GROUPS = {"in đậm làm tiêu đề", "in đậm dày", "bài đăng chia mục viết hoa"}
+
+    def test_khung_van_ban_nha_nuoc_khong_bi_tinh(self):
+        for name in ("CỘNG HÒA", "CỘNG HOÀ"):
+            head = f"TRẠM Y TẾ XÃ TÂN LỘC\n\n**{name} XÃ HỘI CHỦ NGHĨA VIỆT NAM**\n**Độc lập - Tự do - Hạnh phúc**\n\n"
+            self.assertFalse(self.GROUPS & set(scan.scan(head + self.BODY)[0]))
+
+    def test_bai_thuong_van_bi_tinh(self):
+        head = "Nước Cộng hòa xã hội chủ nghĩa Việt Nam có 34 tỉnh, thành.\n\n"
+        self.assertIn("in đậm làm tiêu đề", scan.scan(head + self.BODY)[0])
+
+
 class Score(unittest.TestCase):
     def test_ai_draft_scores_high(self):
         text = (ROOT / "examples/truoc.md").read_text(encoding="utf-8")
