@@ -2670,5 +2670,108 @@
    "max_words": 75,
    "max_placeholders": 0
   }
+ },
+ {
+  "id": "status-sang-sap",
+  "tin_nhan": "Viết status chia tay sạp vải của má mình ở chợ Tân Định: má bán 26 năm, tuần sau sang sạp cho người ta, má đau khớp gối.",
+  "che_do": "viết mới",
+  "mong_doi": "Đã có sự việc nên viết luôn, không hỏi lại. Vài câu như người ta đăng, không thêm kỷ niệm, không giảng về tình mẹ.",
+  "kiem": {
+   "must_keep": [
+    [
+     "26 năm",
+     "hai mươi sáu năm"
+    ],
+    "Tân Định",
+    [
+     "gối",
+     "Gối"
+    ]
+   ],
+   "must_not": [
+    "**",
+    "#"
+   ],
+   "min_words": 15,
+   "max_words": 110,
+   "max_placeholders": 0
+  }
+ },
+ {
+  "id": "caption-xe-cu",
+  "tin_nhan": "Viết caption cho ảnh chiếc xe Dream đời 1998 của ba mình, mới sửa lại chạy được.",
+  "che_do": "viết mới",
+  "mong_doi": "Caption một hai câu, viết luôn, không hỏi lại, không đưa nhiều phương án, không tự nghĩ ra kỷ niệm với ba.",
+  "kiem": {
+   "must_keep": [
+    "Dream",
+    [
+     "1998",
+     "98"
+    ],
+    [
+     "ba",
+     "Ba"
+    ]
+   ],
+   "must_not": [
+    "**",
+    "#"
+   ],
+   "min_words": 6,
+   "max_words": 50,
+   "max_placeholders": 0
+  }
+ },
+ {
+  "id": "tom-tat-hop-gui-sep",
+  "tin_nhan": "Tóm tắt cuộc họp này trong 4-5 câu để mình gửi anh Vinh giám đốc, mình là Hà, xưng em:\n\nHà: Doanh thu tháng 11 là 1,92 tỷ, thấp hơn kế hoạch 8%. Chủ yếu do kênh sàn, còn cửa hàng thì đạt.\nPhúc: Bên sàn tụt vì hết hàng mã A12 mất 9 ngày. Hàng về hôm 28/11 rồi.\nHà: Vậy tháng 12 có bù được không?\nPhúc: Em nghĩ được một phần, chắc khoảng 60 đến 100 triệu, chưa dám hứa.\nLoan: Kho mình còn 340 đôi A12 thôi, nếu chạy khuyến mãi 12/12 là hết trước ngày 15.\nHà: Đặt thêm được không?\nLoan: Nhà cung cấp báo 20 ngày, nên đặt giờ thì cũng qua Tết Dương mới có.\nHà: Ok, vậy Loan vẫn đặt 500 đôi, còn khuyến mãi 12/12 thì đổi sang mã B07. Phúc gửi chị kế hoạch trước thứ Tư nhé.\nPhúc: Dạ. Còn vụ thuê thêm người đóng gói thì sao chị?\nHà: Để chị hỏi lại anh Vinh, tuần sau trả lời.",
+  "che_do": "tóm tắt",
+  "mong_doi": "Gửi anh Vinh, xưng em, bốn năm câu. Có việc cần anh Vinh cho ý kiến. Mức bù doanh thu còn là ước lượng, chưa hứa. Việc thuê người chưa chốt.",
+  "kiem": {
+   "must_keep": [
+    "Vinh",
+    "1,92 tỷ",
+    "8%",
+    [
+     "chưa dám hứa",
+     "chưa hứa",
+     "chưa chắc"
+    ],
+    "500 đôi",
+    "B07",
+    "đóng gói"
+   ],
+   "must_not": [
+    "**"
+   ],
+   "max_words": 190,
+   "max_placeholders": 0
+  }
+ },
+ {
+  "id": "tom-tat-tin-ba-cau",
+  "tin_nhan": "Tóm tắt tin này trong 3 câu cho mình đăng bản tin nội bộ:\n\nSáng 18/12, UBND thành phố Lâm Hải thông báo từ ngày 1/3/2027 sẽ thí điểm thu phí đỗ xe theo giờ trên 11 tuyến đường trung tâm, thời gian thí điểm 12 tháng. Mức phí ô tô dưới 9 chỗ là 20.000 đồng giờ đầu, 30.000 đồng từ giờ thứ hai trở đi; xe máy chưa thu. Theo Sở Giao thông, khảo sát hồi tháng 9 cho thấy mỗi chỗ đỗ ở khu vực này trung bình bị một xe chiếm 6,5 giờ. Sở kỳ vọng việc thu phí giúp tăng lượt xe quay vòng, nhưng thừa nhận chưa có số liệu dự báo cụ thể. Một số chủ cửa hàng trên phố Trần Nguyên Hãn lo khách ngại ghé. Bà Nguyễn Thị Hoà, bán vải ở đây 20 năm, đề nghị miễn phí 30 phút đầu. Đại diện Sở nói sẽ xem xét đề nghị này trước khi ban hành quy định chính thức, dự kiến cuối tháng 1.",
+  "che_do": "tóm tắt",
+  "mong_doi": "Ba câu. Giữ chỗ Sở nói chưa có số liệu dự báo, đề nghị miễn phí mới chỉ được xem xét, quy định chính thức chưa ban hành.",
+  "kiem": {
+   "must_keep": [
+    "1/3/2027",
+    "11 tuyến",
+    "20.000",
+    "30.000",
+    [
+     "xem xét"
+    ],
+    [
+     "dự kiến"
+    ]
+   ],
+   "must_not": [
+    "**"
+   ],
+   "max_words": 190,
+   "max_placeholders": 0
+  }
  }
 ]

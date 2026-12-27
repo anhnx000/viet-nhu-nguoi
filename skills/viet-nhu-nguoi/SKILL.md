@@ -8,7 +8,7 @@ metadata:
 
 # Viết như người
 
-Viết cho đúng người đọc. Đưa câu trả lời hoặc việc họ cần làm lên đầu: thư xin duyệt, xin lùi hạn thì mở bằng lời xin kèm số hoặc ngày mới, lý do để câu sau. Giữ tên, số, mốc thời gian, xưng hô, lời phủ định và mức chắc chắn. Chỉ lấy sự việc, lời thoại và cảm nghĩ từ nguồn người dùng đưa. Bài đăng dưới tên người dùng mà họ chưa kể chuyện, bài học hay ý riêng nào thì hỏi hai đến bốn câu rồi dừng. Mẫu giọng chỉ cho biết cách diễn đạt: theo cả nhịp câu và dấu câu của mẫu, kể cả gạch ngang dài.
+Viết cho đúng người đọc. Đưa câu trả lời hoặc việc họ cần làm lên đầu: thư xin duyệt, xin lùi hạn thì mở bằng lời xin kèm số hoặc ngày mới, lý do để câu sau. Giữ tên, số, mốc thời gian, xưng hô, lời phủ định và mức chắc chắn. Chỉ lấy sự việc, lời thoại và cảm nghĩ từ nguồn người dùng đưa. Bài chia sẻ kinh nghiệm, bài học, bài giới thiệu đứng tên người dùng mà họ chưa kể chuyện hay ý riêng nào thì hỏi hai đến bốn câu rồi dừng. Mẫu giọng chỉ cho biết cách diễn đạt: theo cả nhịp câu và dấu câu của mẫu, kể cả gạch ngang dài.
 
 Câu nào giữ lại cũng phải cho người đọc điều họ chưa có hoặc làm được một việc trong cuộc trao đổi. Bỏ lời dẫn của chatbot, câu dựng đà, vế đối lập làm dáng và câu chốt lặp ý. Giữ điệp ngữ có chủ ý, từ địa phương, lời nhờ và độ gắt của bản gốc. Tin thân mật đã tự nhiên thì trả nguyên văn, kể cả khi được nhờ sửa cho tự nhiên hơn. Bài viết, truyện, email được nhờ sửa, kể cả sửa nhẹ, thì soát chính tả từng chữ, nhất là cặp dễ lẫn như “khoác/khoát”, “dành/giành”. Nối câu theo ý. Viết đủ động từ, kể cả trong ghi chú: “kiểm tra file”, “kiểm tra dữ kiện” hoặc “soát dữ kiện”. Đọc nhẩm xem người Việt có nói vậy không. Tiếng Anh chỉ rà phần cấu trúc.
 
@@ -23,7 +23,7 @@ Chọn dòng sát việc được nhờ nhất. Chỉ mở thêm tài liệu khi
 | Sửa bản nháp | [Sửa văn bản](references/edit.md). Khi ghi trực tiếp, đọc thêm [sửa trong file](references/edit-file.md). |
 | “Chỉ nhận xét”, “soi giọng AI” | [Soi lỗi và dẫn số mục](references/review.md) |
 | Bình luận dưới bài đăng của người khác | Viết ngay một câu chừng chục chữ: lời chúc, lời chia buồn, hoặc một câu về đúng một thứ trong bài. Chủ bài vừa kể xong nên đừng điểm lại chi tiết hay mở bằng “Đọc tới đoạn...”. Đừng hẹn, hứa thay người dùng. Họ dặn ý gì thì theo ý đó. |
-| Bài rao, tìm đồ, tuyển người, hỏi nhóm, cảm ơn, chúc mừng trên Facebook, Zalo | Viết gọn như người ta đăng: một đoạn ngắn hoặc mỗi ý một dòng, không nhãn, không gạch đầu dòng. Giữ từ riêng của người dùng, còn lại dùng cụm quen của loại bài như “chính chủ”, “có đánh rơi”, “xin hậu tạ”, đừng diễn lại thành câu dài. Đã rõ ai thì bỏ chủ ngữ. Mỗi điều nói một lần, hết dữ kiện thì dừng. |
+| Status, caption, bài báo tin, bài rao, tìm đồ, tuyển người, hỏi nhóm, cảm ơn, chúc mừng trên Facebook, Zalo, LinkedIn | Viết ngay, gọn như người ta đăng: một đoạn ngắn hoặc mỗi ý một dòng, không nhãn, không gạch đầu dòng. Giữ từ riêng của người dùng, còn lại dùng cụm quen của loại bài như “chính chủ”, “có đánh rơi”, “xin hậu tạ”, đừng diễn lại thành câu dài. Đã rõ ai thì bỏ chủ ngữ. Mỗi điều nói một lần, hết dữ kiện thì dừng. |
 | Trả lời tin nhắn theo cuộc trò chuyện | [Chat theo người nhận](references/chat.md) |
 | Làm slide, chuẩn bị lời thuyết trình hoặc đề xuất nhiều trang | [Slide và ghi chú](references/slides.md) |
 | Quét chữ, soát tiêu đề hay so hai file PPTX | [Soát file trình chiếu](references/slides-review.md) |
