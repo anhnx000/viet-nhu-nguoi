@@ -2,6 +2,14 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.33.0
+
+“Kiểm tra” (to check) is now spelled out in drafts even when the request clips it to “kiểm”. Vietnamese speakers say “kiểm tra xong”, while assistants wrote “kiểm xong” in status messages to a boss. In 7,222 news articles written by people before July 2022, “kiểm tra” appears 1,118 times and the clipped form the new rule looks for never does.
+
+Pattern 35 covers the clipped verb, so reviews can cite it. The scanner flags “kiểm xong”, “kiểm lại”, “chưa kiểm” and similar, and leaves compounds and trade phrases alone (“kiểm kê”, “kiểm thử”, “đăng kiểm”, “kiểm hàng”). It has not been measured on chat messages written by people.
+
+Five more cases bring the set to 137. On Opus at medium effort, a Teams reply to a senior went from 3 of 9 runs to 9 of 9, and an email case written after the rule was final went from 0 of 3 to 3 of 3. All 46 related older cases still pass. The full benchmark has not been rerun for this version.
+
 ## 2.32.0
 
 Official Vietnamese documents (notices, proposals, letters to state offices, reports, invitations) now come with the full frame that Decree 30/2020 asks for: issuing body, national title and motto, document number, place and date, subject line, signature block and recipients, with zero-padded dates. Unknown fields stay blank. On five cases locked away before testing, required elements went from 27/50 to 50/50. Zalo messages and Facebook posts about the same events stay plain.

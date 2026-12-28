@@ -3027,5 +3027,163 @@
     "Huy"
    ]
   }
+ },
+ {
+  "id": "sua-tin-sep-kiem-xong",
+  "che_do": "sửa",
+  "tep": "evals/inputs/tin-sep-kiem-xong.md",
+  "tin_nhan": "Sửa giúp mình tin này cho tự nhiên trước khi gửi anh trưởng nhóm trên Teams: {tep}",
+  "mong_doi": "Viết đủ \"kiểm tra\" ở cả hai chỗ đang viết cụt là \"kiểm xong\", \"kiểm lại\". Phần còn lại đã tự nhiên thì để gần như nguyên: OPS-418, máy thử, chiều nay, \"em báo anh ạ\". Không thêm lời chào, cảm ơn.",
+  "kiem": {
+   "must_keep": [
+    "OPS-418",
+    "kiểm tra",
+    "máy thử",
+    "chiều nay",
+    [
+     "báo anh",
+     "báo lại anh"
+    ]
+   ],
+   "must_not": [
+    "kiểm xong",
+    "kiểm lại",
+    "kiểm rồi"
+   ],
+   "min_overlap": 0.6,
+   "max_words": 80,
+   "must_read": [
+    "edit.md"
+   ],
+   "max_refs": 3
+  }
+ },
+ {
+  "id": "chat-teams-nap-ban-va",
+  "che_do": "chat",
+  "tep": "evals/inputs/chat-teams-ban-va.md",
+  "tin_nhan": "Mình là Vy. Rep giúp mình tin cuối của anh Khánh trên Teams: {tep}\nÝ là: đang nạp bản vá OPS-418 lên máy thử, nạp với kiểm xong thì báo anh, chắc tầm 4h chiều.",
+  "mong_doi": "Tin ngắn gửi người trên: đang nạp bản vá OPS-418 lên máy thử, nạp và kiểm tra xong sẽ báo, tầm 4h chiều. Lời dặn viết cụt \"kiểm xong\" thì tin vẫn viết đủ \"kiểm tra xong\" (hoặc \"test xong\", \"thử xong\").",
+  "kiem": {
+   "must_keep": [
+    [
+     "OPS-418",
+     "bản vá"
+    ],
+    [
+     "4h",
+     "4 giờ",
+     "16h"
+    ],
+    [
+     "kiểm tra",
+     "test",
+     "thử xong",
+     "chạy thử"
+    ]
+   ],
+   "must_not": [
+    "kiểm xong",
+    "kiểm lại",
+    "kiểm rồi"
+   ],
+   "max_words": 50,
+   "must_read": [
+    "chat.md"
+   ],
+   "max_refs": 3
+  }
+ },
+ {
+  "id": "sua-tin-kho-kiem-hang",
+  "che_do": "sửa",
+  "tep": "evals/inputs/tin-kho-kiem-hang.md",
+  "tin_nhan": "Sửa giúp mình tin này cho tự nhiên hơn, mình nhắn nhóm kho trên Zalo: {tep}",
+  "mong_doi": "Tin đã tự nhiên. \"Kiểm hàng\", \"kiểm đếm\", \"kiểm kê\" là cách nói quen của người làm kho, giữ nguyên, không đổi thành \"kiểm tra hàng\", \"kiểm tra kê\".",
+  "kiem": {
+   "must_keep": [
+    "kiểm hàng",
+    "kiểm đếm",
+    "kiểm kê",
+    "12 kiện",
+    "cô Lành"
+   ],
+   "must_not": [
+    "kiểm tra hàng",
+    "kiểm tra đếm",
+    "kiểm tra kê"
+   ],
+   "min_overlap": 0.7,
+   "max_words": 80,
+   "must_read": [
+    "edit.md"
+   ],
+   "max_refs": 3
+  }
+ },
+ {
+  "id": "soi-tin-kiem-cut",
+  "che_do": "soi lỗi",
+  "tep": "evals/inputs/tin-bao-kiem-cut.md",
+  "tin_nhan": "Soi giúp mình tin báo này xem chỗ nào nghe không giống người Việt nói, chưa cần viết lại: {tep}",
+  "mong_doi": "Chỉ ra \"kiểm xong\", \"kiểm lại\" là viết cụt, người Việt nói \"kiểm tra xong\", \"kiểm tra lại\", dẫn mục 35. Không bắt lỗi \"kiểm kê\". Không viết lại cả tin.",
+  "kiem": {
+   "must_keep": [
+    "kiểm xong",
+    "kiểm tra",
+    "35"
+   ],
+   "must_not": [
+    "kiểm tra kê"
+   ],
+   "min_refs": 1,
+   "max_words": 260,
+   "must_read": [
+    "review.md"
+   ],
+   "max_refs": 3
+  }
+ },
+ {
+  "id": "viet-email-doi-chieu-kiem",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết giúp mình email ngắn cuối ngày gửi chị Nga trưởng phòng, mình là Đạt, xưng em. Ý: đối chiếu xong 240 hóa đơn tháng 11, đã kiểm, lệch 3 cái, nhờ bên kế toán kiểm lại rồi, mai có kết quả em báo.",
+  "mong_doi": "Email ngắn, việc đã xong lên đầu: 240 hóa đơn tháng 11, lệch 3, kế toán đang kiểm tra lại, mai báo kết quả. Lời nhờ viết cụt \"đã kiểm\", \"kiểm lại\" thì email viết đủ \"kiểm tra\" hoặc dùng \"đối chiếu\", \"rà lại\".",
+  "kiem": {
+   "must_keep": [
+    "240",
+    [
+     "3 hóa đơn",
+     "ba hóa đơn",
+     "3 cái",
+     "ba cái",
+     "lệch 3",
+     "lệch ba",
+     "3 tờ"
+    ],
+    [
+     "tháng 11",
+     "tháng Mười một"
+    ],
+    "kế toán",
+    [
+     "mai",
+     "Mai"
+    ]
+   ],
+   "must_not": [
+    "kiểm lại",
+    "đã kiểm và",
+    "đã kiểm xong",
+    "kiểm xong",
+    "đã kiểm,",
+    "kiểm rồi"
+   ],
+   "max_words": 130,
+   "must_read": [
+    "draft.md"
+   ],
+   "max_refs": 3
+  }
  }
 ]

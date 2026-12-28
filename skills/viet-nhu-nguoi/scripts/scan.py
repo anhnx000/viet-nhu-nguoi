@@ -310,6 +310,17 @@ SHORT_KIEM = re.compile(
     r"(?i:(?<!bảng )(?<!hậu )(?<!đăng )(?<!tự )(?<!phiếu )\bkiểm[ \t]+(?:lại[ \t]+)?)"
     r"(?:(?i:file|tệp|log|api|dữ kiện|dữ liệu|số liệu|cấu hình|kết nối|phiên bản|đường dẫn|mã nguồn)"
     r"|(?!TRA\b)[A-Z]{3,}[0-9]*)\b")
+# “Kiểm” không có tân ngữ: “kiểm xong”, “kiểm lại”, “chưa kiểm.”. Câu nói về hàng, kho, tiền thì “kiểm” đứng riêng
+# là cách nói quen (“hàng về em kiểm xong rồi”) nên để yên.
+BARE_KIEM = re.compile(
+    r"(?<![Đđ]ăng )(?<![Hh]ậu )(?<![Tt]iền )(?<![Đđ]ồng )(?<![Hh]ạnh )(?<![Bb]ảng )(?<![Pp]hiếu )\b[Kk]iểm[ \t]+"
+    r"(?:xong|rồi|lại|kỹ|kĩ|thêm|giúp|hộ|chưa)\b"
+    r"|\b(?i:chưa|đã|cần|phải|khó|mình) kiểm(?=\s*(?:[.,;:!?)]|$))")
+GOODS = re.compile(  # hàng hóa thật, không tính “khách hàng”, “hàng tháng”, “dữ kiện”, “sơ đồ”, “kho dữ liệu”
+    r"(?<!khách )(?<!ngân )(?<!cửa )(?<!nhà )\bhàng\b(?! (?:ngày|tuần|tháng|quý|năm|loạt|đầu)\b)"
+    r"|(?<!dữ )(?<!điều )(?<!sự )(?<!phụ )(?<!vụ )\bkiện\b|(?<!sơ )(?<!bản )(?<!biểu )(?<!lưu )\bđồ\b(?! (?:án|thị|họa|hoạ)\b)"
+    r"|\bkho\b(?! (?:dữ liệu|mã|ảnh|văn|code|git)\b)|\btiền\b(?! (?:đề|lệ|xử lý|tố)\b)"
+    r"|\b(?:thùng|phiếu|vé|hành l[ýí]|quân số|sĩ số)\b", re.IGNORECASE)
 # Chêm tiếng Anh trong ngoặc sau từ Việt: "hiệu suất (performance)"
 EN_GLOSS = re.compile(r"\w*[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]\w*\s+\(([a-z][a-z ]{2,30})\)")
 VI_LETTER = re.compile(r"[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]")
@@ -343,6 +354,18 @@ def strip_quoted(text):
             # giữ số chữ để các phép đếm độ dài câu không lệch
             out.append(QUOTED_SPAN.sub(lambda m: '"' + " ".join("_" * len(m.group(0).split())) + '"', line))
     return "\n".join(out)
+
+
+def short_kiem(line):
+    """Các chỗ viết “kiểm” thay cho “kiểm tra” trong một dòng."""
+    found = [m.group() for m in SHORT_KIEM.finditer(line)]
+    for sentence in SENT_SPLIT.split(SHORT_KIEM.sub(" ", line).strip()):
+        if GOODS.search(sentence):
+            continue
+        # “Kiểm” viết hoa giữa câu là tên người
+        found += [m.group() for m in BARE_KIEM.finditer(sentence)
+                  if m.group()[0] != "K" or not sentence[:m.start()].strip(" -*>#")]
+    return found
 
 
 def scan(text, doc=True, meta=False):
@@ -383,8 +406,8 @@ def scan(text, doc=True, meta=False):
             hits.setdefault("in đậm làm tiêu đề", []).append((no, prose.strip()[:40]))
         if EMOJI_LEAD.match(prose) and len(prose.split()) >= 3:
             hits.setdefault("emoji đầu dòng", []).append((no, prose.strip()[:40]))
-        for m in SHORT_KIEM.finditer(prose):
-            hits.setdefault("viết thiếu “tra” trong “kiểm tra”", []).append((no, m.group()))
+        for phrase in short_kiem(prose):
+            hits.setdefault("viết thiếu “tra” trong “kiểm tra”", []).append((no, phrase))
         for m in EN_GLOSS.finditer(low):
             if prose[m.start(1):m.end(1)].islower():  # bỏ qua viết tắt như (MIT), (API)
                 hits.setdefault("chêm tiếng Anh", []).append((no, m.group(0)))
@@ -801,7 +824,7 @@ def words(text):
 
 
 def slide_checks(deck, index, hits):
-    """Kiểm riêng cho slide: tiêu đề, số gạch đầu dòng, độ dày chữ, ghi chú thuyết trình."""
+    """Kiểm tra riêng cho slide: tiêu đề, số gạch đầu dòng, độ dày chữ, ghi chú thuyết trình."""
     title_line = {no: line for line, no, kind, _ in index if kind == "tiêu đề"}
     first_line = {}
     for line, no, _, _ in index:

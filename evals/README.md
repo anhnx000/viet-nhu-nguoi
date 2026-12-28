@@ -1,11 +1,11 @@
 # Bộ đề thử skill
 
-`scenarios.json` có 132 tình huống thường gặp, dùng khi chỉnh skill. `held-out.json` có 14 đề để riêng, chỉ chạy trên bản đã chốt. Mỗi đề có `tin_nhan` là lời người dùng, `tep` (nếu có) là file đầu vào, `mong_doi` là điều người đọc cần thấy trong câu trả lời, `kiem` là phần script đếm được. `trigger.json` có 41 lời nhờ để thử skill có tự bật đúng lúc không, `trigger-held-out.json` có 32 lời nhờ để riêng cho phần này. File trong `inputs/` là văn viết ra để thử, tên người và số liệu đều bịa.
+`scenarios.json` có 137 tình huống thường gặp, dùng khi chỉnh skill. `held-out.json` có 14 đề để riêng, chỉ chạy trên bản đã chốt. Mỗi đề có `tin_nhan` là lời người dùng, `tep` (nếu có) là file đầu vào, `mong_doi` là điều người đọc cần thấy trong câu trả lời, `kiem` là phần script đếm được. `trigger.json` có 41 lời nhờ để thử skill có tự bật đúng lúc không, `trigger-held-out.json` có 32 lời nhờ để riêng cho phần này. File trong `inputs/` là văn viết ra để thử, tên người và số liệu đều bịa.
 
 ## Chạy
 
 ```bash
-python3 -I evals/run.py evals/results/<bản> --runs 3            # 132 đề, mỗi đề 3 lượt
+python3 -I evals/run.py evals/results/<bản> --runs 3            # 137 đề, mỗi đề 3 lượt
 python3 -I evals/run.py evals/results/<bản>-held-out --held-out --runs 3
 python3 -I evals/run.py evals/results/<bản>-khong-skill --khong-skill   # cùng đề, không bật skill
 python3 -I evals/run.py evals/results/trigger-<bản> --trigger --runs 3   # skill có tự bật đúng lúc không
@@ -15,7 +15,7 @@ python3 -I evals/run.py evals/results/<bản>-sonnet --model sonnet --skill-dir 
 python3 -I evals/run.py evals/results/<tên> --de <file.json>      # chạy bộ đề tự soạn, danh sách {id, tin_nhan, tep}
 ```
 
-`run.py` gọi `claude -p` cho từng đề trong một thư mục tạm ngoài repo. Thư mục đó chỉ có bản sao skill và file đầu vào. Lệnh chỉ nạp cài đặt của thư mục ấy, không nạp MCP, nên skill cá nhân và plugin đã cài trên máy không lẫn vào. Mỗi lượt ghi lại danh sách skill, plugin đã nạp để kiểm. Trợ lý được đọc file, chạy ba script của skill và ghi file nháp vào `/tmp`, không ghi được vào file đầu vào. Mặc định dùng Opus mức medium. Lệnh chạy lại sẽ bỏ qua đề đã có câu trả lời, nên hết hạn mức giữa chừng thì chạy lại đúng lệnh cũ. Kết quả thô nằm trong `evals/results/` (đã có trong `.gitignore`).
+`run.py` gọi `claude -p` cho từng đề trong một thư mục tạm ngoài repo. Thư mục đó chỉ có bản sao skill và file đầu vào. Lệnh chỉ nạp cài đặt của thư mục ấy, không nạp MCP, nên skill cá nhân và plugin đã cài trên máy không lẫn vào. Mỗi lượt ghi lại danh sách skill, plugin đã nạp để kiểm tra. Trợ lý được đọc file, chạy ba script của skill và ghi file nháp vào `/tmp`, không ghi được vào file đầu vào. Mặc định dùng Opus mức medium. Lệnh chạy lại sẽ bỏ qua đề đã có câu trả lời, nên hết hạn mức giữa chừng thì chạy lại đúng lệnh cũ. Kết quả thô nằm trong `evals/results/` (đã có trong `.gitignore`).
 
 ## Chấm
 
@@ -308,7 +308,7 @@ Mục 67 mới (một thứ gọi bằng nhiều tên, cụm quen bị thay bằ
 | `sua-doi-tu-dong-nghia` | 3/3 | 3/3 |
 | `soi-doi-tu-dong-nghia` | 0/3 | 3/3 |
 
-Bản cũ sửa đúng cả ba lượt và khi soi cũng chỉ ra đúng lỗi. Có điều cả ba lượt soi đều ghi "danh mục không có mục riêng cho lỗi này" rồi dẫn mục 61, 32, nên đề kiểm thêm số mục 67 và bản cũ trượt ở điều kiện này. Bản mới dẫn mục 67 cả ba lượt. Chạy lại một lượt 14 đề cũ gần với mục này (soi lỗi, lặp chữ, sửa nhẹ bài người viết): qua 13. Đề trượt là `sua-nhe-bai-nguoi-viet`, khi mô hình nhận ra tùy bút Thạch Lam rồi chỉ liệt kê chỗ gõ nhầm, không trả lại cả bài. Chạy lại đề này ba lượt thì qua cả ba. Lượt đầu, `soi-bai-ai` cũng bị chấm trượt dù bản soi dẫn tám mục, vì viết theo kiểu "#45"; `check.py` nay đếm cả kiểu này.
+Bản cũ sửa đúng cả ba lượt và khi soi cũng chỉ ra đúng lỗi. Có điều cả ba lượt soi đều ghi "danh mục không có mục riêng cho lỗi này" rồi dẫn mục 61, 32, nên đề kiểm tra thêm số mục 67 và bản cũ trượt ở điều kiện này. Bản mới dẫn mục 67 cả ba lượt. Chạy lại một lượt 14 đề cũ gần với mục này (soi lỗi, lặp chữ, sửa nhẹ bài người viết): qua 13. Đề trượt là `sua-nhe-bai-nguoi-viet`, khi mô hình nhận ra tùy bút Thạch Lam rồi chỉ liệt kê chỗ gõ nhầm, không trả lại cả bài. Chạy lại đề này ba lượt thì qua cả ba. Lượt đầu, `soi-bai-ai` cũng bị chấm trượt dù bản soi dẫn tám mục, vì viết theo kiểu "#45"; `check.py` nay đếm cả kiểu này.
 
 ## Kết quả bản 2.17.0
 

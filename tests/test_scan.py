@@ -84,6 +84,27 @@ class DetectsAiTells(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertNotIn("viết thiếu “tra” trong “kiểm tra”", groups(phrase))
 
+    def test_kiem_dung_mot_minh(self):
+        """"Kiểm" không có tân ngữ: người Việt nói "kiểm tra xong", "kiểm tra lại"."""
+        for phrase in ("Nạp và kiểm xong OPS-418 em báo anh ạ.", "Bạn nên tự kiểm lại các chi tiết này.",
+                       "Em kiểm rồi, không thấy lỗi.", "Anh kiểm giúp em hai chỗ này nhé.", "Phần đồng bộ em chưa kiểm.",
+                       "Agent làm, mình kiểm.", "Kho kiểm kê buổi sáng. Bản vá em kiểm xong rồi.",
+                       "Dữ kiện này em kiểm lại rồi.", "Em kiểm xong sẽ báo khách hàng.", "Sơ đồ mới em chưa kiểm.",
+                       "Điều kiện chạy thử em kiểm rồi ạ.", "Báo cáo hàng tháng em kiểm xong rồi.", "Bên ngân hàng nhờ kiểm giúp."):
+            with self.subTest(phrase=phrase):
+                self.assertEqual(len(scan.scan(phrase)[0].get("viết thiếu “tra” trong “kiểm tra”", [])), 1)
+        self.assertEqual(len(scan.scan("Em kiểm lại log rồi.")[0]["viết thiếu “tra” trong “kiểm tra”"]), 1)
+
+    def test_kiem_hang_va_tu_ghep_de_yen(self):
+        for phrase in ("Kiểm tra xong em báo anh ạ.", "Hàng về em kiểm xong rồi.", "Kiểm lại tiền trước khi ra khỏi quầy.",
+                       "Xe đăng kiểm xong rồi.", "Hậu kiểm lại hồ sơ.", "Hạnh kiểm tốt, đã xếp loại hạnh kiểm.",
+                       "Khách được đồng kiểm rồi mới trả.", "Ông Kiểm lại gọi.", "Kiểm đếm xong thì để góc trái.",
+                       "Kiểm kê xong chưa?", "Xe này chưa đăng kiểm.",
+                       "Cục Đăng kiểm chưa nhận hồ sơ.", "Có 12 kiện, em kiểm xong rồi.", "Đồ mang theo mẹ kiểm lại rồi.",
+                       "Tiền em kiểm rồi, đủ ạ."):
+            with self.subTest(phrase=phrase):
+                self.assertNotIn("viết thiếu “tra” trong “kiểm tra”", groups(phrase))
+
     def test_typos(self):
         for phrase, typo in (("Lần tặng đó đỡđược 30 nghìn", "đỡđược"), ("Bàn phím hỏng nên mấtdấu cách", "mấtdấu"),
                              ("Giá 60 đồngngười", "đồngngười"), ("Doanh nghiệp trong nghành may", "nghành"),

@@ -7,7 +7,7 @@ Nếu THU_MUC chỉ có các thư mục con 1/, 2/, 3/ (evals/run.py chạy nhi�
 kèm khoảng tin cậy 95% và số đề qua cả mọi lượt.
 Cách chạy từng đề và phần phải đọc tay nằm ở evals/README.md.
 
-Script chỉ kiểm những thứ đếm được: số câu hỏi có dấu hỏi, số chỗ trống trong ngoặc vuông, dữ kiện còn đủ,
+Script chỉ kiểm tra những thứ đếm được: số câu hỏi có dấu hỏi, số chỗ trống trong ngoặc vuông, dữ kiện còn đủ,
 chữ phải có đứng riêng (chữ viết tắt như "ko", "a"), việc chính có nằm ở đầu tin không, độ dài, điểm scan.py, tỉ lệ chữ giữ nguyên so với bài gốc, số liệu tự thêm ngoài lời dặn. Giọng văn có tự nhiên không thì vẫn phải đọc.
 Nếu cạnh câu trả lời có <id>.json (vết công cụ do run.py ghi), script chấm riêng phần đường đọc: trợ lý đã mở
 file hướng dẫn nào (must_read, must_not_read, max_refs; không đề nào được đọc trọn patterns.md hay sources.md trừ khi

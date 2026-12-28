@@ -4,7 +4,7 @@ Mục lục: Danh mục dấu hiệu văn AI; Bài viết tiếng Việt về d�
 
 Skill học từ các nguồn dưới đây, kèm vài thứ nên đọc thêm. Nguồn có nhắc tới một từ hay một cấu trúc thì chưa chắc đó đã là lỗi, câu sửa mà nguồn đề xuất cũng chưa chắc đã hay hơn. Danh mục dấu hiệu, ví dụ trước/sau và quy tắc trong skill đều viết lại bằng lời riêng, không chép nguyên văn bài nào.
 
-Ngày 07-11-2026 đã kiểm, link nào cũng còn mở được. Mỗi mục ghi rõ mức dùng:
+Ngày 07-11-2026 đã kiểm tra, link nào cũng còn mở được. Mỗi mục ghi rõ mức dùng:
 
 - **Dùng trực tiếp:** đã đọc và có quy tắc hoặc dấu hiệu trong skill dựa vào nguồn này.
 - **Đọc thêm:** nguồn mà dự án khác đã đọc và dẫn lại (ghi tên dự án). Người làm skill này chưa đọc toàn văn, chỉ đưa vào để người muốn tìm hiểu sâu có chỗ bắt đầu.
@@ -110,7 +110,7 @@ Ví dụ trước/sau trong skill do người làm skill tự viết, chưa có 
 
 Bảng dưới ghi 20 repo đầu của The Skill Leaderboard ngày 20/11/2026. Hạng và số sao tính cho repo. Mỗi dòng dẫn tới đúng phiên bản của file đã đọc. Các hạng 1, 2, 4, 8, 10 và 15 là bộ sưu tập. Ở mỗi repo đó chỉ xét skill được dẫn. Những dòng sau hạng 20 bổ sung các dự án xoay quanh một công cụ hoặc một skill riêng. [Bảng xếp hạng](https://www.skillleaderboard.com/)
 
-Đối chiếu thư mục chứa từng file ở đúng commit trong bảng. Năm thư mục (hạng 2, 3, 5, 14, 15) chỉ chứa `SKILL.md`. Hạng 6 đặt dữ liệu, tài liệu và script riêng. Hạng 8 tách phần review theo việc cần kiểm. Hạng 10 để ví dụ và tiêu chí ngoài file chính. Với skill này, câu hỏi thường xử lý ngay tại file chính, còn viết mới, sửa và soi lỗi có ba hướng dẫn riêng. Danh mục ví dụ dùng chung cho các chế độ, script chạy khi có file cần quét.
+Đối chiếu thư mục chứa từng file ở đúng commit trong bảng. Năm thư mục (hạng 2, 3, 5, 14, 15) chỉ chứa `SKILL.md`. Hạng 6 đặt dữ liệu, tài liệu và script riêng. Hạng 8 tách phần review theo việc cần kiểm tra. Hạng 10 để ví dụ và tiêu chí ngoài file chính. Với skill này, câu hỏi thường xử lý ngay tại file chính, còn viết mới, sửa và soi lỗi có ba hướng dẫn riêng. Danh mục ví dụ dùng chung cho các chế độ, script chạy khi có file cần quét.
 
 | Hạng | Repo và file nguồn | Bố cục cạnh file nguồn | Sao (nghìn) | Cách vận dụng trong repo này |
 |---:|---|---|---:|---|

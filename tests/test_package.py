@@ -1,4 +1,4 @@
-"""Kiểm gói skill: phiên bản, số mục trong danh mục và điểm ví dụ trong README."""
+"""Kiểm tra gói skill: phiên bản, số mục trong danh mục và điểm ví dụ trong README."""
 
 import contextlib
 import importlib.util
@@ -357,7 +357,8 @@ class Evals(unittest.TestCase):
 
     def test_bad_answers_fail(self):
         """Câu trả lời rỗng trượt mọi đề; chép nguyên bài gốc trượt mọi đề có file, trừ đề mà bài gốc đã ổn."""
-        source_is_fine = {"sua-nhe-bai-nguoi-viet", "sua-tin-gian-giu-nguyen", "sua-tin-nhan-sep", "sua-review-chu-khong"}
+        source_is_fine = {"sua-nhe-bai-nguoi-viet", "sua-tin-gian-giu-nguyen", "sua-tin-nhan-sep", "sua-review-chu-khong",
+                          "sua-tin-kho-kiem-hang"}
         for sid, sc in self.scenarios.items():
             with self.subTest(sid):
                 self.assertTrue(self.check.check(sc, ""))

@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.33.0 (2026-12-28)
+
+"Kiểm tra" bị cắt còn "kiểm": bắt thêm dạng "kiểm xong", "kiểm lại", "chưa kiểm". Lấy từ một tin báo sếp mà người đọc nhận ra giọng AI ("Nạp và kiểm xong ... em báo anh ạ"). Bản 2.28.2 chỉ bắt khi sau đó là tân ngữ như "kiểm file", "kiểm số liệu".
+
+- `SKILL.md`: câu "Viết đủ động từ" áp dụng cả khi lời nhờ viết cụt. Bản cũ chép luôn chữ "kiểm" trong lời nhờ vào tin gửi đi.
+- Mục 35 có thêm dấu hiệu này, kèm ví dụ và danh sách từ ghép, cách nói trong nghề được giữ ("kiểm kê", "kiểm thử", "đăng kiểm", "kiểm hàng", "kiểm phiếu"). Trước đây khi soi, trợ lý thấy lỗi nhưng không có mục để dẫn. Mục 46 và 61 có ví dụ viết cụt ("mình kiểm", "nhớ kiểm..."), nay đã viết đủ. Vài chỗ tương tự trong tài liệu và bài mẫu cũng sửa theo.
+- `scan.py` nhắc "kiểm xong / rồi / lại / kỹ / thêm / giúp / hộ / chưa" và "chưa kiểm", "mình kiểm" ở cuối vế câu. Câu nói về hàng, kho, tiền, phiếu thì bỏ qua, vì "hàng về em kiểm xong rồi" là cách nói quen. "Dữ kiện", "khách hàng", "sơ đồ" không tính là hàng.
+- Đo hai phía. Trong 7.222 bài báo người viết trước 7-2022 (3,18 triệu chữ, tập test của bộ trieunh), "kiểm tra" có 1.118 lần, luật mới không báo bài nào. 7.222 bài Gemma viết lại cũng không có bài nào, nên dấu hiệu này không giúp tách tin báo máy viết. Trong 2.715 câu trả lời cũ của chính skill, luật mới bắt 9 bài, kiểu "bạn nên tự kiểm lại các chi tiết". Chưa đo trên tin nhắn người viết.
+- Năm đề mới, thành 137. Opus mức medium, ba lượt mỗi đề, riêng `chat-teams-nap-ban-va` chín lượt. `chat-teams-nap-ban-va` từ 3/9 lên 9/9. `viet-email-doi-chieu-kiem` từ 0/3 lên 3/3; đề này viết sau khi đã chốt câu chữ của quy tắc. `soi-tin-kiem-cut` từ 0/3 lên 3/3, bản cũ chỉ trượt vì không có số mục. `sua-tin-sep-kiem-xong` và `sua-tin-kho-kiem-hang` qua 3/3 ở cả hai bản, giữ làm chốt chặn. Nhờ sửa riêng một câu "Nạp và kiểm xong ..." thì bản cũ có 1/3 lượt trả nguyên văn, bản mới viết đủ cả 6 lượt.
+- Chạy lại một lượt 46 đề chat, soi lỗi, sửa tin và lời nói: qua cả 46. Đề để riêng qua 12/14. Hai đề trượt là `slide-ket-qua-quy` và `sua-thong-bao-cham-cong`, chạy lại bốn lượt thì bản 2.32.0 cũng trượt cả bốn ở mỗi đề. Đề chấm công ghi hạn "trước ngày 28/12/2026", đúng ngày chạy thử, nên trợ lý nhắc hạn đã tới ở đầu bài và đẩy tên ứng dụng ra khỏi 25 chữ đầu. Chưa chạy cả bộ 137 đề.
+
 ## 2.32.0 (2026-12-28)
 
 Văn bản hành chính viết đủ khung và ghi ngày đúng Nghị định 30. Hai công cụ kiểm bớt nhắc nhầm. Tư liệu trên mạng do một mô hình phụ thu thập. Lời trích nào dùng ở đây đều đã đối chiếu với trang gốc.

@@ -1,6 +1,6 @@
 # Bài mẫu để thử bộ kiểm tra
 
-`ai-opus/`: 16 bài Claude Opus (mức medium) viết ngày 15/11/2026 theo đề bài thường gặp, không bật skill. Tên người, công ty, số liệu trong bài đều do mô hình tự nghĩ ra. Đây là bộ đã dùng để chỉnh các kiểm của bản 2.7.0.
+`ai-opus/`: 16 bài Claude Opus (mức medium) viết ngày 15/11/2026 theo đề bài thường gặp, không bật skill. Tên người, công ty, số liệu trong bài đều do mô hình tự nghĩ ra. Đây là bộ đã dùng để chỉnh các luật kiểm tra của bản 2.7.0.
 
 `nguoi-viet/`: 6 đoạn văn xuôi đã thuộc về công chúng, lấy từ Wikisource tiếng Việt: Nam Cao (*Chí Phèo*, *Một bữa no*), Thạch Lam (*Gió lạnh đầu mùa*, bài về cốm trong *Hà Nội băm sáu phố phường*), Vũ Trọng Phụng (*Lục sì*, *Bụng trẻ con*).
 

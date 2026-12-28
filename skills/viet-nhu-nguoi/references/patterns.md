@@ -367,13 +367,18 @@ Văn AI tiếng Việt thường là văn "nghĩ bằng tiếng Anh rồi dịch
 **Sau:**
 > Nhóm làm xong hệ thống, có phòng IT hỗ trợ, kiểm thử ba tháng ở hai chi nhánh rồi mới đưa vào dùng chính thức.
 
-### 35. Từ thừa nghĩa lặp
-**Dấu hiệu:** quay trở lại; tái ... lại; hiện nay đang; đang trong quá trình; hoàn toàn đầy đủ; cùng chung; các những; mọi tất cả; tự bản thân; vẫn còn đang.
-**Sửa:** Bỏ đi mà nghĩa không đổi thì bỏ. Chỉ bỏ phần thừa, không nhân tiện đổi giọng.
+### 35. Từ thừa nghĩa lặp, động từ viết cụt
+**Dấu hiệu:** quay trở lại; tái ... lại; hiện nay đang; đang trong quá trình; hoàn toàn đầy đủ; cùng chung; các những; mọi tất cả; tự bản thân; vẫn còn đang. Ngược lại là "kiểm tra" bị cắt còn "kiểm": "kiểm xong", "kiểm lại", "kiểm file", "chưa kiểm".
+**Sửa:** Bỏ đi mà nghĩa không đổi thì bỏ. Chỉ bỏ phần thừa, không nhân tiện đổi giọng. "Kiểm" thì viết đủ "kiểm tra", hoặc "test", "thử", "soát" nếu đó là chữ nhóm hay dùng.
+**Giữ:** từ ghép và cách nói quen trong nghề như "kiểm kê", "kiểm thử", "đăng kiểm", "kiểm hàng", "kiểm phiếu".
 **Trước:**
 > Dự án hiện nay đang trong quá trình triển khai và sẽ quay trở lại kiểm thử khi có hoàn toàn đầy đủ dữ liệu.
 **Sau:**
 > Dự án đang triển khai, sẽ kiểm thử lại khi đủ dữ liệu.
+**Trước:**
+> Cấu hình mới em nạp rồi, chiều kiểm xong em báo chị.
+**Sau:**
+> Cấu hình mới em nạp rồi, chiều kiểm tra xong em báo chị.
 
 ### 36. Xưng hô sai vai hoặc không nhất quán
 **Dấu hiệu:** cả bài xưng "bạn" dù người đọc là sếp, khách hàng, hội đồng; trộn "bạn", "chúng ta", "quý vị" trong một bài; "chúng ta" khi đang nói một chiều với người đọc; bài chia sẻ cá nhân mà không có "tôi", "mình"; "quý khách" bị đổi thành "bạn"; "nhé", "ạ", "nha" rải đều như gia vị.
@@ -471,9 +476,9 @@ Cách đọc nhóm này: đếm trên cả bài. Một lần thì có thể là 
 **Sau:**
 > Khó nhất là chọn việc gì để làm.
 **Trước:**
-> Không phải agent tự lái cả dự án, mà là mình đưa việc, agent làm, mình kiểm.
+> Không phải agent tự lái cả dự án, mà là mình đưa việc, agent làm, mình kiểm tra.
 **Sau:**
-> Mình đưa việc, agent làm, mình kiểm.
+> Mình đưa việc, agent làm, mình kiểm tra.
 
 ### 47. Câu chốt gắn ở cuối đoạn
 **Dấu hiệu:** đoạn nào cũng kết bằng một câu ngắn, cân đối, nghe như châm ngôn: "Máy đã nhanh rồi, giờ cái đắt là một lỗ hổng."; "Cùng một nhân, chỉ khác là AI giỏi lên."; "Kernel càng to thì càng khó chứng minh nó không có lỗi."; "Nhưng hướng đi thì đã rõ, và tiền đã đổ vào."
@@ -584,7 +589,7 @@ Nhóm G bắt các cụm dịch dễ thấy. Nhóm này bắt thứ khó thấy 
 
 ### 61. Thành ngữ, cách ghép từ và tiêu đề dịch thẳng
 **Dấu hiệu:** "đúng hơn may rủi một chút" (better than chance); "ở cuối ngày" (at the end of the day); "tin tốt là" (the good news is); "làm nên sự khác biệt" (make a difference); "đóng một vai trò" (play a role); "có một cái nhìn rõ ràng"; "là rất quan trọng để" (it is important to); "hãy chắc chắn rằng bạn" (make sure you); "đừng ngần ngại" (don't hesitate); "như đã đề cập ở trên"; "một loạt các". Cụm mở và chuyển đoạn của bài hướng dẫn tiếng Anh: "bạn đã đến đúng nơi" (you've come to the right place), "đầu tiên và quan trọng nhất" (first and foremost), "như một quy tắc chung" (as a general rule), "cuối cùng nhưng không kém phần quan trọng" (last but not least), "kẻ thù lớn nhất của bạn" (your worst enemy). Khuôn email: "em viết thư này để" (I am writing to), "xin lỗi vì sự bất tiện này" (sorry for the inconvenience), "rất vui được chia sẻ rằng" (excited to share that), "dẫn dắt bởi quỹ X" (led by), "hy vọng email này tìm thấy anh" (I hope this email finds you well), "vui lòng tìm thấy tệp đính kèm" (please find attached), "mong chờ được nghe từ anh" (I look forward to hearing from you), "bất kỳ câu hỏi hoặc mối quan tâm nào" (any questions or concerns). Mô tả sản phẩm: "được thiết kế với bạn trong tâm trí" (designed with you in mind), "cho dù bạn là" (whether you are), "sự lựa chọn hoàn hảo" (the perfect choice), "nhận được nhiều hơn từ" (get more out of). Hướng dẫn: "nếu vấn đề vẫn còn tồn tại" (if the problem persists), "hãy chắc chắn để" (be sure to). Báo cáo và bài giải thích: "tiến về phía trước" (moving forward), "đạt được những tiến bộ đáng kể" (made significant progress), "hãy nghĩ về nó như" (think of it as), "điều đó nói rằng" (that said), "không phải là không có những hạn chế của nó" (not without its limitations), "một nhánh... mà tập trung vào" (which focuses on), "càng nhiều ví dụ mà nó thấy" (the more examples it sees), "tiến bộ trong việc cải thiện" (progress in improving), "làm được điều này mà không cần" (did this without), "chúng tôi muốn gửi lời cảm ơn đặc biệt" (we would like to extend special thanks). Tiêu đề: "Trước và sau", "Nên biết", "Bắt đầu nhanh", "Tại sao chọn X", "Những gì bạn nhận được", "Đóng góp". Tên phần mềm dịch từng chữ: "máy dò AI", "máy quét AI" (AI detector), "máy quét" để gọi một script chấm điểm (scanner), "máy dò đạo văn" (plagiarism detector). Thang điểm nói cụt: "chấm 0-100", "cho điểm 0-100", "điểm số 0-10" (scores 0-100).
-**Sửa:** Tìm cách người Việt vẫn nói ý đó: "chỉ nhỉnh hơn đoán mò", "rốt cuộc", "may là", "nhớ kiểm...", "cứ hỏi", "trước hết", "thường thì", "cuối cùng", "em gửi kèm file", "còn lỗi thì". Không có cách nói sẵn thì nói thẳng sự việc. Tiêu đề viết theo việc người đọc muốn tìm: "Văn AI và bản đã sửa", "Lưu ý", "Cài nhanh", "Góp ý, báo lỗi". Tên phần mềm thì gọi như dân trong nghề vẫn gọi: giữ "AI detector", hoặc nói "bộ kiểm tra AI", "phần mềm kiểm tra đạo văn". Thang điểm thì nói đủ: "chấm theo thang điểm 0-100".
+**Sửa:** Tìm cách người Việt vẫn nói ý đó: "chỉ nhỉnh hơn đoán mò", "rốt cuộc", "may là", "nhớ kiểm tra...", "cứ hỏi", "trước hết", "thường thì", "cuối cùng", "em gửi kèm file", "còn lỗi thì". Không có cách nói sẵn thì nói thẳng sự việc. Tiêu đề viết theo việc người đọc muốn tìm: "Văn AI và bản đã sửa", "Lưu ý", "Cài nhanh", "Góp ý, báo lỗi". Tên phần mềm thì gọi như dân trong nghề vẫn gọi: giữ "AI detector", hoặc nói "bộ kiểm tra AI", "phần mềm kiểm tra đạo văn". Thang điểm thì nói đủ: "chấm theo thang điểm 0-100".
 
 ### 62. Thiếu khung đề-thuyết và tiểu từ
 **Dấu hiệu:** câu nào cũng theo đúng thứ tự chủ ngữ, động từ, tân ngữ; trạng ngữ thời gian, nơi chốn nằm cuối câu như tiếng Anh ("Đội họp vào thứ Ba tại phòng 3"); cả đoạn không có "thì", "mà", "còn", "chứ", "cũng", "mới", "cứ", "lại"; không câu nào đưa đề lên đầu.
