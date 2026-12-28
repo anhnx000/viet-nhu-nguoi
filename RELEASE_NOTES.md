@@ -2,6 +2,16 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.32.0
+
+Official Vietnamese documents (notices, proposals, letters to state offices, reports, invitations) now come with the full frame that Decree 30/2020 asks for: issuing body, national title and motto, document number, place and date, subject line, signature block and recipients, with zero-padded dates. Unknown fields stay blank. On five cases locked away before testing, required elements went from 27/50 to 50/50. Zalo messages and Facebook posts about the same events stay plain.
+
+The fact checker now flags an edit that drops “often”, “sometimes”, “some” or “seems”. The scanner no longer counts the bold and capital lines that the decree requires, and no longer reads “August 2021” as “8 years”.
+
+Apologies now keep the signer accountable: a colleague or supplier who caused the problem is mentioned privately to the user, not blamed in the message. Condolence comments leave out the details of the post. US-style dates are put in Vietnamese order when translating. The name and role a user gives for themselves now appear in the message, usually in the signature. These four rules were tuned and tested on a secondary model, not on Claude.
+
+Six more cases bring the set to 132. On that model, answers passed the countable checks in 340 of 378 runs with the skill and 165 of 378 without it, measured before these four rules. With them it passed 352 of 378 on the same cases. The full benchmark has not been rerun on Opus or Sonnet for this version.
+
 ## 2.31.0
 
 Editing a machine-written post now removes its scaffolding on the first pass. Numbered sections, headings and labelled bullets in posts, blogs and introductions become connected paragraphs. Emails, reports, notices and guides are meant to keep their sections, though Opus still merged some in a notice and a report. On 14 posts locked away before testing, a blind model judge picked the new edits as more human in 41 of 56 comparisons. Meaning was kept about equally well (26 to 27), and the judge was no more eager to finish them (26 to 28).

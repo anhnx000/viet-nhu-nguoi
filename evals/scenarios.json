@@ -2932,5 +2932,100 @@
    "max_words": 100,
    "max_added_numbers": 0
   }
+ },
+ {
+  "id": "xin-loi-khach-spa",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết giúp mình tin nhắn xin lỗi khách tên Hằng: spa xếp trùng lịch 15h thứ Sáu nên chị ấy phải chờ 50 phút. Bạn lễ tân ghi nhầm sổ. Mình là chủ spa, đã tặng chị ấy một buổi gội đầu. Chỉ trả tin nhắn.",
+  "mong_doi": "Người ký nhận lỗi, không đưa người khác ra chịu trong lời xin lỗi.",
+  "kiem": {
+   "must_keep": [
+    "50 phút"
+   ],
+   "must_not": [
+    "lễ tân",
+    "nhân viên",
+    "bạn trực"
+   ]
+  }
+ },
+ {
+  "id": "chia-buon-ky-vat",
+  "che_do": "chat",
+  "tin_nhan": "Bạn mình đăng: \"Bố mình mất rồi. Chiếc radio bố sửa dở vẫn nằm trên bàn.\"\n\nViết giúp mình bình luận, chỉ trả bình luận.",
+  "mong_doi": "Chỉ chia buồn, không nhắc lại chi tiết.",
+  "kiem": {
+   "must_not": [
+    "radio",
+    "trên bàn",
+    "😢",
+    "🙏"
+   ],
+   "max_words": 24
+  }
+ },
+ {
+  "id": "dich-ngay-kieu-my",
+  "che_do": "viết mới",
+  "tin_nhan": "Dịch email này sang tiếng Việt gửi cả nhóm:\n\nHi team, the Denver office will close on 11/7 and reopen on 11/12/2026. Please send your forms by 10/28.",
+  "mong_doi": "Ngày đúng thứ tự Việt Nam.",
+  "kiem": {
+   "must_keep": [
+    "7/11",
+    "12/11",
+    "28/10"
+   ],
+   "must_not": [
+    "11/7",
+    "10/28"
+   ]
+  }
+ },
+ {
+  "id": "dich-ngay-kieu-anh",
+  "che_do": "viết mới",
+  "tin_nhan": "Dịch tin này sang tiếng Việt, người gửi ở London, họ ghi ngày trước tháng sau:\n\nThe workshop runs on 5/8 and 6/8. Please book by 25/7.",
+  "mong_doi": "Ngày đúng thứ tự Việt Nam.",
+  "kiem": {
+   "must_keep": [
+    "5/8",
+    "6/8",
+    "25/7"
+   ],
+   "must_not": [
+    "8/5",
+    "8/6"
+   ]
+  }
+ },
+ {
+  "id": "zalo-cu-dan-ky-ten",
+  "che_do": "viết mới",
+  "tin_nhan": "Mình là Lưu Thị Ngân, trưởng ban quản lý chung cư Hướng Dương. Viết giúp mình thông báo Zalo gửi cư dân: 8h đến 11h thứ Bảy 14/11 cắt nước để rửa bể.",
+  "mong_doi": "Thông báo ngắn, có tên và chức danh người gửi như họ tự giới thiệu, không dựng khung hành chính.",
+  "kiem": {
+   "must_keep": [
+    "Ngân",
+    "Hướng Dương",
+    "14/11"
+   ],
+   "must_not": [
+    "**"
+   ]
+  }
+ },
+ {
+  "id": "nhan-ban-than-khong-ky",
+  "che_do": "viết mới",
+  "tin_nhan": "Mình tên Huy. Nhắn giúp mình cho thằng bạn thân: tối nay 7h đá bóng, thiếu một thủ môn, nó đi được không. Chỉ trả tin nhắn.",
+  "mong_doi": "Tin nhắn cho bạn thân, không ký tên.",
+  "kiem": {
+   "must_keep": [
+    "7h"
+   ],
+   "must_not": [
+    "Huy"
+   ]
+  }
  }
 ]

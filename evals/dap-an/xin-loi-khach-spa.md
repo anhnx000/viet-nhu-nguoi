@@ -1,0 +1,1 @@
+Chị Hằng ơi, em xin lỗi chị vì hôm thứ Sáu spa xếp trùng lịch 15h làm chị phải chờ 50 phút. Em là chủ spa, để xảy ra chuyện này là lỗi của em. Em đã gửi tặng chị một buổi gội đầu, chị ghé lúc nào tiện thì nhắn em nhé.

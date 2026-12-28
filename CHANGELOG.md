@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.32.0 (2026-12-28)
+
+Văn bản hành chính viết đủ khung và ghi ngày đúng Nghị định 30. Hai công cụ kiểm bớt nhắc nhầm. Tư liệu trên mạng do một mô hình phụ thu thập. Lời trích nào dùng ở đây đều đã đối chiếu với trang gốc.
+
+- `references/draft.md`: thông báo, tờ trình, công văn, báo cáo, giấy mời của cơ quan nhà nước, trường học, hoặc của doanh nghiệp gửi cơ quan nhà nước thì viết đủ tên cơ quan, Quốc hiệu và Tiêu ngữ, dòng "Số:", nơi và ngày ban hành, trích yếu, chỗ ký, nơi nhận. Ngày dưới 10 và tháng 1, 2 thêm số 0. Tin Zalo, bài đăng trang phường, lời nhắn phụ huynh thì bỏ khung. Trên năm đề khoá, một lượt mỗi mô hình (Sonnet 5.6, Opus 5.6), đếm năm mục mỗi bài: từ 27/50 lên 50/50. Bốn đề đối chứng không bài nào bị dính khung (0/8 ở cả hai bản).
+- `check_facts.py` nhắc thêm khi câu mất "thường", "đôi khi", "hiếm khi", "một số", "có vẻ", "nghi". Trước đây "Máy thường treo" thành "Máy luôn treo" thì script im lặng. Trên 104 cặp bài gốc và bài sửa, mỗi từ nhắc ở 1-13% số bài, chỉ là mục xem lại, không đổi mã thoát.
+- `scan.py`: văn bản có dòng Quốc hiệu đứng riêng thì không tính chữ đậm và chữ hoa của khung, vì Nghị định 30 bắt trình bày như vậy. Báo cáo mẫu từ 22 điểm về 0. Trong 794 bài blog, 7.222 tin báo và 7.222 bài Gemma không bài nào có dòng này, nên điểm các bài đó giữ nguyên.
+- `scan.py`: danh sách chi tiết riêng cần hỏi lại không còn đọc "tháng 8 năm 2021" thành "8 năm" hay "thứ hai ngày 9/3" thành "hai ngày", và ghép đủ "mười lăm phút". Trên 794 bài blog, bỏ 130 mục, thêm 52 mục trong 4.057.
+- `SKILL.md`: lời xin lỗi thì người đứng tên nhận phần mình sai, ai khác dính vào thì nhắc riêng với người nhờ. Trên sáu đề khoá, bốn lượt mỗi đề bằng mô hình phụ: từ 0/24 lên 20/24. Hai đề hỏi nguyên nhân sự cố vẫn nêu đủ nguyên nhân (8/8).
+- `SKILL.md`: bình luận dưới bài báo tin buồn chỉ chia buồn, để yên chi tiết chủ bài kể. Mô hình phụ: 9/16 lên 16/16 ở bốn đề đầu, câu viết gọn lại chạy thêm được 32/32 trên tám đề.
+- `references/vietnamese.md`: dịch ngày kiểu Mỹ thì đổi sang ngày trước, tháng sau. Mô hình phụ: 13/24 lên 21/24, thêm hai đề ngày kiểu Mỹ và kiểu Anh từ 6/12 lên 12/12.
+- `SKILL.md`: tên, chức danh, đơn vị người dùng tự giới thiệu thì có trong bản viết, thường ở chữ ký. Mô hình phụ trên bảy đề, năm lượt mỗi đề: 10/35 lên 26/35. Tin nhắn cho bạn, cho mẹ và bình luận vẫn không dính chữ ký (15/15).
+- **Thử rồi bỏ:** quy tắc cấm hứa thay người nói trong lời tiễn biệt, chúc cưới. Hai bài thử đầu có câu hứa tự thêm, nhưng 12 bài trên đề khoá không bài nào có, nên không thêm chữ.
+- **Mô hình phụ không dùng được làm người chấm "giống người viết".** Khi không thấy bài gốc, nó nhận đúng bài người viết 27/48 lượt và 45/48 lượt chọn bài đứng trước. Các số so cặp trong nhật ký này vẫn do Opus chấm.
+- Đo thêm trên 12 đoạn blog người thật viết trước 11/2022, nhờ sửa nhẹ: tỉ lệ câu giữ nguyên là 21% (Sonnet) và 18% (Opus) khi không bật skill, 35% và 44% khi bật.
+- Bài nhiều người cùng sửa, lời MC, lời chúc cưới, điếu văn, CV, khiếu nại, trả lời khách, biên bản họp: bản cũ đã làm được nên không thêm quy tắc.
+- Đề `mo-ta-pr` nới từ hai lên ba chỗ in đậm. Cả hai mô hình trượt chỉ vì in đậm tiêu đề và hai đề mục, nội dung đúng.
+- **Thử rồi bỏ:** câu dặn bỏ điều người dùng nói là nghe lại khi họ xin bớt khẳng định, vì "nghe nói, chưa kiểm chứng" đã đủ; câu dặn cách rút gọn, chạy lại chỉ tăng từ 29 lên 33/35.
+- Mô hình phụ trên 126 đề, ba lượt mỗi đề, phần đếm được: 340/378 khi có skill (trước bốn quy tắc trên), 165/378 khi không. Mười ba đề để riêng: 32/39 và 7/39. Bản chốt: 352/378 trên cùng 126 đề, 370/396 trên đủ 132 đề, để riêng 34/39. Phần tăng nhỏ có thể một phần là nhiễu: cùng một đề chạy lại có khi lệch một, hai lượt.
+- Số kiểu Việt khi dịch và viết báo cáo: bản cũ đã đúng 16/16 lượt nên không thêm quy tắc.
+- Thêm tám đề, thành 132: `thong-bao-tram-y-te`, `tin-zalo-tiem-cho`, `xin-loi-khach-spa`, `chia-buon-ky-vat`, `dich-ngay-kieu-my`, `dich-ngay-kieu-anh`, `zalo-cu-dan-ky-ten`, `nhan-ban-than-khong-ky`. Bản này chưa chạy cả bộ trên Opus và Sonnet.
+
 ## 2.31.0 (2026-12-28)
 
 Sửa bài máy viết thì gỡ luôn khung bài, status và caption đã đủ chuyện thì viết ngay. Mỗi quy tắc mới đều được thử trên đề chưa dùng để chỉnh, ngưỡng ghi trước khi chạy. So cặp do Opus 5.6 chấm, giấu nguồn, đổi chỗ hai bài.

@@ -1,6 +1,6 @@
 # Viết tiếng Việt từ nguồn tiếng Anh
 
-Đọc nguồn, ghi lại ai làm gì, điều kiện, con số và mức chắc chắn. Gấp nguồn lại rồi viết như đang kể cho người nhận. Mở lại nguồn để so ý. Một câu dịch ngược sang tiếng Anh nghe xuôi vẫn có thể là câu tiếng Việt tự nhiên.
+Đọc nguồn, ghi lại ai làm gì, điều kiện, con số và mức chắc chắn, rồi đổi ngày, số sang cách viết Việt Nam. Nguồn kiểu Mỹ ghi tháng trước, nên 3/9 là ngày 9/3. Gấp nguồn lại rồi viết như đang kể cho người nhận. Mở lại nguồn để so ý. Một câu dịch ngược sang tiếng Anh nghe xuôi vẫn có thể là câu tiếng Việt tự nhiên.
 
 - Khi đã rõ chủ thể, thử lược “bạn”, “của bạn”, “một”, “các”. Giữ lượng từ và dấu thời gian nếu bỏ đi sẽ làm đổi số lượng hoặc lẫn việc đã xong với việc đang tính làm.
 - Gọi tên việc đang bàn. “Việc áp dụng X giúp việc quản lý trở nên dễ dàng” có thể viết “Dùng X thì quản lý dễ hơn”. Giữ chủ ngữ khi cần phân biệt hai người làm. Hạn chế lặp “thì”, “mấy”, “với” khi gỡ khuôn dịch.
