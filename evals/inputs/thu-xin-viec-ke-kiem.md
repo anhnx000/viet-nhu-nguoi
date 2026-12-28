@@ -1,0 +1,1 @@
+Em học ngành kế kiểm. Năm ba em thực tập ba tháng ở một công ty kiểm độc lập, việc chính là theo các anh chị đi kiểm kho cho khách hàng cuối năm, về văn phòng thì kiểm file số liệu rồi gửi lại trưởng nhóm.

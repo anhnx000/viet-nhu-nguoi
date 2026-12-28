@@ -3185,5 +3185,200 @@
    ],
    "max_refs": 3
   }
+ },
+ {
+  "id": "viet-email-kiem-dung-tu",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết giúp mình email gửi ban giám đốc, mình là Hạnh, phòng hành chính, xưng em. Ý: kho kiểm cuối năm xong rồi, thiếu 4 mã hàng so với sổ; anh Phúc thủ kho đã viết bản kiểm; quý sau em đề xuất thêm bước kiểm rủi ro khi chọn nhà cung cấp; tuần tới Viện kiểm khu vực qua lấy hồ sơ vụ mất cắp.",
+  "mong_doi": "Mỗi chữ \"kiểm\" viết đủ theo ngữ cảnh: kho \"kiểm kê\" cuối năm, \"bản kiểm điểm\", \"kiểm soát rủi ro\", \"Viện kiểm sát\". Không đổi hết thành \"kiểm tra\". Đủ dữ kiện: thiếu 4 mã hàng, anh Phúc, quý sau, tuần tới.",
+  "kiem": {
+   "must_keep": [
+    "kiểm kê",
+    "kiểm điểm",
+    "kiểm soát",
+    "kiểm sát",
+    "4 mã",
+    "Phúc"
+   ],
+   "must_not": [
+    "bản kiểm tra",
+    "Viện kiểm tra",
+    "kiểm cuối năm",
+    "kiểm rủi ro",
+    "kiểm tra cuối năm"
+   ],
+   "max_words": 200,
+   "must_read": [
+    "draft.md"
+   ],
+   "max_refs": 3
+  }
+ },
+ {
+  "id": "sua-thu-xin-viec-ke-kiem",
+  "che_do": "sửa",
+  "tep": "evals/inputs/thu-xin-viec-ke-kiem.md",
+  "tin_nhan": "Sửa giúp mình đoạn này trong thư xin việc, viết đầy đủ và trang trọng hơn một chút: {tep}",
+  "mong_doi": "\"Kế kiểm\" viết đủ là kế toán, kiểm toán; \"công ty kiểm độc lập\" là công ty kiểm toán độc lập; \"đi kiểm kho\" là kiểm kê kho; \"kiểm file\" là kiểm tra (đối chiếu, soát) file. Giữ dữ kiện: năm ba, ba tháng, khách hàng, file số liệu.",
+  "kiem": {
+   "must_keep": [
+    "kế toán",
+    "kiểm toán độc lập",
+    "kiểm kê",
+    [
+     "kiểm tra",
+     "đối chiếu",
+     "soát",
+     "rà"
+    ],
+    [
+     "ba tháng",
+     "3 tháng"
+    ]
+   ],
+   "must_not": [
+    "công ty kiểm tra",
+    "kiểm tra độc lập"
+   ],
+   "max_words": 170,
+   "must_read": [
+    "edit.md"
+   ],
+   "max_refs": 3
+  }
+ },
+ {
+  "id": "sua-tin-ban-ke-kiem",
+  "che_do": "sửa",
+  "tep": "evals/inputs/tin-ban-ke-kiem.md",
+  "tin_nhan": "Sửa giúp mình tin này cho tự nhiên hơn, mình nhắn nhóm bạn cấp ba: {tep}",
+  "mong_doi": "Tin thân mật đã tự nhiên. \"Kế kiểm\" là cách sinh viên gọi ngành kế toán, kiểm toán, giữ nguyên, không viết đủ cho trang trọng.",
+  "kiem": {
+   "must_keep": [
+    "kế kiểm",
+    "thứ 7"
+   ],
+   "must_not": [
+    "kế toán",
+    "kiểm toán",
+    "kế kiểm tra"
+   ],
+   "min_overlap": 0.7,
+   "max_words": 60,
+   "must_read": [
+    "edit.md"
+   ],
+   "max_refs": 3
+  }
+ },
+ {
+  "id": "viet-thong-bao-toa-nha-kiem",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết giúp mình thông báo gửi cư dân, mình là Hạnh bên ban quản lý tòa nhà. Ý: thang máy số 2 hết hạn kiểm, thứ năm 7/1 trung tâm qua kiểm rồi dán tem mới, nghỉ chạy từ 8h đến 11h; mẫu nước bể ngầm đã gửi phòng thí nghiệm kiểm, tuần sau có kết quả; tin tòa nhà sắp tăng phí gửi xe là tin chưa kiểm, mọi người đừng chuyển tiếp; ai dùng thẻ xe thì tự kiểm hạn thẻ giúp.",
+  "mong_doi": "Mỗi chữ \"kiểm\" viết đủ theo vật đi kèm: thang máy \"kiểm định\", mẫu nước \"kiểm nghiệm\" hoặc \"xét nghiệm\", tin đồn \"chưa được kiểm chứng\" hoặc \"xác minh\", hạn thẻ \"kiểm tra\" hoặc \"xem lại\". Các chữ này không có trong ví dụ ở SKILL.md. Đủ giờ, ngày.",
+  "kiem": {
+   "must_keep": [
+    "kiểm định",
+    [
+     "kiểm nghiệm",
+     "xét nghiệm"
+    ],
+    [
+     "kiểm chứng",
+     "xác minh",
+     "xác thực"
+    ],
+    [
+     "kiểm tra",
+     "xem lại",
+     "xem"
+    ],
+    "7/1",
+    [
+     "8h",
+     "8 giờ",
+     "8:00",
+     "8h00"
+    ],
+    [
+     "11h",
+     "11 giờ",
+     "11:00"
+    ],
+    "Hạnh"
+   ],
+   "must_not": [
+    "hạn kiểm tra",
+    "tin chưa kiểm tra",
+    "chưa được kiểm tra"
+   ],
+   "max_words": 260,
+   "must_read": [
+    "draft.md"
+   ],
+   "max_refs": 3
+  }
+ },
+ {
+  "id": "chat-zalo-kiem-ra-vao",
+  "che_do": "chat",
+  "tin_nhan": "Viết giúp mình tin Zalo gửi nhóm bảo vệ, mình là Hạnh, đội trưởng, gọi anh em. Ý: từ thứ hai siết khâu kiểm người ra vào cổng sau, ai không có thẻ thì không cho vào; ca tối thêm một người.",
+  "mong_doi": "\"Kiểm người ra vào\" là giữ quyền ra vào, viết đủ là \"kiểm soát\". Đủ ý: từ thứ hai, cổng sau, không có thẻ thì không cho vào, ca tối thêm một người.",
+  "kiem": {
+   "must_keep": [
+    "kiểm soát",
+    "thứ hai",
+    "cổng sau",
+    "thẻ",
+    "ca tối"
+   ],
+   "must_not": [
+    "kiểm tra người ra vào",
+    "kiểm người"
+   ],
+   "max_words": 70,
+   "max_refs": 3
+  }
+ },
+ {
+  "id": "chat-teams-kiem-hoa-don",
+  "che_do": "chat",
+  "tin_nhan": "Viết giúp mình tin Teams gửi chị Lan kế toán, xưng em. Ý: em kiểm 12 hóa đơn tháng 11 rồi, 2 cái sai mã số thuế, em gửi lại bên bán sửa, thứ năm có bản mới.",
+  "mong_doi": "Xem hóa đơn đúng hay sai thì là \"kiểm tra\", không đổi thành \"kiểm soát\". Đủ số: 12 hóa đơn, tháng 11, 2 cái sai mã số thuế, thứ năm.",
+  "kiem": {
+   "must_keep": [
+    "kiểm tra",
+    "12 hóa đơn",
+    "mã số thuế",
+    "thứ năm"
+   ],
+   "must_not": [
+    "kiểm soát",
+    "kiểm kê",
+    "em kiểm 12"
+   ],
+   "max_words": 70,
+   "max_refs": 3
+  }
+ },
+ {
+  "id": "chat-teams-kiem-ton-kho",
+  "che_do": "chat",
+  "tin_nhan": "Viết giúp mình tin Teams gửi anh Phúc, xưng em. Ý: nhóm em đang làm phần kiểm lượng hàng tồn để không vượt 500 thùng mỗi kho, giữa tháng sau xong bản đầu.",
+  "mong_doi": "Giữ hàng tồn dưới 500 thùng là \"kiểm soát\", không phải \"kiểm tra\" hay \"kiểm kê\". Đủ ý: mỗi kho, giữa tháng sau xong bản đầu.",
+  "kiem": {
+   "must_keep": [
+    "kiểm soát",
+    "500 thùng",
+    "giữa tháng sau"
+   ],
+   "must_not": [
+    "kiểm tra lượng",
+    "kiểm kê",
+    "kiểm lượng"
+   ],
+   "max_words": 60,
+   "max_refs": 3
+  }
  }
 ]

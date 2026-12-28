@@ -368,9 +368,9 @@ Văn AI tiếng Việt thường là văn "nghĩ bằng tiếng Anh rồi dịch
 > Nhóm làm xong hệ thống, có phòng IT hỗ trợ, kiểm thử ba tháng ở hai chi nhánh rồi mới đưa vào dùng chính thức.
 
 ### 35. Từ thừa nghĩa lặp, động từ viết cụt
-**Dấu hiệu:** quay trở lại; tái ... lại; hiện nay đang; đang trong quá trình; hoàn toàn đầy đủ; cùng chung; các những; mọi tất cả; tự bản thân; vẫn còn đang. Ngược lại là "kiểm tra" bị cắt còn "kiểm": "kiểm xong", "kiểm lại", "kiểm file", "chưa kiểm".
-**Sửa:** Bỏ đi mà nghĩa không đổi thì bỏ. Chỉ bỏ phần thừa, không nhân tiện đổi giọng. "Kiểm" thì viết đủ "kiểm tra", hoặc "test", "thử", "soát" nếu đó là chữ nhóm hay dùng.
-**Giữ:** từ ghép và cách nói quen trong nghề như "kiểm kê", "kiểm thử", "đăng kiểm", "kiểm hàng", "kiểm phiếu".
+**Dấu hiệu:** quay trở lại; tái ... lại; hiện nay đang; đang trong quá trình; hoàn toàn đầy đủ; cùng chung; các những; mọi tất cả; tự bản thân; vẫn còn đang. Ngược lại là từ ghép bị cắt còn "kiểm": "kiểm xong", "kiểm lại", "kiểm file", "kiểm rủi ro", "Viện kiểm"; hoặc gặp gì cũng viết "kiểm tra", kể cả khi phải là "kiểm soát", "kiểm kê".
+**Sửa:** Bỏ đi mà nghĩa không đổi thì bỏ. Chỉ bỏ phần thừa, không nhân tiện đổi giọng. "Kiểm" thì viết đủ theo việc: xem đúng sai là "kiểm tra", giữ trong giới hạn là "kiểm soát", đếm kho là "kiểm kê", các từ khác ở `kiem.md`. Nhóm quen nói "test", "thử", "soát" thì dùng chữ đó.
+**Giữ:** từ ghép và cách nói quen trong nghề như "đăng kiểm", "hậu kiểm", "kiểm phiếu"; "kiểm hàng", "kế kiểm" trong tin nhắn.
 **Trước:**
 > Dự án hiện nay đang trong quá trình triển khai và sẽ quay trở lại kiểm thử khi có hoàn toàn đầy đủ dữ liệu.
 **Sau:**
@@ -379,6 +379,10 @@ Văn AI tiếng Việt thường là văn "nghĩ bằng tiếng Anh rồi dịch
 > Cấu hình mới em nạp rồi, chiều kiểm xong em báo chị.
 **Sau:**
 > Cấu hình mới em nạp rồi, chiều kiểm tra xong em báo chị.
+**Trước:**
+> Phòng em lập thêm bảng kiểm tra chi phí để quý sau không vượt ngân sách.
+**Sau:**
+> Phòng em lập thêm bảng kiểm soát chi phí để quý sau không vượt ngân sách.
 
 ### 36. Xưng hô sai vai hoặc không nhất quán
 **Dấu hiệu:** cả bài xưng "bạn" dù người đọc là sếp, khách hàng, hội đồng; trộn "bạn", "chúng ta", "quý vị" trong một bài; "chúng ta" khi đang nói một chiều với người đọc; bài chia sẻ cá nhân mà không có "tôi", "mình"; "quý khách" bị đổi thành "bạn"; "nhé", "ạ", "nha" rải đều như gia vị.

@@ -2,6 +2,16 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.34.0
+
+Clipped “kiểm” is now expanded to the compound that fits the context. Vietnamese has a whole family of them: “kiểm tra” (check), “kiểm soát” (keep under control), “kiểm kê” (take stock), “kiểm điểm” (review one's own faults), “kiểm sát” (as in the procuracy). The previous version already got most of them right, but it often wrote “kiểm tra” where “kiểm soát” was meant, so “kiểm chi phí” became “check the costs” instead of “keep the costs under control”.
+
+A new reference table lists the compounds, when each is used and which words it goes with. The list comes from Wiktionary, and usage was counted in 48,225 news articles from before July 2022. The rule itself now says how to tell the common ones apart, so the assistant opens the table only for the rarer words. The scanner now suggests a word for each clipped “kiểm”, and offers several when the context allows more than one. It flagged one of those articles, which contains a typo. It has not been measured on chat messages written by people.
+
+Seven more cases bring the set to 144. Two chat cases written after the rule was final went from 0 of 3 to 3 of 3. One run of this version on Opus 5.6 at medium effort passed 144/144 common and 12/14 held-out cases.
+
+This is the first published release since 2.28.2. It also includes 2.29.0 to 2.33.0, described in [RELEASE_NOTES.md](https://github.com/anhnx000/viet-nhu-nguoi/blob/main/RELEASE_NOTES.md): the full frame for official documents, shorter social posts, machine-written posts edited in one pass, and apologies that keep the signer accountable.
+
 ## 2.33.0
 
 “Kiểm tra” (to check) is now spelled out in drafts even when the request clips it to “kiểm”. Vietnamese speakers say “kiểm tra xong”, while assistants wrote “kiểm xong” in status messages to a boss. In 7,222 news articles written by people before July 2022, “kiểm tra” appears 1,118 times and the clipped form the new rule looks for never does.

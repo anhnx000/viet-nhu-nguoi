@@ -49,6 +49,7 @@ Ngày 07-11-2026 đã kiểm tra, link nào cũng còn mở được. Mỗi mụ
 ## Văn phong tiếng Việt do người viết
 
 - Chính phủ, [Phụ lục Nghị định 30/2020/NĐ-CP về công tác văn thư](https://vanban.vcci.com.vn/hm_content/uploads/van-ban/ND_30-2020-ND-CP_Phu_luc.pdf), 05-03-2020. **Dùng trực tiếp.** Khung văn bản hành chính, thêm số 0 trước ngày dưới 10 và tháng 1, 2, viết hoa "thứ Hai", "tháng Năm". Tra tháng 12-2026 chưa thấy văn bản thay thế.
+- Wiktionary tiếng Việt, [các mục từ có “kiểm”](https://vi.wiktionary.org/wiki/ki%E1%BB%83m), xem 28-12-2026. **Dùng trực tiếp** cho danh sách từ ở `kiem.md`; phần giải nghĩa tự viết lại. Từ nào đi với vật nào thì đếm trên bộ tin báo trieunh ở mục dưới, số ghi ở CHANGELOG bản 2.34.0.
 - Cao Xuân Hạo, *Tiếng Việt, văn Việt, người Việt*, 1998. **Đọc thêm** (cuongducle). Bàn về cấu trúc câu tiếng Việt, và chuyện không nên áp nguyên cấu trúc ngoại ngữ vào câu Việt. Đây là nền lý thuyết cho nhóm G (văn dịch).
 - Ngôi Sao, [Nam Thư xin lỗi vì quảng cáo tiền ảo](https://ngoisao.vnexpress.net/nam-thu-xin-loi-vi-quang-cao-tien-ao-4281800.html), 21-05-2021. **Dùng trực tiếp**, một ý: lời xin lỗi đẩy sang người quản lý trang thì bị chê tiếp.
 - Hoàng Thu Phố phỏng vấn Nguyễn Ngọc Tư, [Viết là cách tôi giao lưu với bạn đọc](https://nhandan.vn/viet-la-cach-toi-giao-luu-voi-ban-doc-post348644.html), Nhân Dân, 31-01-2019. **Đọc thêm** (longhang2004). Nhịp câu không đều mà vẫn dễ theo, giọng riêng không cần chuẩn hóa.

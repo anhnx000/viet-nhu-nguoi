@@ -6,10 +6,11 @@ Repo này là một skill viết bằng Markdown, kèm các script Python chỉ 
 
 - `skills/viet-nhu-nguoi/SKILL.md`: quy tắc. Mỗi lần dùng skill, trợ lý đọc hết file này, nên thêm chữ nào cũng phải đáng.
 - `skills/viet-nhu-nguoi/references/patterns.md`: danh mục dấu hiệu, đánh số liền từ 1, mỗi mục có ví dụ trước và sau. `scripts/patterns.py` đọc thẳng file này để tra theo số hoặc nhóm.
+- `skills/viet-nhu-nguoi/references/kiem.md`: bảng chọn từ ghép có “kiểm”. Thêm từ vào bảng thì `scan.py` không được báo từ đó, `test_kiem_moi_tu_trong_bang_de_yen` kiểm tra việc này.
 - `skills/viet-nhu-nguoi/scripts/scan.py`, `check_facts.py`: bộ kiểm tra và công cụ so dữ kiện.
 - `skills/viet-nhu-nguoi/agents/openai.yaml`: tên hiển thị và lời gọi mẫu Codex dùng. Lời gọi mẫu phải trỏ đúng `$viet-nhu-nguoi`.
 - `tests/`: `test_scan.py` cho bộ kiểm tra, `test_package.py` kiểm tra phiên bản, cách đánh số danh mục và điểm ví dụ trong README.
-- `evals/`: 137 đề thử hành vi của skill (`scenarios.json`) và 14 đề để riêng (`held-out.json`), 41 lời nhờ thử skill có tự bật đúng lúc không (`trigger.json`), file đầu vào, đáp án mẫu (`dap-an/`), `run.py` chạy đề qua `claude -p`, `check.py` chấm phần đếm được. Sửa `SKILL.md` hay file trong `references/` thì chạy lại các đề liên quan theo `evals/README.md`. Sửa `kiem` của đề nào thì đáp án mẫu của đề đó vẫn phải qua. Không sửa skill theo lỗi ở đề để riêng. Sửa `description` trong `SKILL.md` thì chạy lại `run.py --trigger`. Thêm repo vào bảng top-20 trong `references/sources.md` thì thêm chỗ áp dụng vào `LESSONS` trong `tests/test_package.py`.
+- `evals/`: 144 đề thử hành vi của skill (`scenarios.json`) và 14 đề để riêng (`held-out.json`), 41 lời nhờ thử skill có tự bật đúng lúc không (`trigger.json`), file đầu vào, đáp án mẫu (`dap-an/`), `run.py` chạy đề qua `claude -p`, `check.py` chấm phần đếm được. Sửa `SKILL.md` hay file trong `references/` thì chạy lại các đề liên quan theo `evals/README.md`. Sửa `kiem` của đề nào thì đáp án mẫu của đề đó vẫn phải qua. Không sửa skill theo lỗi ở đề để riêng. Sửa `description` trong `SKILL.md` thì chạy lại `run.py --trigger`. Thêm repo vào bảng top-20 trong `references/sources.md` thì thêm chỗ áp dụng vào `LESSONS` trong `tests/test_package.py`.
 - `README.md` (tiếng Việt, bản chính), `README.en.md`, `CHANGELOG.md`, `RELEASE_NOTES.md` (tiếng Anh).
 
 ## Khi sửa

@@ -75,14 +75,14 @@ class DetectsAiTells(unittest.TestCase):
         for phrase in ("script kiểm dữ kiện", "Kiểm ABC", "kiểm XYZ", "kiểm DNS", "kiểm file ABC", "kiểm số liệu", "kiểm cấu hình", "kiểm API",
                        "kiểm lại log", "kiểm kết nối", "kiểm phiên bản", "kiểm dữ liệu"):
             with self.subTest(phrase=phrase):
-                self.assertIn("viết thiếu “tra” trong “kiểm tra”", groups(phrase))
+                self.assertIn("“kiểm” viết cụt", groups(phrase))
 
     def test_legitimate_kiem(self):
         for phrase in ("Kiểm tra ABC", "KIỂM TRA ABC", "KIỂM KÊ", "kiểm kê", "kiểm toán", "kiểm thử API", "kiểm soát dữ liệu",
                        "kiểm lỗi", "kiểm định", "kiểm chứng", "kiểm điểm", "đăng kiểm xe", "kiểm hàng",
                        "bảng kiểm số liệu", "hậu kiểm hồ sơ", "bộ kiểm tra", "`kiểm file`", "kiểm tra lại log"):
             with self.subTest(phrase=phrase):
-                self.assertNotIn("viết thiếu “tra” trong “kiểm tra”", groups(phrase))
+                self.assertNotIn("“kiểm” viết cụt", groups(phrase))
 
     def test_kiem_dung_mot_minh(self):
         """"Kiểm" không có tân ngữ: người Việt nói "kiểm tra xong", "kiểm tra lại"."""
@@ -92,8 +92,8 @@ class DetectsAiTells(unittest.TestCase):
                        "Dữ kiện này em kiểm lại rồi.", "Em kiểm xong sẽ báo khách hàng.", "Sơ đồ mới em chưa kiểm.",
                        "Điều kiện chạy thử em kiểm rồi ạ.", "Báo cáo hàng tháng em kiểm xong rồi.", "Bên ngân hàng nhờ kiểm giúp."):
             with self.subTest(phrase=phrase):
-                self.assertEqual(len(scan.scan(phrase)[0].get("viết thiếu “tra” trong “kiểm tra”", [])), 1)
-        self.assertEqual(len(scan.scan("Em kiểm lại log rồi.")[0]["viết thiếu “tra” trong “kiểm tra”"]), 1)
+                self.assertEqual(len(scan.scan(phrase)[0].get("“kiểm” viết cụt", [])), 1)
+        self.assertEqual(len(scan.scan("Em kiểm lại log rồi.")[0]["“kiểm” viết cụt"]), 1)
 
     def test_kiem_hang_va_tu_ghep_de_yen(self):
         for phrase in ("Kiểm tra xong em báo anh ạ.", "Hàng về em kiểm xong rồi.", "Kiểm lại tiền trước khi ra khỏi quầy.",
@@ -103,7 +103,30 @@ class DetectsAiTells(unittest.TestCase):
                        "Cục Đăng kiểm chưa nhận hồ sơ.", "Có 12 kiện, em kiểm xong rồi.", "Đồ mang theo mẹ kiểm lại rồi.",
                        "Tiền em kiểm rồi, đủ ạ."):
             with self.subTest(phrase=phrase):
-                self.assertNotIn("viết thiếu “tra” trong “kiểm tra”", groups(phrase))
+                self.assertNotIn("“kiểm” viết cụt", groups(phrase))
+
+    def test_kiem_goi_y_dung_tu(self):
+        """Gợi ý theo vật đi kèm, số đo ở CHANGELOG 2.34.0: rủi ro thì "kiểm soát", phần mềm thì "kiểm thử"."""
+        for phrase, word in (("Thêm bước kiểm rủi ro khi chọn nhà cung cấp.", "kiểm soát"), ("Kiểm chi phí quý này.", "kiểm soát"),
+                             ("Bác sĩ dặn kiểm huyết áp.", "kiểm soát"), ("Nhóm kiểm phần mềm tuần sau.", "kiểm thử"),
+                             ("Kiểm hồ sơ trước khi nộp.", "kiểm tra"), ("Tổ em kiểm chất lượng lô này.", "kiểm soát hoặc kiểm định"),
+                             ("Họp kiểm tiến độ dự án.", "kiểm điểm"), ("Nhờ chị kiểm nội dung bài.", "kiểm duyệt"), ("Viện kiểm đã nhận đơn.", "kiểm sát"),
+                             ("Nạp và kiểm xong em báo anh.", "kiểm tra")):
+            with self.subTest(phrase=phrase):
+                hits = scan.scan(phrase)[0].get("“kiểm” viết cụt", [])
+                self.assertEqual(len(hits), 1)
+                self.assertIn(word, hits[0][1])
+
+    def test_kiem_moi_tu_trong_bang_de_yen(self):
+        """Từ nào có trong references/kiem.md thì bộ kiểm tra không được báo là viết cụt."""
+        table = (ROOT / "skills/viet-nhu-nguoi/references/kiem.md").read_text(encoding="utf-8")
+        words = [w.strip() for row in table.splitlines() if row.startswith("| ") for w in row.split("|")[1].split(",")][1:]
+        self.assertGreaterEqual(len(words), 25)
+        self.assertIn("đo kiểm", words)
+        for word in words:
+            for phrase in (f"Bên em {word} xong rồi.", f"Bên em chưa {word}.", f"{word.capitalize()} lại hồ sơ.", f"Họ {word} chất lượng."):
+                with self.subTest(phrase=phrase):
+                    self.assertNotIn("“kiểm” viết cụt", groups(phrase))
 
     def test_typos(self):
         for phrase, typo in (("Lần tặng đó đỡđược 30 nghìn", "đỡđược"), ("Bàn phím hỏng nên mấtdấu cách", "mấtdấu"),

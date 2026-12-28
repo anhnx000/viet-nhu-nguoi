@@ -305,16 +305,28 @@ EMOJI_LEAD = re.compile(r"^\s*(?:[-*+#>]\s*)*(?:\d\ufe0f?\u20e3|[\U0001F300-\U00
 # Dòng chỉ có chữ in đậm, hoặc đoạn mở bằng một cụm in đậm kết bằng dấu câu ("**Văn phong đơn giản.** Tác giả...")
 BOLD_HEADING = re.compile(r"^\s*\*\*[^*\n]{2,80}\*\*:?\s*$|^\s*\*\*[^*\n]{2,60}[:.!?]\*\*\s+\S")
 FENCE = re.compile(r"^\s*```")
-# Bắt tân ngữ quen thuộc hoặc mã viết hoa, để yên “kiểm kê”, “kiểm thử”, “kiểm hàng”.
+# “Kiểm” viết cụt. Từ đúng tùy vật đi kèm, bảng đầy đủ ở references/kiem.md, số đo ở CHANGELOG 2.34.0.
+KIEM_OBJECTS = {
+    "kiểm soát": "rủi ro|chi phí|ngân sách|lạm phát|dịch bệnh|huyết áp|đường huyết|cảm xúc|quyền truy cập",
+    "kiểm thử": "phần mềm|ứng dụng",
+    # mấy vật này đi với nhiều từ, người viết tự chọn
+    "kiểm tra, kiểm soát hoặc kiểm định": "chất lượng",
+    "kiểm tra hoặc kiểm duyệt": "nội dung",
+    "kiểm tra hoặc kiểm điểm": "tiến độ",
+    "kiểm tra": "file|tệp|log|api|dữ kiện|dữ liệu|số liệu|cấu hình|kết nối|phiên bản|đường dẫn|mã nguồn|hồ sơ|giấy tờ|"
+                "sức khỏe|sức khoẻ|nồng độ|hiện trường|thông tin|quy trình",
+}
+# Từ ghép có “kiểm” đứng sau: đăng kiểm, hậu kiểm, hạnh kiểm... “phiếu tự kiểm”, “bảng kiểm” là tên giấy tờ.
+_AFTER = "".join(f"(?<!{w} )" for w in "đăng hậu tiền đồng hạnh tái phúc kế đo bảng phiếu".split())
 SHORT_KIEM = re.compile(
-    r"(?i:(?<!bảng )(?<!hậu )(?<!đăng )(?<!tự )(?<!phiếu )\bkiểm[ \t]+(?:lại[ \t]+)?)"
-    r"(?:(?i:file|tệp|log|api|dữ kiện|dữ liệu|số liệu|cấu hình|kết nối|phiên bản|đường dẫn|mã nguồn)"
-    r"|(?!TRA\b)[A-Z]{3,}[0-9]*)\b")
+    rf"(?i:{_AFTER}(?<!tự )\bkiểm[ \t]+(?:lại[ \t]+)?)"
+    rf"(?:(?P<vat>(?i:{'|'.join(KIEM_OBJECTS.values())}))|(?!TRA\b)[A-Z]{{3,}}[0-9]*)\b")
+# “Viện kiểm đã nhận đơn”; không bắt “bệnh viện kiểm tra”
+VIEN_KIEM = re.compile(r"(?i)(?<!bệnh )\bviện kiểm\b(?! (?:sát|tra|soát|định|nghiệm|toán|dịch|chứng|duyệt|kê|đếm|thử)\b)")
 # “Kiểm” không có tân ngữ: “kiểm xong”, “kiểm lại”, “chưa kiểm.”. Câu nói về hàng, kho, tiền thì “kiểm” đứng riêng
 # là cách nói quen (“hàng về em kiểm xong rồi”) nên để yên.
 BARE_KIEM = re.compile(
-    r"(?<![Đđ]ăng )(?<![Hh]ậu )(?<![Tt]iền )(?<![Đđ]ồng )(?<![Hh]ạnh )(?<![Bb]ảng )(?<![Pp]hiếu )\b[Kk]iểm[ \t]+"
-    r"(?:xong|rồi|lại|kỹ|kĩ|thêm|giúp|hộ|chưa)\b"
+    rf"(?i:{_AFTER})\b[Kk]iểm[ \t]+(?:xong|rồi|lại|kỹ|kĩ|thêm|giúp|hộ|chưa)\b"
     r"|\b(?i:chưa|đã|cần|phải|khó|mình) kiểm(?=\s*(?:[.,;:!?)]|$))")
 GOODS = re.compile(  # hàng hóa thật, không tính “khách hàng”, “hàng tháng”, “dữ kiện”, “sơ đồ”, “kho dữ liệu”
     r"(?<!khách )(?<!ngân )(?<!cửa )(?<!nhà )\bhàng\b(?! (?:ngày|tuần|tháng|quý|năm|loạt|đầu)\b)"
@@ -356,14 +368,23 @@ def strip_quoted(text):
     return "\n".join(out)
 
 
+def kiem_word(thing):
+    """Từ hợp với vật đi kèm: “rủi ro” thì “kiểm soát”. Không rõ thì “kiểm tra”."""
+    for word, things in KIEM_OBJECTS.items():
+        if thing and thing.lower() in things.split("|"):
+            return word
+    return "kiểm tra"
+
+
 def short_kiem(line):
-    """Các chỗ viết “kiểm” thay cho “kiểm tra” trong một dòng."""
-    found = [m.group() for m in SHORT_KIEM.finditer(line)]
-    for sentence in SENT_SPLIT.split(SHORT_KIEM.sub(" ", line).strip()):
+    """Các chỗ viết “kiểm” cụt trong một dòng, kèm từ gợi ý."""
+    found = [f"{m.group()} (nên là “{kiem_word(m.group('vat'))}”)" for m in SHORT_KIEM.finditer(line)]
+    found += [f"{m.group()} (nên là “Viện kiểm sát”)" for m in VIEN_KIEM.finditer(line)]
+    for sentence in SENT_SPLIT.split(VIEN_KIEM.sub(" ", SHORT_KIEM.sub(" ", line)).strip()):
         if GOODS.search(sentence):
             continue
         # “Kiểm” viết hoa giữa câu là tên người
-        found += [m.group() for m in BARE_KIEM.finditer(sentence)
+        found += [f"{m.group()} (nên là “kiểm tra”)" for m in BARE_KIEM.finditer(sentence)
                   if m.group()[0] != "K" or not sentence[:m.start()].strip(" -*>#")]
     return found
 
@@ -407,7 +428,7 @@ def scan(text, doc=True, meta=False):
         if EMOJI_LEAD.match(prose) and len(prose.split()) >= 3:
             hits.setdefault("emoji đầu dòng", []).append((no, prose.strip()[:40]))
         for phrase in short_kiem(prose):
-            hits.setdefault("viết thiếu “tra” trong “kiểm tra”", []).append((no, phrase))
+            hits.setdefault("“kiểm” viết cụt", []).append((no, phrase))
         for m in EN_GLOSS.finditer(low):
             if prose[m.start(1):m.end(1)].islower():  # bỏ qua viết tắt như (MIT), (API)
                 hits.setdefault("chêm tiếng Anh", []).append((no, m.group(0)))

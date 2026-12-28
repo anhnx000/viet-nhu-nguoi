@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.34.0 (2026-12-28)
+
+Chữ "kiểm" viết cụt nay được viết đủ theo ngữ cảnh. Bản 2.33.0 dặn viết đủ nhưng chỉ nêu ví dụ "kiểm tra". Nó vẫn viết đúng "kiểm kê", "bản kiểm điểm", "Viện kiểm sát", "kiểm định", nhưng chỗ cần "kiểm soát" thì hay viết thành "kiểm tra": "kiểm tra rủi ro", "kiểm tra chi phí".
+
+- Thêm `references/kiem.md`: bảng các từ có "kiểm" (kiểm tra, kiểm soát, kiểm kê, kiểm điểm, kiểm sát, kiểm toán, kiểm định, đăng kiểm, hậu kiểm...), mỗi từ ghi dùng khi nào, hay đi với chữ gì, và mấy cặp hay lẫn. Danh sách từ lấy ở Wiktionary, cách dùng đếm trên tin báo. Trợ lý chỉ mở khi cần.
+- `SKILL.md` và mục 35: chọn từ theo việc, xem đúng hay sai là "kiểm tra", giữ trong giới hạn hoặc trong quyền là "kiểm soát", đếm kho là "kiểm kê", nhận lỗi là "kiểm điểm". Lúc đầu câu này chỉ có ví dụ và lời dẫn sang bảng, lượt nào trợ lý không mở bảng thì vẫn sai (đề về quyền truy cập 1/3), nên đưa cách phân biệt vào thẳng `SKILL.md`. "Kế kiểm", "kiểm hàng" trong tin nhắn thì giữ, trong thư xin việc hay văn bản thì viết đủ.
+- `scan.py`: nhóm này đổi tên thành "“kiểm” viết cụt", mỗi chỗ có kèm từ gợi ý ("kiểm rủi ro" thì "kiểm soát", "Viện kiểm" thì "Viện kiểm sát"). "Chất lượng", "nội dung", "tiến độ" đi được với nhiều từ nên nêu cả hai ba lựa chọn. "Tái kiểm", "kế kiểm", "đo kiểm" không bị báo. Có test cho mọi từ trong bảng.
+- Đếm trên 48.225 bài báo trước 7-2022 của bộ trieunh (20,8 triệu chữ): "kiểm tra" 7.555 lần, "kiểm soát" 6.130, "kiểm sát" 647, "kiểm toán" 554, "kiểm định" 260, "kiểm điểm" 210, "kiểm kê" 35. "Lạm phát" 178/178 lần và "rủi ro" 18/18 lần đi với "kiểm soát", "huyết áp" 26/29. "Chất lượng" thì chia ra kiểm định 44, kiểm soát 32, kiểm tra 28. Luật mới báo 1 bài, do bài đó gõ nhầm "Viện Kiểm Nghiệp". Phía văn máy, số bài bị báo không đổi so với 2.33.0: 0/7.222 bài Gemma, 2/27.833 bài của bộ ICCIES, 0/152 câu trả lời không bật skill. Nhóm này để sửa lỗi dùng từ, không giúp nhận ra văn máy. Chưa đo trên tin nhắn người viết.
+- Bảy đề mới, thành 144. Ba lượt mỗi đề trên Opus mức medium. `chat-zalo-kiem-ra-vao` và `chat-teams-kiem-ton-kho` từ 0/3 lên 3/3, viết sau khi đã chốt câu quy tắc và dùng chữ không có trong `SKILL.md`. `viet-email-kiem-dung-tu` cũng từ 0/3 lên 3/3, nhưng đo với câu quy tắc nháp có sẵn chữ "kiểm soát rủi ro". Bốn đề còn lại qua 3/3 ở cả hai bản, giữ làm chốt chặn, trong đó `chat-teams-kiem-hoa-don` canh việc đổi quá tay "kiểm tra" thành "kiểm soát".
+- Chạy đủ bộ trên bản chốt, một lượt mỗi đề: qua 144/144. Đề để riêng qua 12/14, vẫn trượt `slide-ket-qua-quy` và `sua-thong-bao-cham-cong` như bản 2.33.0.
+
 ## 2.33.0 (2026-12-28)
 
 "Kiểm tra" bị cắt còn "kiểm": bắt thêm dạng "kiểm xong", "kiểm lại", "chưa kiểm". Lấy từ một tin báo sếp mà người đọc nhận ra giọng AI ("Nạp và kiểm xong ... em báo anh ạ"). Bản 2.28.2 chỉ bắt khi sau đó là tân ngữ như "kiểm file", "kiểm số liệu".
