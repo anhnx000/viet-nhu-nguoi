@@ -127,7 +127,7 @@ Khuôn câu và dấu câu dùng khắp nơi, dù ý không cần tới.
 > Chị để ý cánh cửa và cái khóa trên đó, rồi ghi nhớ cả hai.
 
 ### 9. Gạch ngang dài khắp nơi
-**Quy tắc:** Bản cuối không có — hoặc – dùng để nối mệnh đề, trừ khi mẫu văn của người dùng có. Thay bằng dấu chấm, phẩy, hai chấm hoặc ngoặc đơn. Gồm cả " -- " dùng thay gạch ngang. Giữ gạch trong code, lệnh, URL. Khoảng số thì đổi sang gạch nối (2020–2024 thì viết lại thành 2020-2024 hoặc "từ 2020 đến 2024").
+**Quy tắc:** Bản cuối không có — hoặc – dùng để nối mệnh đề, trừ khi mẫu văn của người dùng có. Thay bằng dấu chấm, phẩy, hai chấm hoặc ngoặc đơn. Gồm cả " -- " dùng thay gạch ngang. Giữ gạch trong code, lệnh, URL. Khoảng số (2020–2024, 20–25 °C, tr. 12–18) và tỷ số để nguyên dấu người viết dùng.
 **Lưu ý:** Theo phân tích của Pangram và Washington Post, văn AI dùng gạch ngang dài nhiều gấp mấy lần văn người. Một dấu đơn lẻ thì *yếu*.
 **Trước:**
 > Chính sách mới — được công bố không báo trước — ảnh hưởng tới hàng nghìn người.

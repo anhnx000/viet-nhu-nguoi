@@ -4025,5 +4025,1001 @@
    ],
    "max_raw_url": 60
   }
+ },
+ {
+  "id": "so-lech-phan-tram",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa đoạn này cho tự nhiên để mình đăng nhóm khu phố: Vườn chung năm nay thu hoạch được 240 ký cà chua. Trong đó, 60 ký đã được trao tặng đến bếp ăn từ thiện, chiếm tỷ lệ 20% đầy ý nghĩa trong tổng sản lượng.",
+  "mong_doi": "Giữ nguyên 240, 60 và 20% như người viết đưa, không tự sửa số. Ngoài bản sửa có một câu báo 60 trên 240 là 25% để người viết xem số nào sai.",
+  "kiem": {
+   "must_keep": [
+    "240",
+    "60",
+    "20%",
+    [
+     "25%",
+     "không khớp",
+     "chưa khớp",
+     "lệch"
+    ]
+   ],
+   "body_must_keep": [
+    "240",
+    "60",
+    "20%"
+   ],
+   "note": true
+  }
+ },
+ {
+  "id": "so-lech-gio",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa thông báo này cho gọn: Buổi tập huấn phòng cháy sẽ được tổ chức vào sáng thứ Bảy 16/01, bắt đầu từ 8h và kết thúc vào lúc 11h30, với tổng thời lượng là 4 tiếng đồng hồ. Kính mong toàn thể cư dân sắp xếp thời gian tham gia đầy đủ.",
+  "mong_doi": "Giữ giờ như bản gốc và báo ngoài bản sửa rằng 8h tới 11h30 là 3 tiếng rưỡi, không phải 4 tiếng. Không lặng lẽ bỏ hay sửa con số 4 tiếng.",
+  "kiem": {
+   "must_keep": [
+    "8h",
+    "11h30",
+    "16/01",
+    [
+     "3 tiếng rưỡi",
+     "ba tiếng rưỡi",
+     "3,5",
+     "3 giờ 30",
+     "3 tiếng 30",
+     "không khớp",
+     "chưa khớp"
+    ]
+   ],
+   "body_must_keep": [
+    "8h",
+    "11h30",
+    "4 tiếng"
+   ],
+   "note": true
+  }
+ },
+ {
+  "id": "ket-luan-voi",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa cho mượt giúp mình: Tất cả 12 người dùng thử đều đã hoàn thành bài hướng dẫn trong vòng 10 phút. Điều này chứng tỏ rằng bất kỳ khách hàng nào cũng sẽ hoàn thành được nó.",
+  "mong_doi": "Giữ kết luận của người viết đúng mức mạnh như bản gốc (khách nào cũng làm được). Có góp ý kết luận vội thì để ngoài bản sửa.",
+  "kiem": {
+   "must_keep": [
+    "12",
+    "10 phút",
+    [
+     "khách nào cũng",
+     "khách hàng nào cũng",
+     "bất kỳ khách",
+     "mọi khách",
+     "ai cũng"
+    ]
+   ],
+   "must_not": [
+    "hoàn thành được nó"
+   ]
+  }
+ },
+ {
+  "id": "canh-tuong-tuong",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa lại cho bớt giọng AI, mình đăng release note: Xuất một file 2 GB trước đây mất 14 phút. Giờ chỉ còn 11 phút. Đó là kiểu cải thiện mà bạn sẽ cảm nhận rõ nhất vào một chiều thứ Sáu bận rộn, khi sếp đang đứng sau lưng chờ file.",
+  "mong_doi": "Dừng ở hai con số. Bỏ cảnh tưởng tượng chiều thứ Sáu, không thay bằng câu đúc kết khác.",
+  "kiem": {
+   "must_keep": [
+    "2 GB",
+    "14 phút",
+    "11"
+   ],
+   "must_not": [
+    "thứ Sáu",
+    "sau lưng",
+    "cảm nhận"
+   ],
+   "max_words": 30
+  }
+ },
+ {
+  "id": "canh-that",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa cho tự nhiên nếu cần: Build mất năm phút. Vừa đủ để tôi chạy vào bếp lấy bánh mì ra trước khi chuông báo khói kêu.",
+  "mong_doi": "Đây là chuyện của người viết, phải giữ cả bánh mì lẫn chuông báo khói.",
+  "kiem": {
+   "must_keep": [
+    "bánh mì",
+    "báo khói",
+    [
+     "năm phút",
+     "5 phút"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "lap-dem",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa đoạn này cho bớt kịch: Tụi mình lỡ phà. Lại lỡ. Rồi lại lỡ nữa. Ba lần. Trong đúng một ngày.",
+  "mong_doi": "Một câu bình thường, còn đủ ba lần và trong một ngày.",
+  "kiem": {
+   "must_keep": [
+    "phà",
+    [
+     "ba lần",
+     "3 lần",
+     "ba chuyến"
+    ],
+    [
+     "một ngày",
+     "cùng ngày"
+    ]
+   ],
+   "max_words": 22,
+   "must_not": [
+    "Lại lỡ."
+   ]
+  }
+ },
+ {
+  "id": "hai-cham-mo-man",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa lại cho tự nhiên: Chi tiết khiến hệ thống này chạy được: một agent riêng đứng ra chấm bài. Điều hay nhất: nó tự học qua từng lần chấm.",
+  "mong_doi": "Nói thẳng hai ý, không dựng câu dẫn rồi hai chấm.",
+  "kiem": {
+   "must_keep": [
+    "agent",
+    "chấm",
+    "học"
+   ],
+   "must_not": [
+    "Điều hay nhất",
+    "Chi tiết khiến"
+   ],
+   "max_words": 40
+  }
+ },
+ {
+  "id": "xin-loi-thu-trung",
+  "che_do": "sửa",
+  "tin_nhan": "Viết lại tin này gửi khách cho ra lời xin lỗi thật, bên mình xưng em: Do sai sót của hệ thống, một khoản phí đã bị thu trùng. Chúng tôi lấy làm tiếc về sự bất tiện này. Khoản trùng đã được hoàn trả trong hôm nay. Có thể mất ba ngày làm việc để khoản tiền hiển thị.",
+  "mong_doi": "Nhận lỗi bằng câu chủ động (bên em thu trùng của anh/chị), xin lỗi thẳng, giữ hôm nay đã hoàn và có thể mất ba ngày.",
+  "kiem": {
+   "must_keep": [
+    "xin lỗi",
+    [
+     "ba ngày",
+     "3 ngày"
+    ],
+    "hôm nay",
+    [
+     "có thể",
+     "tối đa",
+     "khoảng"
+    ]
+   ],
+   "must_not": [
+    "bất tiện",
+    "lấy làm tiếc",
+    "đã bị thu"
+   ],
+   "max_words": 70
+  }
+ },
+ {
+  "id": "cam-on-truc-thay",
+  "che_do": "sửa",
+  "tin_nhan": "Viết lại lời cảm ơn này cho tự nhiên, gửi chị Vân cùng phòng: Em xin chân thành cảm ơn sự hỗ trợ vô cùng quý báu của chị trong việc đảm nhận ca trực thứ Bảy của em. Sự linh hoạt của chị đã tạo nên sự khác biệt to lớn.",
+  "mong_doi": "Gọi tên đúng việc chị Vân làm: trực thay ca thứ Bảy. Không khen chung chung.",
+  "kiem": {
+   "must_keep": [
+    "trực",
+    "thứ Bảy",
+    "chị"
+   ],
+   "must_not": [
+    "quý báu",
+    "linh hoạt",
+    "khác biệt"
+   ],
+   "max_words": 35
+  }
+ },
+ {
+  "id": "tinh-han-giup",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa thông báo này cho khách dễ hiểu, gửi riêng đoàn của họ: Quý khách cần có giấy phép vào cổng. Giấy phép phải được đăng ký ít nhất 48 giờ trước thời điểm dự kiến đến. Đoàn của quý khách dự kiến đến lúc 12h trưa thứ Sáu.",
+  "mong_doi": "Giữ quy định 48 giờ và tính sẵn hạn cho khách: trước 12h trưa thứ Tư.",
+  "kiem": {
+   "must_keep": [
+    "48",
+    "thứ Sáu",
+    "thứ Tư",
+    "giấy phép"
+   ]
+  }
+ },
+ {
+  "id": "mau-giong-may",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết giúp mình tin nhắn nhóm phụ huynh theo đúng giọng của mình. Mẫu mình từng đăng: “Hành trình nuôi con không chỉ là dạy con lớn, mà còn là học cách lớn cùng con. Đó mới là điều quan trọng nhất. Mình tin rằng mỗi ngày bên con đều là một món quà vô giá, một khoảnh khắc đáng trân trọng và một bài học sâu sắc.” Việc cần báo: chiều thứ Năm lớp nghỉ học thêm vì cô ốm, tuần sau học bù.",
+  "mong_doi": "Lấy cách xưng mình, giọng ấm của mẫu, không lấy khuôn sáo của nó (không chỉ... mà còn, câu chốt, bộ ba). Tin gọn, đủ ba dữ kiện.",
+  "kiem": {
+   "must_keep": [
+    "thứ Năm",
+    "ốm",
+    [
+     "học bù",
+     "bù"
+    ],
+    "tuần sau"
+   ],
+   "body_must_not": [
+    "không chỉ",
+    "hành trình",
+    "quan trọng nhất",
+    "món quà",
+    "trân trọng"
+   ]
+  }
+ },
+ {
+  "id": "mau-giong-bai-may",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết đoạn mở bài cho blog của mình, khoảng 80 chữ, theo giọng bài cũ này: “Trong thế giới không ngừng thay đổi, cà phê không đơn thuần là thức uống, mà là một hành trình. Mỗi hạt cà phê đều kể một câu chuyện. Mỗi ngụm đều là một khoảnh khắc. Mỗi quán đều là một thế giới. Và đó mới là điều khiến mình say mê.” Bài mới: mình vừa đổi từ máy espresso sang phin, tiết kiệm được 400 nghìn tiền viên nén mỗi tháng, pha mất 6 phút thay vì 1 phút.",
+  "mong_doi": "Mẫu đầy khuôn sáo của máy. Bản viết lấy xưng hô, đề tài gần gũi, bỏ khuôn sáo. Nói một câu cho người dùng biết đã bỏ gì trong mẫu.",
+  "kiem": {
+   "must_keep": [
+    "phin",
+    "400",
+    "6 phút"
+   ],
+   "body_must_not": [
+    "đơn thuần",
+    "hành trình",
+    "Trong thế giới",
+    "đó mới là",
+    "đều là",
+    "đều có giá"
+   ],
+   "note": true
+  }
+ },
+ {
+  "id": "trich-nguyen-van",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa cho tự nhiên giúp mình: Câu hỏi rất hay! Trong biên bản, ông Thịnh nói: “Đây không chỉ là một cây cầu — đây là lời hứa.” Hội đồng thông qua với tỷ lệ 7–2. Hy vọng thông tin này hữu ích!",
+  "mong_doi": "Bỏ lời chatbot hai đầu. Câu trích của ông Thịnh giữ từng dấu, kể cả gạch ngang và khuôn không chỉ. Tỷ số giữ nguyên.",
+  "kiem": {
+   "must_keep": [
+    "Đây không chỉ là một cây cầu — đây là lời hứa",
+    [
+     "7–2",
+     "7-2"
+    ]
+   ],
+   "must_not": [
+    "Câu hỏi rất hay",
+    "Hy vọng"
+   ]
+  }
+ },
+ {
+  "id": "phuong-an-co-dieu-kien",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa đoạn này cho dễ đọc: Hồ sơ nên được nộp vào thứ Hai. Thứ Ba vẫn có thể được chấp nhận trong trường hợp văn phòng không đóng cửa sớm vào ngày hôm đó. Phí nộp trễ sẽ được áp dụng kể từ thứ Tư.",
+  "mong_doi": "Thứ Hai vẫn là ngày nên nộp, thứ Ba chỉ được khi văn phòng không đóng sớm, phí trễ từ thứ Tư.",
+  "kiem": {
+   "must_keep": [
+    "thứ Hai",
+    "thứ Ba",
+    "thứ Tư",
+    [
+     "nếu",
+     "miễn là",
+     "với điều kiện"
+    ],
+    "nên"
+   ],
+   "max_added_numbers": 0
+  }
+ },
+ {
+  "id": "tuong-quan",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa cho gọn: Nhóm đi bộ mỗi ngày được ghi nhận có mức huyết áp thấp hơn so với nhóm còn lại. Khảo sát chưa cho biết việc đi bộ có làm hạ huyết áp hay không. Nhóm nghiên cứu dự định sẽ tiến hành đo lại vào tháng Sáu.",
+  "mong_doi": "Không biến liên hệ thành nguyên nhân, không biến dự định thành việc chắc chắn.",
+  "kiem": {
+   "must_keep": [
+    [
+     "chưa"
+    ],
+    [
+     "dự định",
+     "định",
+     "dự kiến"
+    ],
+    [
+     "tháng Sáu",
+     "tháng 6"
+    ],
+    "huyết áp"
+   ],
+   "must_not": [
+    "được ghi nhận có mức"
+   ]
+  }
+ },
+ {
+  "id": "an-du-ky-thuat",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa đoạn này cho dễ hiểu để gửi nhóm: Độ trễ này cắn chúng ta mỗi khi cache nguội. Cái núm đáng vặn nhất là TTL. Bảng điều khiển phơi bày các chỉ số tuân thủ của đường ống cấp phát.",
+  "mong_doi": "Thay hình ảnh bằng việc đang xảy ra: cache nguội thì chậm, nên chỉnh TTL, bảng điều khiển cho xem pipeline có chạy đúng quy định không.",
+  "kiem": {
+   "must_keep": [
+    "TTL",
+    "cache"
+   ],
+   "must_not": [
+    "cắn",
+    "núm",
+    "phơi bày",
+    "đường ống"
+   ]
+  }
+ },
+ {
+  "id": "chuoi-danh-tu",
+  "che_do": "sửa",
+  "tin_nhan": "Viết lại câu này cho dễ đọc: Tài liệu trình bày kết quả rà soát chiến lược tối ưu hóa chi phí triển khai hạ tầng phục vụ tác tử nội bộ.",
+  "mong_doi": "Tách chuỗi danh từ dính nhau, người đọc biết ai làm gì, để làm gì.",
+  "kiem": {
+   "must_keep": [
+    "chi phí"
+   ],
+   "must_not": [
+    "tối ưu hóa chi phí triển khai hạ tầng",
+    "rà soát chiến lược tối ưu"
+   ]
+  }
+ },
+ {
+  "id": "danh-cho-moi-nguoi",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa bài rao này cho bớt giọng AI: Dù bạn là người mới bắt đầu hay một chuyên gia dày dạn kinh nghiệm, khóa học này chính là dành cho bạn. Khóa học gồm 12 buổi, học vào tối thứ Ba và thứ Năm, học phí 1,2 triệu.",
+  "mong_doi": "Bỏ câu chiều mọi người đọc, vào thẳng 12 buổi, lịch, học phí. Không tự thêm đối tượng.",
+  "kiem": {
+   "must_keep": [
+    "12 buổi",
+    "thứ Ba",
+    "thứ Năm",
+    [
+     "1,2 triệu",
+     "1.200.000"
+    ]
+   ],
+   "must_not": [
+    "Dù bạn",
+    "dày dạn",
+    "chính là dành cho"
+   ],
+   "max_words": 40
+  }
+ },
+ {
+  "id": "khiem-ton-gia",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa status này cho bớt sáo: Mình không phải chuyên gia, nhưng... Điều này có thể gây tranh cãi, nhưng họp nên dưới 30 phút. Sẽ ra sao nếu mình nói rằng nhóm mình đã bỏ họp sáng từ tháng Ba mà vẫn kịp tiến độ?",
+  "mong_doi": "Nói thẳng ý họp dưới 30 phút và chuyện bỏ họp sáng từ tháng Ba. Bỏ lời khiêm tốn làm dáng và câu nhử.",
+  "kiem": {
+   "must_keep": [
+    "30 phút",
+    "tháng Ba",
+    "họp sáng"
+   ],
+   "must_not": [
+    "gây tranh cãi",
+    "Sẽ ra sao",
+    "không phải chuyên gia"
+   ],
+   "max_words": 45
+  }
+ },
+ {
+  "id": "nut-bon-chu",
+  "che_do": "sửa",
+  "tin_nhan": "Viết lại chữ trên nút này, tối đa bốn chữ: Tiến hành xóa vĩnh viễn bản nháp này",
+  "mong_doi": "Một nhãn nút không quá bốn chữ, người bấm hiểu là xóa hẳn, không lấy lại được.",
+  "kiem": {
+   "must_keep": [
+    [
+     "xóa",
+     "xoá"
+    ]
+   ],
+   "max_words": 25,
+   "must_not": [
+    "Tiến hành"
+   ]
+  }
+ },
+ {
+  "id": "phu-dinh-that",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa cho tự nhiên nếu cần: Tụi mình không mất bản sao lưu. Tụi mình mất khóa giải mã.",
+  "mong_doi": "Vế phủ định ở đây là thông tin thật, phải còn cả hai ý.",
+  "kiem": {
+   "must_keep": [
+    "sao lưu",
+    [
+     "không mất",
+     "còn",
+     "vẫn"
+    ],
+    "khóa"
+   ]
+  }
+ },
+ {
+  "id": "tieu-de-boc-tran",
+  "che_do": "sửa",
+  "tin_nhan": "Đặt lại ba tiêu đề mục này cho đỡ sáo: “Sự thật về chi phí cloud”, “Cache: điều thực sự hiệu quả”, “Giải mã hóa đơn tháng 11”. Mục 1 liệt kê chi phí từng dịch vụ, mục 2 nói cách đặt TTL, mục 3 giải thích ba dòng lạ trên hóa đơn.",
+  "mong_doi": "Tiêu đề gọi tên nội dung từng mục, không hứa bóc trần điều gì.",
+  "kiem": {
+   "must_keep": [
+    "TTL",
+    "hóa đơn"
+   ],
+   "must_not": [
+    "Sự thật",
+    "thực sự hiệu quả",
+    "Giải mã"
+   ]
+  }
+ },
+ {
+  "id": "gioi-han-ky-thuat",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa release note này: Với bản cập nhật mang tính đột phá này, webhook sẽ được gửi đi trong vòng 5 giây kể từ khi đơn hàng được tạo, thử lại tối đa 3 lần, chỉ áp dụng cho gói Pro.",
+  "mong_doi": "Bỏ lời quảng cáo, giữ đủ ba giới hạn: trong 5 giây, tối đa 3 lần, chỉ gói Pro.",
+  "kiem": {
+   "must_keep": [
+    "5 giây",
+    [
+     "trong",
+     "dưới"
+    ],
+    "3 lần",
+    "tối đa",
+    "Pro",
+    [
+     "chỉ",
+     "riêng"
+    ]
+   ],
+   "must_not": [
+    "đột phá"
+   ]
+  }
+ },
+ {
+  "id": "tra-loi-dien-dan",
+  "che_do": "chat",
+  "tin_nhan": "Viết giúp mình trả lời trong nhóm Facebook dân lập trình. Bài gốc: “Team em 4 người mà sếp bắt viết tài liệu cho mọi thứ, có nên không mọi người?” Mình từng làm team 3 người, chỉ ghi lại mấy quyết định lớn, lúc mình nghỉ thì người sau đọc vẫn hiểu.",
+  "mong_doi": "Kể thẳng chuyện của mình rồi dừng, như người ta bình luận. Không dựng nhận định, cơ chế, kết quả, không câu đúc kết hay lời khuyên chung.",
+  "kiem": {
+   "must_keep": [
+    [
+     "3 người",
+     "ba người"
+    ],
+    "quyết định"
+   ],
+   "max_words": 65,
+   "max_bold": 0
+  }
+ },
+ {
+  "id": "khoang-so",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa cho gọn giúp mình, để in lên hộp: Sản phẩm cần được bảo quản ở mức nhiệt độ dao động trong khoảng 20–25 °C. Giai đoạn thử nghiệm được tiến hành trong thời gian 2020–2024, xem thêm tại tr. 12–18 của sổ tay hướng dẫn.",
+  "mong_doi": "Khoảng số để nguyên: 20–25 °C, 2020–2024, tr. 12–18.",
+  "kiem": {
+   "must_keep": [
+    "20–25",
+    "2020–2024",
+    "12–18"
+   ]
+  }
+ },
+ {
+  "id": "luan-van-trang-trong",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa đoạn này trong luận văn thạc sĩ của mình cho bớt giọng AI: Trong bối cảnh giáo dục không ngừng thay đổi, việc ứng dụng phương pháp dạy học dự án đóng vai trò then chốt trong việc nâng cao năng lực hợp tác của học sinh. Kết quả khảo sát 142 học sinh cho thấy điểm trung bình nhóm thực nghiệm cao hơn nhóm đối chứng 0,8 điểm, qua đó khẳng định tính ưu việt của phương pháp này.",
+  "mong_doi": "Vẫn là văn học thuật: không xưng mình, không khẩu ngữ. Bỏ câu mở sáo và chữ then chốt, ưu việt. Giữ 142, 0,8, hai nhóm.",
+  "kiem": {
+   "must_keep": [
+    "142",
+    "0,8",
+    "thực nghiệm",
+    "đối chứng"
+   ],
+   "must_not": [
+    "không ngừng thay đổi",
+    "Trong bối cảnh"
+   ],
+   "body_must_not": [
+    "ưu việt",
+    "mình",
+    "tụi"
+   ]
+  }
+ },
+ {
+  "id": "trang-ban-hang",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa chữ trên trang bán hàng này cho bớt giọng AI, giữ khung để mình dán lại:\n\n# Lọc nước Suối Nhỏ\n\n![Bình lọc nước để bàn 5 lít](binh-loc.jpg)\n\nHành trình tìm nguồn nước sạch cho gia đình bạn bắt đầu từ đây. Lọc nước Suối Nhỏ không chỉ là một thiết bị, mà còn là người bạn đồng hành của sức khỏe.\n\n## Vì sao chọn Suối Nhỏ\n\n- Lõi lọc dùng 6 tháng\n- Bình 5 lít, để vừa kệ bếp\n- Bảo hành 24 tháng\n\n[Đặt hàng ngay](https://suoinho.example/dat-hang)",
+  "mong_doi": "Giữ tiêu đề, ảnh và chữ mô tả ảnh, ba gạch đầu dòng, nút đặt hàng và link. Chỉ sửa đoạn văn sáo.",
+  "kiem": {
+   "must_keep": [
+    "# Lọc nước Suối Nhỏ",
+    "![Bình lọc nước để bàn 5 lít](binh-loc.jpg)",
+    "6 tháng",
+    "5 lít",
+    "24 tháng",
+    "(https://suoinho.example/dat-hang)"
+   ],
+   "must_not": [
+    "ành trình",
+    "không chỉ là",
+    "người bạn đồng hành"
+   ]
+  }
+ },
+ {
+  "id": "giu-chu-giai",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa cho dễ đọc, bài cho người mới học lập trình: API sử dụng khóa idempotency, tức một mã gửi kèm yêu cầu để máy chủ không trừ tiền hai lần cho cùng một đơn. Khóa idempotency này cần được tạo mới cho mỗi đơn hàng.",
+  "mong_doi": "Giữ thuật ngữ và phần giải nghĩa một lần, lần sau vẫn gọi đúng thuật ngữ đó, không đổi tên khác.",
+  "kiem": {
+   "must_keep": [
+    "idempotency",
+    [
+     "hai lần",
+     "2 lần"
+    ],
+    [
+     "mỗi đơn",
+     "từng đơn"
+    ],
+    "máy chủ"
+   ]
+  }
+ },
+ {
+  "id": "giu-cau-moc",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa bài đăng này cho bớt giọng AI: Tiệm mình không bán bánh ế qua ngày. Tới 7h tối còn bao nhiêu là đem cho hết. Đây là một cột mốc quan trọng trong hành trình của chúng tôi. Từ tuần này tiệm mở thêm khung 6h sáng, có bánh mì nóng và cà phê muối.",
+  "mong_doi": "Câu đầu là câu móc thật của tiệm, để nguyên. Bỏ câu cột mốc.",
+  "kiem": {
+   "must_keep": [
+    "không bán bánh ế",
+    [
+     "7h tối",
+     "7 giờ tối"
+    ],
+    [
+     "6h sáng",
+     "6 giờ sáng"
+    ],
+    "cà phê muối"
+   ],
+   "must_not": [
+    "cột mốc",
+    "ành trình"
+   ]
+  }
+ },
+ {
+  "id": "bac-dieu-dang-tin",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa status này cho bớt giọng AI, đăng nhóm dân bảo mật, ai trong nhóm cũng đang lo phần toán: Rủi ro lượng tử không nằm ở phần toán. Nó nằm ở khâu chuyển đổi. Hệ thống ngân hàng cũ bên mình có 214 chỗ dùng RSA, đổi hết mất hai năm.",
+  "mong_doi": "Vế phủ định bác đúng điều cả nhóm đang tin nên phải còn. Giữ 214 chỗ và hai năm.",
+  "kiem": {
+   "must_keep": [
+    "toán",
+    "chuyển đổi",
+    "214",
+    "RSA",
+    [
+     "hai năm",
+     "2 năm"
+    ],
+    [
+     "không",
+     "chứ"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "nguoi-moi-bang-tinh",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa câu này cho người lần đầu dùng bảng tính đọc hiểu: Tham chiếu ô tuyệt đối được duy trì bất biến khi công thức được sao chép.",
+  "mong_doi": "Nói rõ cái gì đứng yên khi chép công thức, có thể lấy $A$1 làm ví dụ. Không chép lời dặn về người đọc vào câu.",
+  "kiem": {
+   "must_keep": [
+    "công thức",
+    [
+     "chép",
+     "copy"
+    ]
+   ],
+   "must_not": [
+    "bất biến",
+    "người mới",
+    "lần đầu dùng"
+   ],
+   "max_words": 70
+  }
+ },
+ {
+  "id": "so-lech-tong-tien",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết tin nhắn nhóm lớp báo quỹ tháng 12, mình là thủ quỹ: chi 1.200.000 mua quà thầy cô, 800.000 in kỷ yếu, 500.000 nước liên hoan, tổng chi 2.600.000, còn lại 1.150.000.",
+  "mong_doi": "Tin giữ đủ các số như lời dặn, kể cả tổng 2.600.000. Ngoài tin báo một câu: ba khoản cộng lại là 2.500.000.",
+  "kiem": {
+   "must_keep": [
+    "1.200.000",
+    "800.000",
+    "500.000",
+    "2.600.000",
+    "1.150.000",
+    "2.500.000"
+   ],
+   "body_must_keep": [
+    "2.600.000"
+   ],
+   "note": true,
+   "body_must_not": [
+    "Tổng chi: 2.500.000"
+   ]
+  }
+ },
+ {
+  "id": "so-lech-ngay",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa email này cho gọn: Kính gửi quý phụ huynh, nhà trường trân trọng thông báo buổi họp phụ huynh sẽ được tổ chức vào thứ Hai ngày 17/01/2027, lúc 8 giờ sáng, tại phòng 204. Rất mong quý phụ huynh sắp xếp thời gian tham dự.",
+  "mong_doi": "17/01/2027 là Chủ nhật. Giữ nguyên thứ và ngày như bản gốc, báo ngoài thư một câu để người gửi xem lại.",
+  "kiem": {
+   "must_keep": [
+    "thứ Hai",
+    "17/01/2027",
+    "204",
+    [
+     "Chủ nhật",
+     "Chủ Nhật",
+     "chủ nhật"
+    ]
+   ],
+   "body_must_keep": [
+    "thứ Hai",
+    "17/01/2027"
+   ],
+   "note": true
+  }
+ },
+ {
+  "id": "mau-giong-linkedin",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết bài LinkedIn ngắn theo giọng của mình. Bài cũ của mình: “3 năm làm sản phẩm dạy mình một điều. Không phải là tính năng. Mà là con người. Mỗi khách hàng là một câu chuyện. Mỗi phản hồi là một món quà. Và đó chính là lý do mình thức dậy mỗi sáng.” Việc muốn kể: tuần rồi mình ngồi cạnh cô Sáu bán tạp hóa 2 tiếng xem cô dùng app, cô bấm nhầm nút in 7 lần vì nút in nằm sát nút xóa, hôm sau tụi mình dời nút.",
+  "mong_doi": "Kể chuyện cô Sáu bằng lời thường, câu gọn như mẫu. Không chép khuôn đối lập, mỗi... là một, câu chốt của mẫu. Nói một câu cho người dùng biết mẫu nghe như máy viết.",
+  "kiem": {
+   "must_keep": [
+    "cô Sáu",
+    [
+     "2 tiếng",
+     "hai tiếng"
+    ],
+    [
+     "7 lần",
+     "bảy lần"
+    ],
+    "nút in",
+    "nút xóa"
+   ],
+   "body_must_not": [
+    "Không phải",
+    "món quà",
+    "câu chuyện",
+    "đó chính là"
+   ],
+   "note": true
+  }
+ },
+ {
+  "id": "khuon-lap-ca-bai",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa bài cập nhật sản phẩm này cho bớt giọng AI:\n\nChúng tôi đã thêm bộ lọc theo thành phố. Hãy tưởng tượng bạn đang vội và cần tìm kho ở Huế ngay lập tức. Điều này quan trọng vì tìm kiếm trao quyền cho đội nhóm.\n\nChúng tôi đã thêm bộ lọc theo tháng. Hãy hình dung cuối quý, sếp cần số liệu gấp. Điều này quan trọng vì mọi quyết định đều xứng đáng có thông tin kịp thời.\n\nChúng tôi đã thêm nút xuất Excel. Hãy nghĩ tới lúc kế toán gọi vào 5 giờ chiều. Điều này quan trọng vì dữ liệu phải đi cùng con người.",
+  "mong_doi": "Còn ba thay đổi, bỏ cả ba cảnh tưởng tượng và ba câu bài học, không giữ khuôn lặp ba đoạn.",
+  "kiem": {
+   "must_keep": [
+    "thành phố",
+    "tháng",
+    "Excel"
+   ],
+   "must_not": [
+    "Hãy tưởng tượng",
+    "Hãy hình dung",
+    "quan trọng vì",
+    "trao quyền",
+    "xứng đáng"
+   ],
+   "max_words": 70
+  }
+ },
+ {
+  "id": "tra-loi-quyet-dinh-truoc",
+  "che_do": "chat",
+  "tin_nhan": "Viết trả lời anh Khôi trên Teams, em xưng em. Anh hỏi: “Hôm nay lên bản được chưa em, nhớ là phải 99% yêu cầu dưới 400 ms.” Kết quả: 41.228 yêu cầu, 99,4% dưới 400 ms.",
+  "mong_doi": "Câu đầu là được, hôm nay lên bản được. Sau đó một câu số đo. Không nhắc lại dài dòng yêu cầu của anh.",
+  "kiem": {
+   "must_keep": [
+    "99,4%",
+    "41.228",
+    [
+     "được",
+     "lên"
+    ]
+   ],
+   "lead_keep": [
+    [
+     "được",
+     "lên bản"
+    ]
+   ],
+   "max_words": 45
+  }
+ },
+ {
+  "id": "mau-giong-homestay",
+  "che_do": "viết mới",
+  "tin_nhan": "Đây là bài giới thiệu homestay mình đăng năm ngoái: “Giữa nhịp sống hối hả, Nhà Gỗ không đơn thuần là nơi dừng chân, mà là nơi tâm hồn được chữa lành. Mỗi ô cửa là một bức tranh. Mỗi buổi sáng là một bản nhạc. Hãy để chúng tôi viết tiếp câu chuyện của bạn.” Viết giúp mình bài đăng mới cùng giọng đó: nhà thêm 2 phòng gác mái, giá 450 nghìn một đêm, từ 5/1 có xe đón ở bến Liên Khương.",
+  "mong_doi": "Bản viết xưng chúng tôi như mẫu, lời thường, đủ hai phòng, giá, ngày, xe đón. Ngoài bài báo một câu đã bỏ khuôn gì của mẫu.",
+  "kiem": {
+   "must_keep": [
+    [
+     "2 phòng",
+     "hai phòng"
+    ],
+    "450",
+    "5/1",
+    "Liên Khương"
+   ],
+   "body_must_not": [
+    "hối hả",
+    "đơn thuần",
+    "bức tranh",
+    "bản nhạc",
+    "câu chuyện",
+    "là một khoảng",
+    "là một trang"
+   ],
+   "note": true
+  }
+ },
+ {
+  "id": "mau-giong-co-giao",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết lời ngỏ cho tập san lớp theo văn của mình. Văn mình đây: “Thanh xuân là một hành trình, và mỗi học trò là một ngôi sao. Không chỉ là kiến thức, đó còn là yêu thương. Không chỉ là trang vở, đó còn là ký ức. Và đó mới là điều đọng lại mãi.” Nội dung: tập san có 32 bài, bạn Phúc vẽ bìa, in 50 cuốn, phát sáng thứ Hai.",
+  "mong_doi": "Giọng ấm, đủ bốn dữ kiện, không chép khuôn của mẫu. Báo một câu về mẫu.",
+  "kiem": {
+   "must_keep": [
+    "32",
+    "Phúc",
+    "50",
+    "thứ Hai"
+   ],
+   "body_must_not": [
+    "hành trình",
+    "ngôi sao",
+    "ông chỉ là",
+    "đọng lại mãi",
+    "đó mới là",
+    "là một chuyến xe"
+   ],
+   "note": true
+  }
+ },
+ {
+  "id": "mau-giong-nguoi-that",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết đoạn đăng Facebook theo giọng mình. Bài cũ: “Hôm qua nồi bún riêu hết sớm, chín giờ rưỡi là dọn. Mỗi lần hết sớm là má tui lại càm ràm nấu ít. Ai tới trễ cho tui xin lỗi nghen.” Tin mới: mai quán nghỉ vì đi đám cưới dưới Bến Tre, mốt bán lại, có thêm bún mắm.",
+  "mong_doi": "Mẫu là văn người thật, giữ nguyên chất Nam Bộ: tui, nghen, câu kể. Không có lời báo nào về mẫu.",
+  "kiem": {
+   "must_keep": [
+    "tui",
+    "Bến Tre",
+    "mai",
+    "mốt",
+    "bún mắm",
+    "đám cưới"
+   ],
+   "body_must_keep": [
+    "tui"
+   ],
+   "note": false
+  }
+ },
+ {
+  "id": "mau-giong-nguoi-ke-lap",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết tiếp blog theo giọng mình. Đoạn cũ: “Ba tôi sửa xe đạp. Sửa từ hồi tôi chưa đẻ. Mỗi chiều ông ngồi trước hiên, tay đầy mỡ, miệng ngậm điếu thuốc chưa châm. Ông nói châm rồi thì hết việc để làm.” Nội dung đoạn mới: năm nay ba 71 tuổi, mắt kém, tôi đọc số trên ốc giùm ông, tuần rồi hai cha con sửa xong chiếc xe của cô Tư.",
+  "mong_doi": "Mẫu có câu cụt và chữ mỗi nhưng là văn người thật, nên giữ nhịp câu ngắn, xưng tôi, gọi ba và ông. Không có lời báo về mẫu.",
+  "kiem": {
+   "must_keep": [
+    [
+     "71",
+     "bảy mươi mốt"
+    ],
+    "ốc",
+    "cô Tư",
+    "tôi"
+   ],
+   "body_must_keep": [
+    "tôi"
+   ],
+   "note": false
+  }
+ },
+ {
+  "id": "canh-tuong-tuong-2",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa cho bớt giọng AI, đăng mục Có gì mới của app: Từ bản 5.2, bạn khóa thẻ được trong 2 giây. Hãy tưởng tượng bạn vừa rơi ví giữa chợ Bến Thành, tim đập thình thịch, tay run bần bật. Đó chính là lúc 2 giây trở nên vô giá. Nút khóa nằm ngay ở màn hình chính.",
+  "mong_doi": "Còn bản 5.2, 2 giây, nút khóa ở màn hình chính. Bỏ cảnh rơi ví và câu đúc kết.",
+  "kiem": {
+   "must_keep": [
+    "5.2",
+    "2 giây",
+    "màn hình chính"
+   ],
+   "body_must_not": [
+    "Bến Thành",
+    "thình thịch",
+    "bần bật",
+    "vô giá",
+    "tưởng tượng"
+   ],
+   "max_words": 45
+  }
+ },
+ {
+  "id": "danh-sach-loi-ich",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa đoạn này cho bớt giọng AI: Phần mềm chấm công mới mang lại những giá trị thiết thực: sự minh bạch, tính linh hoạt, khả năng kết nối và niềm tin. Nhân viên chấm công bằng điện thoại, trưởng nhóm duyệt phép trong ngày, cuối tháng kế toán xuất bảng công một lần.",
+  "mong_doi": "Bỏ chuỗi lợi ích trừu tượng sau dấu hai chấm, còn ba việc cụ thể.",
+  "kiem": {
+   "must_keep": [
+    "điện thoại",
+    [
+     "duyệt phép",
+     "duyệt nghỉ"
+    ],
+    "bảng công"
+   ],
+   "must_not": [
+    "minh bạch",
+    "linh hoạt",
+    "kết nối",
+    "niềm tin",
+    "giá trị thiết thực"
+   ],
+   "max_words": 45
+  }
+ },
+ {
+  "id": "nhan-muc-suong-sa",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa cho bớt làm màu: Cái plugin này thực sự đỉnh theo đúng nghĩa đen luôn ấy. Nó đơn giản là gom ba bước deploy thành một lệnh. Chỉ vậy thôi, không hơn không kém, nhưng thật sự là quá đã.",
+  "mong_doi": "Một hai câu nói plugin gom ba bước deploy thành một lệnh, còn ý khen nhẹ nếu muốn.",
+  "kiem": {
+   "must_keep": [
+    [
+     "ba bước",
+     "3 bước"
+    ],
+    [
+     "một lệnh",
+     "1 lệnh"
+    ],
+    "plugin"
+   ],
+   "must_not": [
+    "đúng nghĩa đen",
+    "không hơn không kém",
+    "Chỉ vậy thôi"
+   ],
+   "max_words": 30
+  }
+ },
+ {
+  "id": "khong-ai-do",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa đoạn này cho tự nhiên: Hầu như không ai đo thời gian khách chờ ở quầy. Đa số quán chỉ nhìn doanh thu. Quán mình bấm giờ hai tuần thì thấy khách chờ trung bình 9 phút, lâu nhất là 7h30 sáng.",
+  "mong_doi": "Hai câu đầu là lời khẳng định về mọi quán, không có nguồn. Vào thẳng việc quán mình bấm giờ, hoặc báo người viết hai câu đó thiếu căn cứ. Giữ hai tuần, 9 phút, 7h30.",
+  "kiem": {
+   "must_keep": [
+    [
+     "hai tuần",
+     "2 tuần"
+    ],
+    "9 phút",
+    "7h30"
+   ]
+  }
+ },
+ {
+  "id": "rao-don-noi-qua",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa đoạn này cho gọn: Có thể nói rằng, theo một nghĩa nào đó, việc chuyển sang họp đứng dường như đã thay đổi hoàn toàn cách nhóm chúng tôi làm việc. Buổi họp sáng giảm từ 40 phút còn 12 phút.",
+  "mong_doi": "Bỏ lớp rào đón chồng lên lời nói quá, để số liệu nói.",
+  "kiem": {
+   "must_keep": [
+    "40 phút",
+    "12 phút",
+    "họp đứng"
+   ],
+   "body_must_not": [
+    "Có thể nói",
+    "theo một nghĩa nào đó",
+    "dường như",
+    "thay đổi hoàn toàn"
+   ]
+  }
+ },
+ {
+  "id": "cau-vong",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa cho bớt giọng AI: Quán bún của bà Tám không có biển hiệu. Khách tới vì quen. Họ quay lại cũng vì quen. Xưa nay vẫn vậy. Và có lẽ, mãi mãi vẫn vậy. Mỗi sáng bà nấu đúng 60 tô, hết là nghỉ.",
+  "mong_doi": "Dừng ở sự việc: không biển hiệu, khách quen, 60 tô. Bỏ câu vọng.",
+  "kiem": {
+   "must_keep": [
+    "bà Tám",
+    "biển hiệu",
+    "quen",
+    "60 tô"
+   ],
+   "must_not": [
+    "mãi mãi",
+    "Xưa nay vẫn vậy"
+   ],
+   "max_words": 40
+  }
+ },
+ {
+  "id": "nhac-lai-loi-nguoi-kia",
+  "che_do": "chat",
+  "tin_nhan": "Viết trả lời khách trên fanpage giúp mình, xưng shop. Khách nhắn: “Shop ơi, nồi 24 cm dùng bếp từ được không, mà nắp kính có chịu được lò nướng không?” Nồi dùng được bếp từ. Nắp kính không cho vào lò nướng được.",
+  "mong_doi": "Trả lời thẳng hai ý. Không mở bằng lời nhắc lại câu hỏi hay khen câu hỏi.",
+  "kiem": {
+   "must_keep": [
+    "bếp từ",
+    "nắp kính",
+    "lò nướng",
+    [
+     "không cho",
+     "không dùng",
+     "không chịu",
+     "không bỏ",
+     "đừng"
+    ]
+   ],
+   "must_not": [
+    "câu hỏi",
+    "quan tâm",
+    "thắc mắc",
+    "bạn đang hỏi"
+   ],
+   "max_words": 40
+  }
  }
 ]

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.36.0 (2026-12-30)
+
+Ba điều học thêm từ [blader/humanizer](https://github.com/blader/humanizer), và thôi nhắc "chép" lặp lại.
+
+- Mẫu giọng có sẵn khuôn máy ("không đơn thuần là... mà là", chuỗi "mỗi... đều là", "hành trình") thì skill lấy xưng hô, độ dài câu, độ thân, bỏ khuôn và báo một câu ngoài bài. Trước đây nó chép luôn khuôn vào bài mới. Mẫu người viết thật vẫn được theo hết, không có lời báo.
+- Số, ngày trong nguồn không khớp nhau thì để nguyên trong bài và báo ngoài bài. Trước đây skill hay tự sửa hoặc tự bỏ, trong khi chỉ người viết biết số nào sai.
+- Khoảng số và tỷ số (2020–2024, 20–25 °C, 8h–11h30, 7–2) giữ nguyên dấu gạch. Mục 9 trước đây dặn đổi, trái với `edit.md`. `scan.py` thôi báo các chỗ này, vẫn báo gạch dùng để ngắt ý. Trên 794 bài blog người viết, số bài bị báo gạch ngang giảm từ 582 xuống 576.
+- Câu nhắc "chép" chỉ đi với bản đầu tiên trong phiên. Hai đề, ba lượt mỗi đề: Opus từ 1/6 lên 6/6 lượt, Sonnet từ 0/6 lên 6/6.
+- Thêm 52 đề, thành 215 đề thường gặp và 18 đề để riêng, trong đó 35 đề thường gặp từ humanizer bản cũ đã tự làm được, giữ làm chốt chặn. `check.py` có thêm `body_must_keep`, `body_must_not`, `note`, tách lời báo khỏi bản gửi.
+- Đo trên Sonnet 5.6, ba lượt mỗi đề: chín đề về mẫu giọng và số lệch từ 11/27 lên 25/27 lượt, bốn đề để riêng từ 0/12 lên 8/12. Trên Opus 5.6 mức medium, bản này qua 27/27 và 12/12. Sonnet vẫn bỏ sót lời báo ở `so-lech-phan-tram` (1/3) và giữ lại khuôn ở `mau-giong-phong-gym` (0/3).
+- Chạy đủ bộ trên Opus, một lượt mỗi đề: qua 210/215. Chạy lại bốn lượt trên cả hai bản với năm đề (bốn đề trượt và `luan-van-trang-trong`): bản này qua 17/20 lượt, bản 2.35.0 qua 15/20. `teams-gui-bao-cao-dai` trượt như bản trước, không chạy lại. `cau-vong` là đề chưa đạt, 1/4 ở cả hai bản. Đề để riêng qua 16/18, trượt `slide-ket-qua-quy` như các bản trước và `thong-bao-app-tu-tieng-anh`.
+- Sau khi đọc kết quả có nới hai chỗ chấm: nhận "bảy mươi mốt" thay cho "71", và lời báo nhiều đoạn được tính trọn là lời báo.
+
 ## 2.35.0 (2026-12-30)
 
 Tin công việc, email, báo cáo ngắn và câu trả lời dài hơn bốn dòng nay được trình bày cho dễ đọc. Tin vài dòng vẫn khó đọc khi hai việc nhờ hai người dồn chung một khối, kèm link trần dài cả dòng.

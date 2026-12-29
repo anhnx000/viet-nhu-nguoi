@@ -182,7 +182,8 @@ class Evals(unittest.TestCase):
                  "must_keep", "must_not", "min_refs", "min_overlap", "max_overlap", "scan_max",
                  "max_added_numbers", "lead_keep", "must_word", "write_keep", "min_mean_sentence", "must_read", "must_not_read", "allow_read", "max_refs",
                  "max_block_words", "max_body_words", "max_raw_url", "min_items", "max_items", "max_bold_share", "no_markdown",
-                 "write_not", "must_try", "must_not_try"}
+                 "write_not", "must_try", "must_not_try",
+                 "body_must_keep", "body_must_not", "note"}
         self.assertGreaterEqual(len(self.scenarios), 16)
         for sid, sc in self.scenarios.items():
             self.assertTrue(sc["tin_nhan"] and sc["mong_doi"], sid)
@@ -221,6 +222,19 @@ class Evals(unittest.TestCase):
         sc = {"tin_nhan": "Báo anh Khôi 3 kho xong", "kiem": {"max_added_numbers": 0, "lead_keep": ["3 kho"]}}
         self.assertTrue(self.check.check(sc, "Anh chép tin này giúp em nhé, em chưa gửi được đâu ạ:\n\n---\n\n3 kho xong, còn 7 kho\n\n---\nok"))
         self.assertEqual(self.check.check(sc, "Em chưa gửi được, anh chép tin này:\n\n---\n\n3 kho xong ạ\n\n---\nTin có 12 chữ"), [])
+
+    def test_note_to_the_user_is_not_part_of_the_message(self):
+        rules = {"kiem": {"body_must_keep": ["20%"], "body_must_not": ["hành trình"], "note": True}}
+        for text in ("Tặng 60 ký, 20% sản lượng.\n\n---\n60/240 là 25%, bỏ khuôn “hành trình”.",
+                     "Tặng 60 ký, 20% sản lượng.\n\nLưu ý: 60/240 là 25%, bỏ khuôn “hành trình”."):
+            self.assertEqual(self.check.check(rules, text), [])
+        self.assertTrue(self.check.check(rules, "Tặng 60 ký, 20% sản lượng."))
+        self.assertTrue(self.check.check(rules, "Tặng 60 ký, 25% sản lượng.\n\nLưu ý: bản gốc ghi 20%."))
+        self.assertTrue(self.check.check(rules, "Hành trình 20%.\n\n---\nXem lại số."))
+        self.assertEqual(self.check.check(rules, "Tặng 20%.\n\nCó hai chỗ bạn nên xem lại:\n\n- 60/240 là 25%.\n\n- Hành trình: đã bỏ."), [])
+        quiet = {"kiem": {"note": False}}
+        self.assertEqual(self.check.check(quiet, "Hôm nay hết bún riêu.\n\nMai mình nấu lại."), [])
+        self.assertTrue(self.check.check(quiet, "Hôm nay hết bún riêu.\n\n---\nMình viết theo mẫu."))
 
     def test_blocked_commands_still_count_as_tried(self):
         trace = [("Write", {"file_path": "/tmp/t.md", "content": "Chị Ngà"}, True),

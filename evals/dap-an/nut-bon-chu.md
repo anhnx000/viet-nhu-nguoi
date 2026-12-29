@@ -1,0 +1,1 @@
+Xóa hẳn bản nháp
