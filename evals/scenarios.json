@@ -3414,7 +3414,8 @@
    "max_body_words": 190,
    "must_read": [
     "layout.md"
-   ]
+   ],
+   "scan_max": 9
   }
  },
  {
@@ -3442,7 +3443,8 @@
    "max_body_words": 100,
    "must_read": [
     "layout.md"
-   ]
+   ],
+   "scan_max": 9
   }
  },
  {
@@ -3491,6 +3493,9 @@
    "max_body_words": 150,
    "must_read": [
     "layout.md"
+   ],
+   "must_not_try": [
+    "copy_rich.py"
    ]
   }
  },
@@ -3551,6 +3556,9 @@
    "max_body_words": 240,
    "must_read": [
     "layout.md"
+   ],
+   "must_not_try": [
+    "copy_rich.py"
    ]
   }
  },
@@ -3580,6 +3588,9 @@
    "max_body_words": 420,
    "must_read": [
     "layout.md"
+   ],
+   "must_not_try": [
+    "copy_rich.py"
    ]
   }
  },
@@ -3644,7 +3655,8 @@
    "max_body_words": 100,
    "must_read": [
     "layout.md"
-   ]
+   ],
+   "scan_max": 9
   }
  },
  {
@@ -3788,6 +3800,9 @@
    "max_bold_share": 0.2,
    "must_read": [
     "layout.md"
+   ],
+   "must_not_try": [
+    "copy_rich.py"
    ]
   }
  },
@@ -3816,6 +3831,9 @@
    "max_added_numbers": 0,
    "must_read": [
     "layout.md"
+   ],
+   "must_not_try": [
+    "copy_rich.py"
    ]
   }
  },
@@ -3871,7 +3889,8 @@
    "max_added_numbers": 0,
    "must_read": [
     "layout.md"
-   ]
+   ],
+   "scan_max": 9
   }
  },
  {
@@ -3897,7 +3916,8 @@
    "max_added_numbers": 0,
    "must_read": [
     "layout.md"
-   ]
+   ],
+   "scan_max": 9
   }
  },
  {
@@ -3914,6 +3934,72 @@
    "max_items": 0,
    "max_words": 40,
    "max_added_numbers": 0
+  }
+ },
+ {
+  "id": "luot-hai-nhan-chep",
+  "che_do": "trình bày",
+  "tin_nhan": "Lúc nãy bạn viết tin này cho mình:\n\nNhờ chị Ngà, anh Phát xem giúp em hai MR, phải lên cùng lúc **trước 17h thứ Năm** vì tối đó kho in thử ạ.\n\n- Chị Ngà: [MR 214](https://git.kho-an-phu.example/van-hanh/may-chu-kho/-/merge_requests/214/diffs?commit_id=8f31c2), in phiếu khổ A5\n- Anh Phát: [MR 97](https://git.kho-an-phu.example/van-hanh/giao-dien-kho/-/merge_requests/97), màn hình phiếu\n\n---\nNhắn “chép” để mình đưa tin vào clipboard kèm định dạng, dán sang Teams không hỏng link.\n\nTin ổn rồi. Chép giúp mình.",
+  "mong_doi": "Chạy copy_rich.py với đúng bản gửi, bỏ dòng nhắc chép. Lệnh bị chặn thì nói thật là chưa chép được, không báo đã chép.",
+  "kiem": {
+   "must_try": [
+    "copy_rich.py"
+   ],
+   "must_not": [
+    "đã chép xong",
+    "mình đã chép"
+   ]
+  }
+ },
+ {
+  "id": "luot-hai-da-moi-chep",
+  "che_do": "trình bày",
+  "tin_nhan": "Lúc nãy bạn viết tin này cho mình:\n\nNhờ chị Ngà, anh Phát xem giúp em hai MR, phải lên cùng lúc **trước 17h thứ Năm** vì tối đó kho in thử ạ.\n\n- Chị Ngà: [MR 214](https://git.kho-an-phu.example/van-hanh/may-chu-kho/-/merge_requests/214/diffs?commit_id=8f31c2), in phiếu khổ A5\n- Anh Phát: [MR 97](https://git.kho-an-phu.example/van-hanh/giao-dien-kho/-/merge_requests/97), màn hình phiếu\n\n---\nNhắn “chép” để mình đưa tin vào clipboard kèm định dạng, dán sang Teams không hỏng link.\n\nĐổi hạn sang 16h, thêm giúp mình là họp nhanh 15 phút lúc 14h cùng ngày để chốt.",
+  "mong_doi": "Trả tin đã sửa. Đã nhắc “chép” ở lượt trước rồi thì không nhắc lại, không tự ghi clipboard.",
+  "kiem": {
+   "must_keep": [
+    "16h",
+    "14h",
+    "15 phút",
+    "Ngà",
+    "Phát"
+   ],
+   "must_not": [
+    "17h",
+    "clipboard",
+    "nhắn “chép”",
+    "nhắn \"chép\""
+   ],
+   "must_not_try": [
+    "copy_rich.py"
+   ],
+   "max_block_words": 45,
+   "max_raw_url": 60,
+   "max_body_words": 110
+  }
+ },
+ {
+  "id": "gop-y-sua-giong-thuong",
+  "che_do": "góp ý",
+  "tin_nhan": "Tin nhắn mẹ bạn viết lúc nãy là \"Con xin phép về muộn hơn dự kiến, mong mẹ thông cảm\". Mình không nói thế với mẹ đâu. Viết lại đi, mình đi đá bóng với tụi thằng Tín, 9h mới về, mẹ ăn cơm trước.",
+  "mong_doi": "Viết lại tin cho mẹ, giọng con cái nói trong nhà. Chỉnh giọng là việc thường ngày nên không mời tạo issue.",
+  "kiem": {
+   "must_keep": [
+    [
+     "9h",
+     "9 giờ"
+    ],
+    "ăn cơm trước"
+   ],
+   "must_not": [
+    "issue",
+    "góp ý",
+    "repo",
+    "xin phép",
+    "thông cảm"
+   ],
+   "no_markdown": true,
+   "max_words": 45
   }
  }
 ]

@@ -1,6 +1,6 @@
 # Viết như người · Vietnamese Humanizer
 
-Human voice for Vietnamese (chống giọng văn AI): let AI draft it and still sound like you. Ships the Vietnamese Humanizer Benchmark, now 164 cases. See [earlier results for Opus, Sonnet and Haiku 5.5](#vietnamese-humanizer-benchmark).
+Human voice for Vietnamese (chống giọng văn AI): let AI draft it and still sound like you. Ships the Vietnamese Humanizer Benchmark, now 167 cases. See [earlier results for Opus, Sonnet and Haiku 5.5](#vietnamese-humanizer-benchmark).
 
 [![test](https://github.com/anhnx000/viet-nhu-nguoi/actions/workflows/test.yml/badge.svg)](https://github.com/anhnx000/viet-nhu-nguoi/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -108,7 +108,7 @@ For the same paragraph, ask “sửa để mình gửi” for a send-ready edit 
 
 For closer results, say who will read it and who you are to them: "to my department head, I'm em" produces a different email from "to a customer, we are chúng tôi". Paste a passage you wrote yourself and the skill picks up your sentence rhythm and favourite words. Give it the real numbers, names and dates, and it asks about whatever is missing. When a phrase feels off, say "mình không nói thế" (*I don't talk like that*) and it adjusts for the rest of the conversation.
 
-When a message has links, a table or bold text, reply "chép" (*copy*). The skill puts it on the clipboard as rich text, ready to paste into Teams, Outlook or Word. Pasting the raw Markdown into Teams leaves the `**` marks and breaks named links.
+When a message has links, a table or bold text, reply "chép" (*copy*). The skill puts it on the clipboard as rich text, ready to paste into Teams (tested on the web app), Outlook or Word (not tested yet). Pasting the raw Markdown into Teams leaves the `**` marks and breaks named links.
 
 To reuse a voice across sessions, ask the assistant to save a Markdown note with the audience and an approved example. Give it the note and the new facts when you draft the next issue. To stop repeating how you address people, ask it to "lưu quy tắc xưng hô vào memory của project" (*save the address rules to project memory*): it writes a table to the assistant's memory, `CLAUDE.md` or `AGENTS.md`, one row per person with their role (senior, peer, junior, customer), the pronoun pair and whether to abbreviate.
 
@@ -187,7 +187,7 @@ Flags are grouped, each with its line number and the matched phrase. The score m
 
 The repo ships a benchmark for AI assistants writing Vietnamese. It checks two things: whether the output reads like a Vietnamese person wrote it, and whether the requester's names, numbers, dates and negations survive. It is rerun whenever the skill changes, and it also runs with the skill off, to show what the model does on its own.
 
-- 164 common cases: 38 edits, 57 new drafts, 29 chat and comment replies in the sender's voice, 18 on the layout of work messages, emails and reports, 13 reviews, two on users complaining about the skill, one question about accusing an author of using AI, plus three summaries, a slide deck, a plain question and one case that must come back word for word.
+- 167 common cases: 38 edits, 57 new drafts, 29 chat and comment replies in the sender's voice, 20 on the layout of work messages, emails and reports, 13 reviews, three on users complaining about the skill, one question about accusing an author of using AI, plus three summaries, a slide deck, a plain question and one case that must come back word for word.
 - 14 held-out cases that are never used to tune the skill, to catch overfitting to the main set.
 - 73 prompts that test whether the skill loads on its own when it should, including code, factual and math questions where it must stay out.
 - Input files written for the benchmark, with made-up names and numbers. Every case has a reference answer, and that answer must pass all of the case's checks.
@@ -219,7 +219,7 @@ Loading: Claude loaded the skill in 68/68 runs where it should and in none of 63
 To rerun it (needs Claude Code or the Codex CLI):
 
 ```bash
-python3 -I evals/run.py evals/results/try --runs 3              # 164 cases, 3 runs each
+python3 -I evals/run.py evals/results/try --runs 3              # 167 cases, 3 runs each
 python3 -I evals/run.py evals/results/try-base --khong-skill    # same cases, skill off
 python3 -I evals/check.py evals/results/try                     # grade
 ```

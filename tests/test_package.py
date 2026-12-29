@@ -181,7 +181,8 @@ class Evals(unittest.TestCase):
         known = {"min_words", "max_words", "min_questions", "max_questions", "max_placeholders", "max_bold",
                  "must_keep", "must_not", "min_refs", "min_overlap", "max_overlap", "scan_max",
                  "max_added_numbers", "lead_keep", "must_word", "write_keep", "min_mean_sentence", "must_read", "must_not_read", "allow_read", "max_refs",
-                 "max_block_words", "max_body_words", "max_raw_url", "min_items", "max_items", "max_bold_share", "no_markdown"}
+                 "max_block_words", "max_body_words", "max_raw_url", "min_items", "max_items", "max_bold_share", "no_markdown",
+                 "write_not", "must_try", "must_not_try"}
         self.assertGreaterEqual(len(self.scenarios), 16)
         for sid, sc in self.scenarios.items():
             self.assertTrue(sc["tin_nhan"] and sc["mong_doi"], sid)
@@ -209,6 +210,27 @@ class Evals(unittest.TestCase):
         framed = "Chép tin này:\n\n---\n\n" + "chữ " * 30 + "\n\n---\n\nNhắn chép nhé"  # tin kẹp giữa lời dẫn và ghi chú
         self.assertEqual(self.check.layout(framed)["words"], 30)
         self.assertTrue(self.check.check({"kiem": {"max_body_words": 20}}, framed))
+
+    def test_deliverable_skips_the_note_around_it(self):
+        pick = self.check.deliverable
+        self.assertEqual(pick("Tin đây ạ\n\n---\n\nGhi chú dài " + "chữ " * 90).strip(), "Tin đây ạ")
+        self.assertEqual(pick("Anh chép tin dưới đây:\n\n---\n\nTin đây ạ\n\n---\nNhắn chép nhé").strip(), "Tin đây ạ")
+        self.assertEqual(pick("# Báo cáo\n\n---\n\nNội dung").strip(), "Nội dung")
+        self.assertEqual(pick("Tin không có dòng ngăn"), "Tin không có dòng ngăn")
+        # số bịa nằm trong tin kẹp giữa lời dẫn và ghi chú thì phải bắt được, số trong ghi chú thì không
+        sc = {"tin_nhan": "Báo anh Khôi 3 kho xong", "kiem": {"max_added_numbers": 0, "lead_keep": ["3 kho"]}}
+        self.assertTrue(self.check.check(sc, "Anh chép tin này giúp em nhé, em chưa gửi được đâu ạ:\n\n---\n\n3 kho xong, còn 7 kho\n\n---\nok"))
+        self.assertEqual(self.check.check(sc, "Em chưa gửi được, anh chép tin này:\n\n---\n\n3 kho xong ạ\n\n---\nTin có 12 chữ"), [])
+
+    def test_blocked_commands_still_count_as_tried(self):
+        trace = [("Write", {"file_path": "/tmp/t.md", "content": "Chị Ngà"}, True),
+                 ("Bash", {"command": "python3 -I scripts/copy_rich.py /tmp/t.md"}, False)]
+        commands, saved = self.check.tried(trace), self.check.written(trace)
+        rules = {"must_try": ["copy_rich.py"], "write_keep": ["Chị Ngà"], "write_not": ["Nhắn “chép”"]}
+        self.assertEqual(self.check.check({"kiem": rules}, "xong", saved=saved, commands=commands), [])
+        self.assertTrue(self.check.check({"kiem": rules}, "xong", saved=saved, commands=""))
+        self.assertTrue(self.check.check({"kiem": rules}, "xong", saved=saved + "\nNhắn “chép”", commands=commands))
+        self.assertTrue(self.check.check({"kiem": {"must_not_try": ["copy_rich.py"]}}, "xong", commands=commands))
 
     def test_link_number_is_not_invented(self):
         sc = {"tin_nhan": "Nhờ anh xem https://git.example.com/-/merge_requests/214", "kiem": {"max_added_numbers": 0}}

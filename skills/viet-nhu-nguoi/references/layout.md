@@ -5,7 +5,7 @@ Dùng khi bản gửi đi, hoặc câu trả lời cho chính người dùng, d�
 ## Cắt trước, chia sau
 
 - Dòng đầu là việc người nhận phải làm hoặc phải quyết, kèm hạn. Không cần họ làm gì thì là kết luận.
-- Mỗi khối một ý, tối đa chừng 40 chữ. Hai người nhận hay hai việc thì tách hai dòng, mở bằng tên người hoặc tên việc. Người nhận kêu “dài quá” thường vì các việc dồn chung một khối.
+- Mỗi khối một ý, tối đa chừng 40 chữ. Hai người nhận hay hai việc thì tách hai dòng, mở bằng tên người hoặc tên việc. Các việc dồn chung một khối thì tin vài dòng cũng khó đọc.
 - Chỗ bất thường lên trước, phần bình thường gộp một dòng: “Thủ Đức khớp hết; Tân Bình, Đà Nẵng lệch dưới 15 mã”.
 - Có file hay link kèm theo thì tin chỉ giữ điều cần quyết, kết luận và hai ba dòng đáng lo nhất, chừng 120 chữ. Nguyên nhân từng mục, việc của người khác, số liệu phụ để trong file.
 
@@ -33,7 +33,7 @@ Báo cáo còn ghi cách tính công, lịch từng người, ý kiến các t�
 
 ## In đậm
 
-Mắt lướt sẽ dừng ở chữ đậm, nên chỉ in đậm thứ người đọc phải tìm: hạn, con số quyết định, việc phải làm. Cả tin một đến ba chỗ, mỗi chỗ hai đến sáu chữ. Mã ticket, tên người, nhãn đầu dòng để thường vì đứng đầu dòng đã dễ thấy. Đọc riêng các chỗ đậm mà ra được ý chính là đúng.
+Mắt lướt sẽ dừng ở chữ đậm, nên chỉ in đậm thứ người đọc phải tìm: hạn, con số quyết định, việc phải làm. Cả tin một hai chỗ, mỗi chỗ hai đến sáu chữ, nhiều việc có hạn riêng thì tối đa ba. Mã ticket, tên người, nhãn đầu dòng để thường vì đứng đầu dòng đã dễ thấy. Đọc riêng các chỗ đậm mà ra được ý chính là đúng.
 
 ## Link
 
