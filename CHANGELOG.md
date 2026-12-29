@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.35.0 (2026-12-30)
+
+Tin công việc, email, báo cáo ngắn và câu trả lời dài hơn bốn dòng nay được trình bày cho dễ đọc. Người nhận hay than "dài quá" với tin chỉ bảy dòng, vì hai việc nhờ hai người dồn chung một khối, kèm link trần dài cả dòng.
+
+- Thêm `references/layout.md`: việc cần làm hoặc kết luận ở dòng đầu, mỗi khối một ý, chọn gạch đầu dòng, đánh số hay bảng theo nội dung, in đậm một đến ba chỗ, link gắn vào tên ngắn. Tin gửi kèm file chỉ giữ điều cần quyết và vài dòng đáng lo. Tin từ bốn dòng trở xuống, chuyện kể, tin Zalo vẫn để trơn.
+- Thêm `scripts/copy_rich.py`: chép tin kèm định dạng để dán vào Teams, Outlook, Word. Thử trên Teams bản web, dán chữ Markdown thì `**` nằm nguyên, link `[tên](địa chỉ)` dính luôn dấu ngoặc nên hỏng, còn dán HTML thì chữ đậm, danh sách, bảng, link đều đúng. Skill chỉ ghi clipboard khi được nhờ "chép". Đã chạy thật bằng `xclip` trên Linux. macOS, Windows, WSL, Wayland mới có test cho lệnh sinh ra, chưa chạy trên máy thật.
+- Thêm `references/gop-y.md`: người dùng chê kết quả thì skill sửa bài trước, rồi hỏi có muốn gửi góp ý lên repo không. Issue đứng tên tài khoản của họ nên phải được đồng ý, và bỏ hết thông tin riêng. Khách hay sếp chê tin người dùng tự viết thì không hỏi.
+- Thêm `Agent.md`: việc nên làm ở các bản sau, và lời nhắn cho agent đang dùng skill.
+- Sửa các chỗ đang trái nhau. `SKILL.md` trước đây coi mọi tin nhắn là nơi hiện nguyên dấu Markdown, nay chỉ còn Facebook, Zalo, SMS. Mục 29 từng khuyên gắn link vào chữ "ở đây", nay gắn vào tên của thứ sẽ mở ra. Mục 63 nói rõ tin công việc dài thì gạch đầu dòng là đúng.
+- `scan.py --chat` thôi báo tin dài đã chia dòng. Đo trên 469 mô tả issue, pull request tiếng Việt trên GitHub viết trước 11-2022, dài 60 đến 400 chữ: nhóm "tin nhắn định dạng như văn bản" từ 310 bài còn 41, "tin nhắn dài" từ 328 còn 107. Cũng trên tập này, khối chữ dài nhất có trung vị 30 chữ, chỉ 2 bài có từ ba nhãn in đậm đầu mục trở lên. Dữ liệu do một mô hình phụ thu thập, đối chiếu ngẫu nhiên 24 dòng với GitHub thì khớp cả 24. Đây là mô tả công việc trên GitHub, chưa phải tin nhắn chat.
+- `check.py` có thêm các khoá đo trình bày (khối chữ dài nhất, link trần, tỉ lệ in đậm, số mục), và không tính số nằm sẵn trong link của lời dặn là số tự thêm.
+- Hai mươi đề mới, thành 164. Mười hai đề dùng để chỉnh câu chữ, ba lượt mỗi đề trên Opus 5.6 mức medium: từ 24/36 lên 34/36 lượt (đề đọc log có bỏ năm trong file đầu vào giữa hai lần đo). Sáu đề viết sau khi đã chốt câu chữ, bối cảnh khác hẳn: Opus từ 7/18 lên 16/18 lượt, Sonnet từ 6/18 lên 12/18. Sonnet vẫn trả lời dài khi so báo giá, trượt cả ba lượt vì quá số chữ. Hai đề góp ý qua 6/6.
+- Chạy đủ bộ trên bản chốt, một lượt mỗi đề: qua 161/164. `daily-report` và `viet-tam-su-du-chuyen` trượt một lượt, chạy lại bốn lượt thì bản 2.34.0 và bản này đều qua 4/4. `teams-gui-bao-cao-dai` vẫn còn một mục 59 chữ, quá mức 45. Đề để riêng qua 12/14, vẫn trượt `slide-ket-qua-quy` và `sua-thong-bao-cham-cong` như bản trước.
+
 ## 2.34.0 (2026-12-28)
 
 Chữ "kiểm" viết cụt nay được viết đủ theo ngữ cảnh. Bản 2.33.0 dặn viết đủ nhưng chỉ nêu ví dụ "kiểm tra". Nó vẫn viết đúng "kiểm kê", "bản kiểm điểm", "Viện kiểm sát", "kiểm định", nhưng chỗ cần "kiểm soát" thì hay viết thành "kiểm tra": "kiểm tra rủi ro", "kiểm tra chi phí".

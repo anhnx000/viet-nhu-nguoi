@@ -37,6 +37,12 @@ PLACEHOLDER = re.compile(r"\[(?![ xX]\])[^\]\n]{2,60}\](?!\()")
 REF = re.compile(r"\bmục (\d{1,2}(?:, ?\d{1,2})*)\b|\(((?:mục )?\d{1,2}(?:, ?\d{1,2})*)\)|(?<![\w&])#(\d{1,2})\b", re.IGNORECASE)
 LEAD_WORDS = 25
 BOLD = re.compile(r"\*\*[^*\n]+\*\*")
+# Trình bày: link có tên [chữ](url), link trần, dòng bảng, mục danh sách
+NAMED_LINK = re.compile(r"\[([^\]\n]+)\]\((https?://[^)\s]+)\)")
+RAW_URL = re.compile(r"https?://[^\s)>\]]+")
+TABLE_ROW = re.compile(r"^\s*\|.*\|\s*$")
+ITEM = re.compile(r"^\s*(?:[-*•+]|\d+[.)])\s+\S")
+MARKDOWN = re.compile(r"\*\*|^\s*#{1,6}\s|^\s*\|.*\|\s*$|\]\(https?://|`", re.MULTILINE)
 # "slide 2", "mục 45, 46": chỉ chỗ trong bài hay trong danh mục, không phải số liệu trợ lý tự thêm
 POINTER = re.compile(r"\b(?:slide|mục)\s+\d{1,3}(?:\s*(?:[-–,]|và|đến|tới)\s*\d{1,3})*", re.IGNORECASE)
 
@@ -63,6 +69,24 @@ def contains(text, term):
     if term[:1].isalnum() and term[-1:].isalnum():
         return re.search(rf"(?<!\w){re.escape(term)}(?!\w)", text) is not None
     return term in text
+
+
+def layout(reply):
+    """Số đo trình bày của phần để gửi: khối chữ dài nhất, link trần dài nhất, số mục, số dòng bảng.
+    Dòng "---" ngăn bản gửi với lời dẫn và ghi chú, nên phần dài nhất là bản gửi."""
+    body = max(re.split(r"\n\s*-{3,}\s*\n", reply), key=lambda part: len(part.split()))
+    raw = max((len(u) for u in RAW_URL.findall(NAMED_LINK.sub(r"\1", body))), default=0)
+    lines, code = [], False
+    for line in body.splitlines():
+        if line.lstrip().startswith("```"):
+            code = not code
+        elif line.strip() and not code:
+            lines.append(line)
+    rows = sum(bool(TABLE_ROW.match(x)) for x in lines)
+    prose = [RAW_URL.sub("", NAMED_LINK.sub(r"\1", x)) for x in lines if not TABLE_ROW.match(x)]
+    return {"block": max((len(x.split()) for x in prose), default=0), "raw_url": raw, "rows": rows,
+            "items": sum(bool(ITEM.match(x)) for x in lines), "named_links": len(NAMED_LINK.findall(body)),
+            "bold_words": sum(len(x.split()) for x in BOLD.findall(body)), "words": len(body.split())}
 
 
 def load_trace(path):
@@ -180,6 +204,25 @@ def check(scenario, reply, root=ROOT, saved=None):
     if "max_bold" in rules:
         bold = len(BOLD.findall(reply))
         need(bold <= rules["max_bold"], f"{bold} chỗ in đậm, quá {rules['max_bold']}")
+    shape = layout(reply)
+    if "max_block_words" in rules:  # đoạn hay mục dài nhất: khối chữ đặc là thứ người nhận than "dài quá"
+        need(shape["block"] <= rules["max_block_words"],
+             f"khối chữ dài nhất {shape['block']} chữ, quá {rules['max_block_words']}")
+    if "max_body_words" in rules:  # chỉ đếm bản gửi, không đếm lời dẫn và ghi chú cho người nhờ
+        need(shape["words"] <= rules["max_body_words"], f"bản gửi {shape['words']} chữ, quá {rules['max_body_words']}")
+    if "max_raw_url" in rules:
+        need(shape["raw_url"] <= rules["max_raw_url"], f"link trần dài {shape['raw_url']} ký tự, quá {rules['max_raw_url']}")
+    if "min_items" in rules:  # mỗi mục danh sách hay dòng bảng tính một
+        need(shape["items"] + shape["rows"] >= rules["min_items"],
+             f"{shape['items'] + shape['rows']} mục hay dòng bảng, cần từ {rules['min_items']}")
+    if "max_items" in rules:
+        need(shape["items"] + shape["rows"] <= rules["max_items"],
+             f"{shape['items'] + shape['rows']} mục hay dòng bảng, quá {rules['max_items']}")
+    if "max_bold_share" in rules:
+        share = shape["bold_words"] / max(shape["words"], 1)
+        need(share <= rules["max_bold_share"], f"in đậm {share:.0%} số chữ, quá {rules['max_bold_share']:.0%}")
+    if rules.get("no_markdown"):
+        need(not MARKDOWN.search(reply), "còn dấu Markdown ở nơi không hiện định dạng")
     for fact in rules.get("must_keep", []):
         # một dữ kiện có thể viết theo vài cách ("21h" hay "9h tối"): đưa vào dạng danh sách.
         # Không phân biệt hoa thường: "Mùng 4" đầu tin vẫn là "mùng 4". Bỏ qua cách xuống dòng:
@@ -221,7 +264,9 @@ def check(scenario, reply, root=ROOT, saved=None):
         extra = [n for line in lines if line.startswith("[LỖI] số") for n in line.split(": ", 1)[1].split(", ")]
         # "4/1" viết đủ thành "4/1/2027" là suy ra từ ngày đang viết, không phải số bịa
         dated = [n for n in extra if n.count("/") == 2 and check_facts.canon(n).rpartition("/")[0] in brief["số"]]
-        extra = [n for n in extra if n not in dated]
+        # "MR 214", "chương trình v3" đặt tên cho link .../merge_requests/214, ...-v3.pdf: số nằm sẵn trong địa chỉ
+        linked = {n for url in RAW_URL.findall(scenario["tin_nhan"] + "\n" + source) for n in re.findall(r"[a-zA-Z]?\d+", url)}
+        extra = [n for n in extra if n not in dated and n not in linked]
         need(len(extra) <= rules["max_added_numbers"], f"tự thêm số không có trong lời dặn: {', '.join(extra)}")
     if "min_mean_sentence" in rules:
         # thư, bài tâm sự người viết trung bình 21 chữ một câu; bản chặt mỗi câu một ý chỉ 14-15 chữ

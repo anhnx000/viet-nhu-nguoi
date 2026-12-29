@@ -1123,6 +1123,12 @@ class ChatVoice(unittest.TestCase):
         self.assertIn("tin nhắn định dạng như văn bản", chat_groups("Về ý này:\n- **Hiện tại:** chưa có\n- **Sắp tới:** sẽ làm"))
         self.assertIn("tin nhắn dài", chat_groups("ok " * 90))
 
+    def test_long_work_message_may_be_split(self):
+        items = "\n".join(f"- Kho số {i}: khớp hết, chiều nay em đối chiếu lại lần nữa rồi báo cả nhóm trong ngày" for i in range(1, 7))
+        found = chat_groups("**Kho số 3 lệch 358 mã**, mai em sửa xong.\n\n" + items)
+        self.assertEqual(found & {"tin nhắn định dạng như văn bản", "tin nhắn dài"}, set())
+        self.assertIn("tin nhắn dài", chat_groups("Kho số 3 lệch, mai em sửa. " + items.replace("\n- ", ", ")))
+
     def test_real_chat_reply_clean(self):
         self.assertEqual(chat_groups(self.REAL_REPLY) & {"tin nhắn khách sáo", "tin nhắn định dạng như văn bản", "tin nhắn dài"}, set())
         self.assertEqual(chat_groups("cảm ơn nha, mai tui gửi file"), set())

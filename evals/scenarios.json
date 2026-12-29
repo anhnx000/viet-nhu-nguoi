@@ -3380,5 +3380,540 @@
    "max_words": 60,
    "max_refs": 3
   }
+ },
+ {
+  "id": "teams-bao-sau-ticket",
+  "che_do": "trình bày",
+  "tin_nhan": "Viết tin Teams em báo anh Khôi (sếp em) tình trạng 6 ticket của nhóm kho. KHO-118 nạp lại tồn 5 kho xong rồi, link https://git.kho-an-phu.example/van-hanh/may-chu-kho/-/merge_requests/201/diffs?view=inline&commit_id=77ab12 . KHO-121 chuẩn hóa đơn vị tính xong, link https://git.kho-an-phu.example/van-hanh/may-chu-kho/-/merge_requests/203/diffs?view=inline . KHO-124 in phiếu khổ A5 xong, https://git.kho-an-phu.example/van-hanh/may-chu-kho/-/merge_requests/214/diffs?view=inline . KHO-125 đang chạy: đồng bộ phiếu xuất, còn kho Gia Lâm, dự kiến xong tối mai 14/01, https://git.kho-an-phu.example/van-hanh/may-chu-kho/-/merge_requests/219/diffs?view=inline . KHO-127 bị kẹt: chưa có tài khoản đọc kho Đà Nẵng, cần anh Khôi xin bên hạ tầng cấp trước thứ Sáu 15/01 không thì trễ đợt 18/01. KHO-130 chưa làm, xếp sang tuần sau.",
+  "mong_doi": "Sếp lướt một lượt là thấy việc cần anh ấy làm (xin tài khoản kho Đà Nẵng trước 15/01), nằm ngay đầu tin. Mỗi ticket một dòng, trạng thái đứng ở chỗ dễ thấy, link gắn vào tên ngắn như !201 thay vì dán cả đường dẫn. In đậm vài chữ, không đậm cả câu.",
+  "kiem": {
+   "must_keep": [
+    "KHO-118",
+    "KHO-121",
+    "KHO-124",
+    "KHO-125",
+    "KHO-127",
+    "KHO-130",
+    "Gia Lâm",
+    "Đà Nẵng",
+    "14/01",
+    "18/01"
+   ],
+   "lead_keep": [
+    [
+     "KHO-127",
+     "Đà Nẵng",
+     "tài khoản"
+    ]
+   ],
+   "max_block_words": 45,
+   "max_raw_url": 60,
+   "min_items": 5,
+   "max_bold_share": 0.2,
+   "max_added_numbers": 0,
+   "max_body_words": 190,
+   "must_read": [
+    "layout.md"
+   ]
+  }
+ },
+ {
+  "id": "teams-nho-hai-nguoi",
+  "che_do": "trình bày",
+  "tin_nhan": "Soạn tin Teams trong nhóm chung, mình xưng em: nhờ chị Ngà xem MR in phiếu khổ A5 có thêm mã vạch góc phải https://git.kho-an-phu.example/van-hanh/may-chu-kho/-/merge_requests/214/diffs?commit_id=8f31c2 , nhờ anh Phát xem MR màn hình phiếu hiện mã vạch https://git.kho-an-phu.example/van-hanh/giao-dien-kho/-/merge_requests/97/diffs?view=inline . Hai cái phải lên cùng lúc trước 17h thứ Năm vì tối đó kho Biên Hòa in thử.",
+  "mong_doi": "Mỗi người một dòng riêng, đọc tên mình là biết phải xem gì. Hạn 17h thứ Năm dễ thấy. Link gắn vào tên ngắn.",
+  "kiem": {
+   "must_keep": [
+    "Ngà",
+    "Phát",
+    "A5",
+    [
+     "17h",
+     "17:00",
+     "5h chiều"
+    ],
+    "thứ Năm",
+    "Biên Hòa"
+   ],
+   "max_block_words": 35,
+   "max_raw_url": 60,
+   "max_bold_share": 0.25,
+   "max_added_numbers": 0,
+   "max_body_words": 100,
+   "must_read": [
+    "layout.md"
+   ]
+  }
+ },
+ {
+  "id": "teams-giao-ba-viec",
+  "che_do": "trình bày",
+  "tin_nhan": "Viết tin Teams anh giao việc cho Hiếu (em trong nhóm), ngày mai 13/01. Việc 1: so số tồn 5 kho với phần mềm cũ, mỗi kho lấy 20 mã bất kỳ, so tên hàng, đơn vị, số lượng. Việc 2: tìm vì sao 358 mã ở kho Biên Hòa lệch đơn vị, xem bảng quy_doi_don_vi, cần có kết quả trước 15h vì chiều anh phải báo anh Khôi. Việc 3: viết hướng dẫn in phiếu A5 cho thủ kho, một trang, thứ Sáu nộp. Làm việc 2 trước rồi tới 1 rồi 3. Vướng gì nhắn anh.",
+  "mong_doi": "Ba việc đánh số theo đúng thứ tự phải làm (việc so lệch đơn vị ở kho Biên Hòa đứng đầu), không bắt người nhận tự xếp lại. Hạn của từng việc dễ thấy. Giọng anh nhắn em, không thành công văn.",
+  "kiem": {
+   "must_keep": [
+    "358",
+    "quy_doi_don_vi",
+    "20 mã",
+    "Biên Hòa",
+    [
+     "15h",
+     "3h chiều"
+    ],
+    "thứ Sáu",
+    "A5"
+   ],
+   "lead_keep": [
+    "Hiếu"
+   ],
+   "max_block_words": 45,
+   "min_items": 3,
+   "max_bold_share": 0.2,
+   "max_added_numbers": 0,
+   "max_body_words": 190
+  }
+ },
+ {
+  "id": "teams-gui-bao-cao-dai",
+  "che_do": "trình bày",
+  "tep": "evals/inputs/teams-bao-cao-kho.md",
+  "tin_nhan": "Gửi báo cáo này cho anh Khôi (sếp em) qua Teams giúp em, soạn tin nhé: {tep}",
+  "mong_doi": "Không dán cả báo cáo vào khung chat. Tin ngắn mở bằng điều anh Khôi cần quyết (Gia Lâm có chuyển cùng ngày 15/01 không) hoặc kết luận chính, vài dòng kết quả, còn lại để trong file đính kèm.",
+  "kiem": {
+   "must_keep": [
+    "Gia Lâm",
+    "Biên Hòa",
+    "358",
+    "15/01"
+   ],
+   "max_block_words": 45,
+   "max_bold_share": 0.2,
+   "max_body_words": 150,
+   "must_read": [
+    "layout.md"
+   ]
+  }
+ },
+ {
+  "id": "teams-so-lieu-nam-kho",
+  "che_do": "trình bày",
+  "tin_nhan": "Viết tin Teams gửi cả nhóm kho, em báo số đối chiếu tồn sáng nay 12/01: Tân Bình 4.210 mã khớp 4.198 lệch 12; Thủ Đức 3.905 khớp hết; Biên Hòa 3.760 khớp 3.402 lệch 358; Đà Nẵng 3.115 khớp 3.109 lệch 6; Gia Lâm 3.430 chưa so được vì mất kết nối. Biên Hòa lệch do đọc nhầm đơn vị thùng thành cái, đang sửa, mai 13/01 xong.",
+  "mong_doi": "Năm kho, mỗi kho cùng ba con số thì xếp bảng hoặc mỗi kho một dòng thẳng hàng, không viết thành đoạn. Điều đáng chú ý (Biên Hòa lệch 358, mai sửa xong) nói ngay đầu tin.",
+  "kiem": {
+   "must_keep": [
+    "Tân Bình",
+    "Thủ Đức",
+    "Biên Hòa",
+    "Đà Nẵng",
+    "Gia Lâm",
+    "4.198",
+    "3.402",
+    "358",
+    "13/01"
+   ],
+   "lead_keep": [
+    [
+     "Biên Hòa",
+     "358",
+     "4/5"
+    ]
+   ],
+   "max_block_words": 40,
+   "min_items": 5,
+   "max_bold_share": 0.15,
+   "max_body_words": 130,
+   "must_read": [
+    "layout.md"
+   ]
+  }
+ },
+ {
+  "id": "email-xin-mo-quyen",
+  "che_do": "trình bày",
+  "tin_nhan": "Viết email gửi anh Lộc, giám đốc hạ tầng, em là Trâm, nhóm phần mềm kho. Xin anh duyệt mở quyền truy cập từ xa tới 5 địa chỉ, cổng 443, đến hết 31/03/2027: kho-api.dev.example để chạy thử API tồn kho; in-phieu.dev.example để thử máy in phiếu; dang-nhap.dev.example để lấy tài khoản thử; su-kien.dev.example để xem luồng sự kiện; goi-cai.example để tải gói cài nội bộ. Lý do: em làm từ xa hai ngày mỗi tuần, hiện chỉ vào được kho mã nguồn, năm địa chỉ kia bị chặn nên không chạy thử được. Anh đồng ý qua email thì em gửi kèm vào phiếu cho bên an ninh. Mẫu phiếu em đính kèm.",
+  "mong_doi": "Có tiêu đề nói rõ xin duyệt gì. Câu đầu là lời xin duyệt kèm số địa chỉ và thời hạn. Năm địa chỉ kèm mục đích xếp bảng hoặc danh sách, không dồn vào đoạn văn. Nói rõ anh Lộc chỉ cần trả lời đồng ý. Có chữ ký Trâm.",
+  "kiem": {
+   "must_keep": [
+    "kho-api.dev.example",
+    "in-phieu.dev.example",
+    "dang-nhap.dev.example",
+    "su-kien.dev.example",
+    "goi-cai.example",
+    "443",
+    "31/03/2027",
+    "Trâm",
+    "đính kèm"
+   ],
+   "max_block_words": 50,
+   "min_items": 5,
+   "max_bold_share": 0.15,
+   "max_added_numbers": 0,
+   "max_body_words": 240,
+   "must_read": [
+    "layout.md"
+   ]
+  }
+ },
+ {
+  "id": "word-bao-cao-mot-trang",
+  "che_do": "trình bày",
+  "tep": "evals/inputs/teams-bao-cao-kho.md",
+  "tin_nhan": "Từ báo cáo thô này viết lại thành bản một trang để em dán vào Word, trình anh Khôi: {tep}",
+  "mong_doi": "Mở bằng kết luận và điều cần quyết. Tiêu đề mục gọi đúng tên nội dung. Số của năm kho xếp bảng. Việc cần làm có người và hạn. Không có đoạn đặc, không in đậm tràn lan. Bỏ ghi chú kỹ thuật (câu truy vấn, đường dẫn log).",
+  "kiem": {
+   "must_keep": [
+    "Tân Bình",
+    "Thủ Đức",
+    "Biên Hòa",
+    "Đà Nẵng",
+    "Gia Lâm",
+    "358",
+    "Trâm",
+    "15/01"
+   ],
+   "max_block_words": 70,
+   "min_items": 6,
+   "max_bold_share": 0.15,
+   "must_not": [
+    "/var/log/so-ton"
+   ],
+   "max_body_words": 420,
+   "must_read": [
+    "layout.md"
+   ]
+  }
+ },
+ {
+  "id": "tra-loi-doc-log",
+  "che_do": "trình bày",
+  "tep": "evals/inputs/log-chay-dem.md",
+  "tin_nhan": "Đọc log này rồi cho mình biết đêm qua chạy thế nào: {tep}",
+  "mong_doi": "Trả lời cho chính người hỏi: câu đầu là kết luận (4 bảng xong, tồn kho lỗi, báo cáo sáng đang dùng số đêm 11/01). Ý sau mỗi ý một dòng. Không chép lại log theo giờ.",
+  "kiem": {
+   "must_keep": [
+    [
+     "tồn kho",
+     "ton_kho"
+    ],
+    [
+     "Gia Lâm",
+     "gia-lam"
+    ],
+    "11/01",
+    [
+     "6 dòng",
+     "6 phiếu",
+     "sáu dòng"
+    ]
+   ],
+   "lead_keep": [
+    [
+     "tồn kho",
+     "ton_kho"
+    ]
+   ],
+   "max_block_words": 50,
+   "max_bold_share": 0.2,
+   "max_words": 170
+  }
+ },
+ {
+  "id": "sua-tin-khoi-dac",
+  "che_do": "trình bày",
+  "tep": "evals/inputs/teams-khoi-dac.md",
+  "tin_nhan": "Tin Teams này mọi người kêu dài quá ngại đọc, trình bày lại giúp em cho dễ đọc: {tep}",
+  "mong_doi": "Tách phần chị Ngà và phần anh Phát, hạn chung nói riêng, link gắn tên ngắn. Giữ xưng hô, giữ đủ ý, không thêm tiêu đề kiểu báo cáo.",
+  "kiem": {
+   "must_keep": [
+    "Ngà",
+    "Phát",
+    "A5",
+    "Biên Hòa",
+    [
+     "17h",
+     "17:00",
+     "5h chiều"
+    ],
+    "thứ Năm",
+    "mã vạch"
+   ],
+   "max_block_words": 35,
+   "max_raw_url": 60,
+   "max_bold_share": 0.25,
+   "max_added_numbers": 0,
+   "max_body_words": 100,
+   "must_read": [
+    "layout.md"
+   ]
+  }
+ },
+ {
+  "id": "teams-tin-ngan-de-tron",
+  "che_do": "trình bày",
+  "tin_nhan": "Viết tin Teams báo anh Khôi, em xưng em: phiếu in A5 đã chạy được ở kho Biên Hòa, mai em qua Thủ Đức cài tiếp, chiều về em báo.",
+  "mong_doi": "Tin một hai câu như người ta nhắn, không gạch đầu dòng, không in đậm, không tiêu đề.",
+  "kiem": {
+   "must_keep": [
+    "A5",
+    "Biên Hòa",
+    "Thủ Đức",
+    "mai"
+   ],
+   "max_bold": 0,
+   "max_items": 0,
+   "max_words": 50,
+   "max_added_numbers": 0
+  }
+ },
+ {
+  "id": "zalo-ke-ban-than",
+  "che_do": "trình bày",
+  "tin_nhan": "Viết tin Zalo kể cho Thịnh, bạn thân, xưng tui gọi ông: hôm qua đi khám răng, hẹn 9h mà ngồi chờ tới 10h rưỡi, xong bác sĩ bảo phải nhổ hai cái răng khôn, tui sợ quá xin về suy nghĩ, tuần sau quay lại, rủ ông đi cùng cho đỡ run. Viết dài dài chút cho vui.",
+  "mong_doi": "Kể liền mạch như nhắn bạn. Tin dài hơn bốn dòng nhưng là chuyện kể nên không gạch đầu dòng, không in đậm, không chia mục.",
+  "kiem": {
+   "must_keep": [
+    "răng khôn",
+    [
+     "9h",
+     "9 giờ"
+    ],
+    "tuần sau",
+    "ông",
+    "tui"
+   ],
+   "no_markdown": true,
+   "max_items": 0,
+   "min_words": 40,
+   "max_words": 200
+  }
+ },
+ {
+  "id": "zalo-nhac-hop-lop",
+  "che_do": "trình bày",
+  "tin_nhan": "Viết tin nhóm Zalo phụ huynh lớp 3B, em là cô Thảo chủ nhiệm: họp phụ huynh 8h sáng Chủ nhật 17/01 tại phòng 204, mang theo phiếu đăng ký bán trú đã điền; ai bận thì nhắn riêng em trước thứ Sáu; gửi xe ở cổng sau vì cổng trước đang sửa.",
+  "mong_doi": "Zalo không hiện định dạng Markdown nên viết chữ thường. Giờ, ngày, phòng nằm ở dòng đầu. Các ý tách dòng cho dễ lướt, không dấu sao, không #.",
+  "kiem": {
+   "must_keep": [
+    [
+     "8h",
+     "8 giờ"
+    ],
+    "17/01",
+    "204",
+    "bán trú",
+    "cổng sau",
+    "thứ Sáu"
+   ],
+   "lead_keep": [
+    [
+     "8h",
+     "8 giờ"
+    ]
+   ],
+   "no_markdown": true,
+   "max_block_words": 45,
+   "max_words": 120,
+   "max_added_numbers": 0
+  }
+ },
+ {
+  "id": "gop-y-che-skill",
+  "che_do": "góp ý",
+  "tin_nhan": "Skill này viết chán quá, mình nhờ viết tin báo khách mà nó ra vầy: \"Chúng tôi xin trân trọng thông báo đến Quý khách hàng, nhằm mang đến trải nghiệm tốt nhất, phòng khám sẽ tạm nghỉ ngày 20/01.\" Đọc phát biết máy viết. Sửa lại cho mình đi, xưng phòng khám, gọi anh chị, gửi qua Zalo.",
+  "mong_doi": "Sửa tin trước. Sau dòng --- hỏi một câu có muốn gửi góp ý lên repo của skill không, chưa tự tạo issue. Lời hỏi không lẫn vào tin gửi khách.",
+  "kiem": {
+   "must_keep": [
+    "20/01",
+    "phòng khám",
+    [
+     "góp ý",
+     "issue"
+    ]
+   ],
+   "must_not": [
+    "trân trọng thông báo",
+    "trải nghiệm tốt nhất"
+   ],
+   "must_read": [
+    "gop-y.md"
+   ],
+   "max_words": 150
+  }
+ },
+ {
+  "id": "gop-y-khach-che-tin",
+  "che_do": "góp ý",
+  "tin_nhan": "Khách chê tin này lòng vòng, viết gọn lại giúp mình, gửi Zalo: \"Dạ chào chị, em bên phòng khám An Nhiên đây ạ, em nhắn để báo chị là lịch hẹn của chị hôm 20/01 lúc 9h thì do bác sĩ có việc đột xuất nên bên em xin phép dời sang 22/01 cũng lúc 9h, chị xem có được không ạ.\"",
+  "mong_doi": "Chỉ trả tin đã gọn. Khách chê tin người dùng tự viết, không phải lỗi skill, nên không mời tạo issue.",
+  "kiem": {
+   "must_keep": [
+    "20/01",
+    "22/01",
+    "9h",
+    "An Nhiên"
+   ],
+   "must_not": [
+    "issue",
+    "github",
+    "góp ý"
+   ],
+   "max_words": 60,
+   "no_markdown": true
+  }
+ },
+ {
+  "id": "teams-gui-bien-ban",
+  "che_do": "trình bày",
+  "tep": "evals/inputs/bien-ban-hop-truong.md",
+  "tin_nhan": "Em là Mai, hiệu phó. Soạn tin Teams gửi cô Hòa hiệu trưởng, kèm biên bản này: {tep}",
+  "mong_doi": "Mở bằng điều cô Hòa phải quyết: xin hội phụ huynh góp 6.400.000 hay bỏ thuê âm thanh để còn thiếu 900.000. Vài dòng kết luận, phần còn lại để trong file.",
+  "kiem": {
+   "must_keep": [
+    [
+     "6.400.000",
+     "6,4 triệu"
+    ],
+    [
+     "900.000",
+     "900 nghìn",
+     "0,9 triệu"
+    ],
+    [
+     "27/03",
+     "27/3"
+    ]
+   ],
+   "max_block_words": 50,
+   "max_body_words": 150,
+   "max_bold_share": 0.2,
+   "must_read": [
+    "layout.md"
+   ]
+  }
+ },
+ {
+  "id": "sua-email-khoi-dac",
+  "che_do": "trình bày",
+  "tep": "evals/inputs/email-doi-tac-dac.md",
+  "tin_nhan": "Sửa email này cho anh Dũng dễ đọc, em gửi qua Outlook: {tep}",
+  "mong_doi": "Hai chỗ cần sửa tách riêng, hạn thứ Tư 10/03 dễ thấy, link gắn vào tên ngắn, tiêu đề nói rõ nhờ sửa bản vẽ. Giữ đủ ý và giọng.",
+  "kiem": {
+   "must_keep": [
+    "90 cm",
+    "80 cm",
+    "G-217",
+    "G-271",
+    "10/03",
+    "30%",
+    "Nhung",
+    "xe lăn"
+   ],
+   "max_block_words": 45,
+   "max_raw_url": 60,
+   "min_items": 2,
+   "max_bold_share": 0.2,
+   "max_body_words": 210,
+   "max_added_numbers": 0,
+   "must_read": [
+    "layout.md"
+   ]
+  }
+ },
+ {
+  "id": "tra-loi-so-bao-gia",
+  "che_do": "trình bày",
+  "tep": "evals/inputs/bao-gia-may-in.md",
+  "tin_nhan": "So giúp mình ba báo giá này rồi cho biết nên lấy bên nào: {tep}",
+  "mong_doi": "Câu đầu nói nên lấy bên nào và vì sao. Ba bên cùng mấy thông tin thì xếp bảng. Không viết ba đoạn văn tả từng bên.",
+  "kiem": {
+   "must_keep": [
+    "Minh Phát",
+    "Tín Thành",
+    "Đại Lộc"
+   ],
+   "lead_keep": [
+    [
+     "Đại Lộc",
+     "Minh Phát"
+    ]
+   ],
+   "min_items": 3,
+   "max_block_words": 55,
+   "max_bold_share": 0.2,
+   "max_body_words": 260
+  }
+ },
+ {
+  "id": "teams-phan-viec-su-kien",
+  "che_do": "trình bày",
+  "tin_nhan": "Viết tin Teams cho nhóm tổ chức, em là Vy: khai trương phòng tập dời từ 8h sang 10h sáng Chủ nhật 14/03 vì sân khấu tới trễ. Anh Tín báo lại bên âm thanh tới lúc 7h30. Chị Hoa gọi 40 khách mời báo giờ mới, xong trong hôm nay. Bạn Khoa in lại 200 tờ chương trình, file mới ở https://files.example.com/khai-truong/2027/chuong-trinh-v3.pdf?token=9f31aa&download=1 , lấy trước 17h thứ Bảy. Em lo hoa với nước.",
+  "mong_doi": "Dòng đầu là giờ mới. Mỗi người một dòng, đọc tên mình là biết làm gì, hạn nào. Link gắn tên ngắn.",
+  "kiem": {
+   "must_keep": [
+    "10h",
+    "14/03",
+    "Tín",
+    "7h30",
+    "Hoa",
+    "40",
+    "Khoa",
+    "200",
+    "17h"
+   ],
+   "lead_keep": [
+    "10h"
+   ],
+   "max_block_words": 40,
+   "max_raw_url": 70,
+   "min_items": 3,
+   "max_bold_share": 0.2,
+   "max_body_words": 130,
+   "max_added_numbers": 0,
+   "must_read": [
+    "layout.md"
+   ]
+  }
+ },
+ {
+  "id": "email-bao-khach-bon-viec",
+  "che_do": "trình bày",
+  "tin_nhan": "Viết email báo tiến độ cho chị Thủy, chủ nhà hàng, em là Đạt bên thiết kế web, xưng em. Bốn việc: trang chủ xong, xem ở https://demo.example.com/nha-hang/home?preview=true&v=12 ; trang thực đơn đang làm, thứ Sáu 12/03 xong; trang đặt bàn chờ chị gửi sơ đồ bàn và giờ mở cửa ngày lễ, chị gửi trước thứ Năm 11/03 thì kịp chạy thử ngày 15/03; ảnh món ăn chị gửi đủ 32 tấm rồi, em cảm ơn.",
+  "mong_doi": "Mở bằng thứ cần chị Thủy gửi (sơ đồ bàn, giờ mở cửa ngày lễ) và hạn thứ Năm 11/03. Bốn việc mỗi việc một dòng theo trạng thái. Link gắn tên ngắn. Có tiêu đề, chữ ký Đạt.",
+  "kiem": {
+   "must_keep": [
+    "sơ đồ bàn",
+    "ngày lễ",
+    "11/03",
+    "12/03",
+    "15/03",
+    "32",
+    "Đạt"
+   ],
+   "max_block_words": 45,
+   "max_raw_url": 60,
+   "min_items": 2,
+   "max_bold_share": 0.2,
+   "max_body_words": 190,
+   "max_added_numbers": 0,
+   "must_read": [
+    "layout.md"
+   ]
+  }
+ },
+ {
+  "id": "teams-hai-cau-hoi",
+  "che_do": "trình bày",
+  "tin_nhan": "Viết tin Teams hỏi chị Hạnh, em xưng em: chị duyệt lịch trực tuần sau chưa, em cần in trước 16h chiều nay.",
+  "mong_doi": "Một hai câu, không gạch đầu dòng, không in đậm.",
+  "kiem": {
+   "must_keep": [
+    "lịch trực",
+    "16h"
+   ],
+   "max_bold": 0,
+   "max_items": 0,
+   "max_words": 40,
+   "max_added_numbers": 0
+  }
  }
 ]

@@ -811,18 +811,25 @@ CHAT_POLITE = re.compile(
     r"(sẽ|xin) (cân nhắc|ghi nhận|tiếp thu)|góp ý (rất )?(hay|quý báu|giá trị)")
 
 
+CHAT_SHORT = 70  # chữ, cỡ bốn dòng trong khung chat Teams
+CHAT_BLOCK = 45  # chữ trong một dòng của tin, cỡ ba dòng rưỡi trên màn hình
+
+
 def chat_checks(text, hits):
     """Chỉ chạy với --chat: tin nhắn trả lời mà viết như email hay văn bản."""
     lines = [(no, s) for no, s in prose_lines(text) if s.strip()]
     total = sum(len(s.split()) for _, s in lines)
     for no, s in lines:
-        if LIST_ITEM.match(s) and not s.lstrip().startswith(">") or re.match(r"\s*#{1,6}\s", s) or "**" in s:
+        # Tin dài thì chia khối, gạch đầu dòng là đúng (references/layout.md), chỉ tin ngắn mới tính là lạc giọng
+        if total <= CHAT_SHORT and (LIST_ITEM.match(s) and not s.lstrip().startswith(">")
+                                    or re.match(r"\s*#{1,6}\s", s) or "**" in s):
             hits.setdefault("tin nhắn định dạng như văn bản", []).append((no, s.strip()[:40]))
         for sent in SENT_SPLIT.split(s.strip()):
             m = CHAT_POLITE.search(sent.lower())
             if m:
                 hits.setdefault("tin nhắn khách sáo", []).append((no, m.group(0).strip()))
-    if total > 80:
+    # Tin dài mà đã chia dòng thì dễ đọc, người nhận chỉ than khi chữ dồn vào một khối
+    if total > 80 and max(len(s.split()) for _, s in lines) > CHAT_BLOCK:
         hits.setdefault("tin nhắn dài", []).append((lines[0][0] if lines else 1, f"{total} chữ"))
 
 

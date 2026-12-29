@@ -1,6 +1,6 @@
 # Viết như người · Vietnamese Humanizer
 
-Human voice for Vietnamese (chống giọng văn AI): let AI draft it and still sound like you. Ships the Vietnamese Humanizer Benchmark, now 144 cases. See [earlier results for Opus, Sonnet and Haiku 5.5](#vietnamese-humanizer-benchmark).
+Human voice for Vietnamese (chống giọng văn AI): let AI draft it and still sound like you. Ships the Vietnamese Humanizer Benchmark, now 164 cases. See [earlier results for Opus, Sonnet and Haiku 5.5](#vietnamese-humanizer-benchmark).
 
 [![test](https://github.com/anhnx000/viet-nhu-nguoi/actions/workflows/test.yml/badge.svg)](https://github.com/anhnx000/viet-nhu-nguoi/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -101,11 +101,14 @@ For the same paragraph, ask “sửa để mình gửi” for a send-ready edit 
 | "Làm slide báo cáo tiến độ dự án tuần này để sếp duyệt" (*make this week's progress deck for my boss to approve*) | Asks who is watching, what they must decide, and whether it is presented live or sent to read, then builds the deck |
 | "Sửa file bao-cao-q3.pptx cho bớt giọng AI" (*make this deck sound less like AI*) | Reads the text and speaker notes on every slide, fixes titles, bullets and notes |
 | "Viết email xin sếp lùi deadline 3 ngày, xưng em" (*email my boss for a three-day extension*) | Writes a short email, request first, with "em"/"anh" kept consistent throughout |
+| "Viết tin Teams báo sếp tình trạng 6 ticket" (*Teams update to my boss on six tickets*) plus links | Puts what the boss must do on the first line, one ticket per line, short link names, a few words in bold |
 | "Viết bài Facebook kể về dự án của mình, khoảng 300 chữ" (*a 300-word Facebook post about my project*) | Asks for one or two things that really happened, then tells one story, with no section headings |
 | "Soi giúp đoạn này chỗ nào giọng AI" (*where does this sound like AI?*) | Lists each spot with the reason and a suggested fix, and rewrites nothing |
 | "Rep giúp mình tin anh Khải trong nhóm này" (*reply to Khải in this group for me*) plus the chat log | Replies in the voice you use with Khải, even if you joke around with others in the same group |
 
 For closer results, say who will read it and who you are to them: "to my department head, I'm em" produces a different email from "to a customer, we are chúng tôi". Paste a passage you wrote yourself and the skill picks up your sentence rhythm and favourite words. Give it the real numbers, names and dates, and it asks about whatever is missing. When a phrase feels off, say "mình không nói thế" (*I don't talk like that*) and it adjusts for the rest of the conversation.
+
+When a message has links, a table or bold text, reply "chép" (*copy*). The skill puts it on the clipboard as rich text, ready to paste into Teams, Outlook or Word. Pasting the raw Markdown into Teams leaves the `**` marks and breaks named links.
 
 To reuse a voice across sessions, ask the assistant to save a Markdown note with the audience and an approved example. Give it the note and the new facts when you draft the next issue. To stop repeating how you address people, ask it to "lưu quy tắc xưng hô vào memory của project" (*save the address rules to project memory*): it writes a table to the assistant's memory, `CLAUDE.md` or `AGENTS.md`, one row per person with their role (senior, peer, junior, customer), the pronoun pair and whether to abbreviate.
 
@@ -184,7 +187,7 @@ Flags are grouped, each with its line number and the matched phrase. The score m
 
 The repo ships a benchmark for AI assistants writing Vietnamese. It checks two things: whether the output reads like a Vietnamese person wrote it, and whether the requester's names, numbers, dates and negations survive. It is rerun whenever the skill changes, and it also runs with the skill off, to show what the model does on its own.
 
-- 144 common cases: 38 edits, 57 new drafts, 29 chat and comment replies in the sender's voice, 13 reviews, one question about accusing an author of using AI, plus three summaries, a slide deck, a plain question and one case that must come back word for word.
+- 164 common cases: 38 edits, 57 new drafts, 29 chat and comment replies in the sender's voice, 18 on the layout of work messages, emails and reports, 13 reviews, two on users complaining about the skill, one question about accusing an author of using AI, plus three summaries, a slide deck, a plain question and one case that must come back word for word.
 - 14 held-out cases that are never used to tune the skill, to catch overfitting to the main set.
 - 73 prompts that test whether the skill loads on its own when it should, including code, factual and math questions where it must stay out.
 - Input files written for the benchmark, with made-up names and numbers. Every case has a reference answer, and that answer must pass all of the case's checks.
@@ -216,7 +219,7 @@ Loading: Claude loaded the skill in 68/68 runs where it should and in none of 63
 To rerun it (needs Claude Code or the Codex CLI):
 
 ```bash
-python3 -I evals/run.py evals/results/try --runs 3              # 124 cases, 3 runs each
+python3 -I evals/run.py evals/results/try --runs 3              # 164 cases, 3 runs each
 python3 -I evals/run.py evals/results/try-base --khong-skill    # same cases, skill off
 python3 -I evals/check.py evals/results/try                     # grade
 ```
@@ -338,6 +341,8 @@ skills/viet-nhu-nguoi/
 ├── references/
 │   ├── draft.md, edit*.md, review.md       draft, revise or review
 │   ├── patterns.md                        look up numbered examples
+│   ├── layout.md                          layout for Teams messages, email, Word reports
+│   ├── gop-y.md                           sending feedback when a result falls short
 │   ├── kiem.md                            pick the right “kiểm” compound
 │   ├── voice.md, spoken.md                voice samples, dialogue and transcripts
 │   ├── vietnamese.md, long-form.md        translated prose and long pieces
@@ -348,6 +353,7 @@ skills/viet-nhu-nguoi/
 ├── scripts/scan.py          scanner with a 0-100 score
 ├── scripts/check_facts.py   compares numbers, dates, links, code between two versions
 ├── scripts/slides.py        reads slide text and notes from .pptx
+├── scripts/copy_rich.py     copies a message to the clipboard as rich text
 ├── LICENSE                  MIT license with a link to the original, copied from the repo root
 └── LICENSE-humanizer        MIT license of blader/humanizer
 assets/                      banner, link preview image (social.png), example images, a terminal shot of the scanner, the script that redraws them (make_images.py)
