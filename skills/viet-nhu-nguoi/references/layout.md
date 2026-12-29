@@ -47,6 +47,6 @@ Gắn link vào tên ngắn cho biết bấm vào thấy gì: `[MR 214](…)`, `
 | PR, GitLab, GitHub | Markdown, dán thẳng |
 | Zalo, Facebook, SMS | Chữ thường, mỗi ý một dòng, cách nhau dòng trống |
 
-Dán thẳng Markdown vào Teams thì dấu ** nằm nguyên và link có tên bị hỏng. Khi người dùng nhờ chép, ghi bản gửi ra file tạm rồi chạy `python3 -I scripts/copy_rich.py <file>`. Chưa nhờ thì để yên clipboard của họ: sau bản có link, bảng hay chữ đậm, để một dòng `---` và một câu mời nhắn “chép”, mỗi phiên một lần. Người dùng xin chỉ bản cuối thì bỏ câu này. Công cụ gửi tin nhận HTML thì lấy bằng `--html`.
+Dán thẳng Markdown vào Teams thì dấu ** nằm nguyên và link có tên bị hỏng. Khi người dùng nhờ chép, ghi bản gửi ra file tạm rồi chạy `python3 -I scripts/copy_rich.py <file>`. Chưa nhờ thì để yên clipboard của họ: sau bản có link, bảng hay chữ đậm, để một dòng `---` và một câu mời nhắn “chép”. Câu này chỉ đi với bản đầu tiên trong phiên: lượt trước đã có rồi, hoặc người dùng đang nhờ sửa lại bản đó, thì trả riêng bản gửi. Xin chỉ bản cuối cũng vậy. Công cụ gửi tin nhận HTML thì lấy bằng `--html`.
 
 Trước khi trả, lướt riêng dòng đầu, chữ đậm và chữ đầu mỗi dòng. Chừng đó phải đủ biết ai làm gì, trước khi nào.

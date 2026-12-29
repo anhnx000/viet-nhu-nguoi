@@ -221,7 +221,14 @@ class DetectsAiTells(unittest.TestCase):
         self.assertIn("đối lập giả", groups("Ứng dụng không chỉ nhanh mà còn tiết kiệm pin."))
 
     def test_em_dash(self):
-        self.assertIn("gạch ngang dài", groups("Kết quả — như dự đoán — rất tốt."))
+        for text in ("Kết quả — như dự đoán — rất tốt.", "Tặng 60 ký – 20% sản lượng – cho bếp ăn.",
+                     "Năm 2024 – năm khó nhất – tụi mình vẫn mở."):
+            self.assertIn("gạch ngang dài", groups(text), text)
+
+    def test_number_range_keeps_its_dash(self):
+        for text in ("Giữ ở 20–25 °C, giai đoạn 2020–2024, tr. 12–18.", "Hội đồng thông qua 7–2.",
+                     "Mở cửa 8h–11h30, 13:00–17:00.", "Nghỉ 15/3 – 20/3, làm lại 8h30 – 11h."):
+            self.assertNotIn("gạch ngang dài", groups(text), text)
 
     def test_example_before(self):
         text = (ROOT / "examples/truoc.md").read_text(encoding="utf-8")

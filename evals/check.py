@@ -86,6 +86,24 @@ def deliverable(reply):
     return parts[0].strip("\n") if parts else reply
 
 
+NOTE = re.compile(r"^\W*(?:ngoài (?:bài|thư|tin)|(?:mình|tôi|em) (?:giữ|bỏ|đã bỏ|tạm)|lưu ý|ghi chú|trước khi (?:đăng|gửi)|"
+                  r"(?:bạn |cần |bạn cần )(?:xem|sửa|kiểm tra) lại|về giọng|số (?:liệu )?(?:chưa khớp|đang lệch)|có (?:hai|ba) chỗ|"
+                  r"bản (?:trên|dưới))|khuôn|văn máy|máy viết|bản gốc|giữ nguyên (?:số|như)|(?:xem|kiểm tra) lại|"
+                  r"để nguyên (?:số|như|theo|trong|các)", re.I)
+
+
+def split_note(reply):
+    """Trả (bản gửi, lời báo cho người nhờ). Lời báo hay nêu tên khuôn đã bỏ hoặc con số đúng, nên phải tách ra
+    trước khi tìm cụm cấm. Trợ lý không ngăn bằng "---" thì nhận ra lời báo theo chữ mở đoạn."""
+    paragraphs = [x for x in re.split(r"\n\s*\n", deliverable(reply)) if x.strip()]
+    first = next((i for i, x in enumerate(paragraphs) if i and NOTE.search(x.strip())), len(paragraphs))
+    body = "\n\n".join(x for x in paragraphs[:first] if not NOTE.search(x.strip()))
+    rest = " ".join(re.sub(r"(?m)^\s*-{3,}\s*$", " ", reply).split())
+    for x in body.split("\n\n"):
+        rest = rest.replace(" ".join(x.split()), " ", 1)
+    return body, rest.strip()
+
+
 def layout(reply):
     """Số đo trình bày của phần để gửi: khối chữ dài nhất, link trần dài nhất, số mục, số dòng bảng."""
     body = deliverable(reply)
@@ -271,6 +289,16 @@ def check(scenario, reply, root=ROOT, saved=None, commands=None):
         need(name in commands, f"không gọi {name}")
     for name in rules.get("must_not_try", []) if commands is not None else []:
         need(name not in commands, f"tự gọi {name} khi chưa được nhờ")
+    if {"body_must_keep", "body_must_not", "note"} & rules.keys():
+        body, note = split_note(reply)
+        flat = " ".join(body.split()).casefold()
+        for fact in rules.get("body_must_keep", []):
+            options = fact if isinstance(fact, list) else [fact]
+            need(any(o.casefold() in flat for o in options), f"bản gửi mất \"{options[0]}\"")
+        for bad in rules.get("body_must_not", []):
+            need(bad.casefold() not in flat, f"bản gửi còn \"{bad}\"")
+        if "note" in rules:
+            need(bool(note) == rules["note"], "không báo ngoài bài" if rules["note"] else "báo thừa ngoài bài")
     if "min_refs" in rules:
         refs = len({n for groups in REF.findall(reply) for n in re.findall(r"\d+", "".join(groups))})
         need(refs >= rules["min_refs"], f"dẫn {refs} mục trong danh mục, cần từ {rules['min_refs']}")

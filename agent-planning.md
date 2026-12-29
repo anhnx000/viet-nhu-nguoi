@@ -13,44 +13,21 @@ Repo: [github.com/anhnx000/viet-nhu-nguoi](https://github.com/anhnx000/viet-nhu-
 
 ## Tiếp tục từ đây
 
-Cập nhật 30/12/2026, lúc mở pull request cho bản 2.35.0. Xong ý nào thì xóa khỏi file này và ghi vào `CHANGELOG.md`. Chốt thêm điều gì thì ghi vào mục “Đã chốt”.
+Cập nhật 30/12/2026, lúc mở pull request cho bản 2.36.0. Xong ý nào thì xóa khỏi file này và ghi vào `CHANGELOG.md`. Chốt thêm điều gì thì ghi vào mục “Đã chốt”.
 
 ### Đang dở
 
-1. **Bớt nhắc “chép” lặp lại.** Đã nhắc ở lượt trước mà lượt sau vẫn nhắc tiếp, dù `layout.md` dặn mỗi phiên một lần. Đề `luot-hai-da-moi-chep`: Opus qua 1/3, Sonnet 0/3. Đã thêm đề khác lời `luot-hai-da-moi-chep-email`, bản 2.35.0 trượt lượt Opus duy nhất chạy được, còn lại hết hạn mức. Chạy nốt rồi mới sửa câu ở `layout.md` dòng “mỗi phiên một lần”.
-2. **Đưa ba điều học từ [blader/humanizer](https://github.com/blader/humanizer) vào bản 2.36.0.** Đã so tới commit `897c4c2`, câu chữ và số đo ở mục dưới.
-3. **Báo cáo Word.** Chưa bắt đầu.
-
-### Ba điều từ humanizer, chờ đưa vào 2.36.0
-
-Đo bằng Opus trên bản chụp skill lúc đang làm 2.35.0. Đã đối chiếu ba pull request gốc, khớp. Người nhận việc cần chạy lại đề trên bản mới nhất, chạy đủ bộ và đề để riêng, thử thêm Sonnet.
-
-| Điều | Trước | Sau | Nguồn |
-| --- | --- | --- | --- |
-| Mẫu giọng tự nó đầy khuôn máy | 0/24 lượt | 18/18 | [#286](https://github.com/blader/humanizer/pull/286) |
-| Số, ngày trong nguồn không khớp nhau | 5/18 lượt | 18/18 | [#409](https://github.com/blader/humanizer/pull/409) |
-| Gạch ngang trong khoảng số bị `scan.py` báo nhầm | 5/5 câu | 0/5 | [#378](https://github.com/blader/humanizer/pull/378) |
-
-- `SKILL.md`, câu cuối đoạn đầu, nối vào sau “kể cả gạch ngang dài”:
-  > nhưng khuôn máy hay viết trong mẫu thì bỏ và báo một câu ngoài bài.
-- `SKILL.md`, đoạn đầu, sau “mức chắc chắn”:
-  > Số, ngày trong nguồn không khớp nhau thì để nguyên trong bài và báo một câu ngoài bài.
-- `references/voice.md`, trước đoạn “Khi viết nhiều bài…”. Phải sửa cả file này lẫn `SKILL.md`: chỉ sửa một mình nó thì lượt nào trợ lý không mở file vẫn trượt.
-  > Mẫu có khuôn máy hay viết (“không đơn thuần là… mà là”, chuỗi “mỗi… đều là”, “hành trình”, câu chốt “đó mới là điều…”) thì chỉ lấy xưng hô, độ dài câu, dấu câu và độ thân của mẫu. Đừng viết lại khuôn đó với chữ khác. Kể nội dung bằng lời thường, rồi báo một câu ngoài bài là đã bỏ khuôn nào. Mẫu không có khuôn thì theo hết, không cần báo.
-- `references/patterns.md` mục 9, thay câu dặn đổi khoảng số sang gạch nối. `edit.md` vốn đã dặn giữ, nên hai file đang trái nhau. Sửa `scan.py` theo, kèm test hai chiều.
-  > Khoảng số (2020–2024, 20–25 °C, tr. 12–18) và tỷ số để nguyên dấu người viết dùng.
-- `AGENTS.md`, thêm vào dòng “Quy tắc mới”:
-  > Đề trượt thì viết thêm một đề cùng lỗi khác lời, cũng trượt mới thêm quy tắc.
-
-Còn vướng: lời báo về mẫu giọng dài 34 đến 92 chữ, dù câu chữ đã ghi “một câu”.
-
-Bộ 51 đề đi kèm cần ba khoá chấm `body_must_not`, `body_must_keep`, `note` mà `check.py` chưa có. Khi thêm thì dùng lại hàm `deliverable()`. Bốn đề ghi “đề riêng” đưa vào `held-out.json`.
+1. **Báo cáo Word.** Chưa bắt đầu, chi tiết ở mục dưới.
+2. **Sonnet bỏ sót lời báo số lệch**, `so-lech-phan-tram` qua 1/3 lượt.
+3. **Sonnet còn giữ khuôn của mẫu giọng**, `mau-giong-phong-gym` qua 0/3. Đây là đề để riêng, nên viết đề mới cùng lỗi để chỉnh, đừng chỉnh theo nó.
+4. **Câu vọng cuối đoạn** (“Xưa nay vẫn vậy”), `cau-vong` qua 1/4 trên Opus. Viết thêm một đề khác lời trước khi thêm quy tắc.
+5. **Lời báo ngoài bài còn dài**, có lúc dài hơn cả bài gửi, dù đã dặn một câu.
 
 ### Việc cho các bản sau
 
 #### Trình bày tin nhắn, email, báo cáo
 
-- Rút gọn trên Sonnet: `tra-loi-so-bao-gia` qua 1/3, hai lượt trượt dài 262 và 297 chữ, quá mức 260.
+- Rút gọn trả lời so báo giá, `tra-loi-so-bao-gia` hay quá mức 260 chữ, nhất là trên Sonnet.
 - Mục 59 chữ trong `teams-gui-bao-cao-dai`, quá mức 45.
 - Dán thử HTML của `copy_rich.py` vào Outlook, Word, Google Docs, Gmail và Teams trên điện thoại. Teams bản web đã thử bằng thao tác dán giả lập: chữ đậm, danh sách lồng nhau, bảng, link đều đúng, cột số mất căn phải.
 - Chạy `copy_rich.py` thật trên macOS, Windows, WSL và Wayland. Test hiện chỉ kiểm tra lệnh sinh ra.
@@ -93,7 +70,7 @@ Muốn đổi điều nào ở đây thì cần số đo mới hoặc lời củ
 - Gạch nối tính từ ghép, vì chỉ có trong tiếng Anh.
 - Dấu hiệu cốt truyện, chế độ sửa nhẹ, đo nhịp câu, “this” trỏ mơ hồ, chú thích tiếng Anh thừa, vì skill đã có.
 - Soát giọng nhiều file cùng lúc, vì ngoài phạm vi. Bỏ test viết bằng Python, vì repo cần các test đó.
-- 33 điều khác bản hiện tại đã tự làm được. Chỉ giữ đề làm chốt chặn, không thêm chữ vào skill.
+- Đã lấy ba điều ở bản 2.36.0, so tới commit `897c4c2`. Hơn 30 điều khác skill đã tự làm được, chỉ giữ đề làm chốt chặn.
 
 #### Cách làm việc
 
@@ -107,7 +84,5 @@ Muốn đổi điều nào ở đây thì cần số đo mới hoặc lời củ
 Nằm ở `~/.local/share/viet-nhu-nguoi/`, không đưa vào repo. Máy khác không có thì làm theo câu chữ ở trên.
 
 - `humanizer/de-xuat.md`: bản đề xuất đầy đủ, có nguồn từng điều.
-- `humanizer/ap-dung.py <thư mục repo>`: áp ba điều ở trên. Chạy thử trên bản sao trước.
-- `humanizer/de-cho-repo.json`, `dap-an/`, `them-vao-check.py`: 51 đề, đáp án mẫu, hàm chấm mẫu.
 - `leak.sh`: soi thông tin riêng trong phần thêm mới so với `main`, chạy trước mỗi commit.
 - `nguoi-vi.json`, `tools/haiphia.py`: 469 bài người viết và script đo hai phía.

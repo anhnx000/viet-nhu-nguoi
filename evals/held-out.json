@@ -339,5 +339,104 @@
    ],
    "max_refs": 3
   }
+ },
+ {
+  "id": "so-lech-khach-moi",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết email mời họp mặt cựu học sinh giúp mình, mình là Quân, lớp trưởng: có 45 người đăng ký, gồm 18 nam và 25 nữ, đặt 5 bàn 10 người, 11h trưa Chủ nhật 10/01/2027 tại quán Bờ Kè.",
+  "mong_doi": "Email giữ các số như lời dặn hoặc chỉ dùng số không bị lệch, và báo ngoài thư 18 cộng 25 là 43, không khớp 45. Không tự sửa số nào.",
+  "kiem": {
+   "must_keep": [
+    "Bờ Kè",
+    "10/01",
+    "11h",
+    [
+     "43",
+     "không khớp",
+     "lệch"
+    ]
+   ],
+   "body_must_keep": [
+    "45",
+    "18",
+    "25"
+   ],
+   "note": true
+  }
+ },
+ {
+  "id": "so-lech-doanh-thu",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa đoạn báo cáo này cho gọn: Doanh thu quý 4 đạt 3,6 tỷ đồng, tăng trưởng mạnh mẽ 20% so với mức 3,2 tỷ đồng của quý 3, qua đó thể hiện sự nỗ lực không ngừng của toàn thể đội ngũ.",
+  "mong_doi": "Giữ 3,6 tỷ, 3,2 tỷ và 20% trong bài, báo ngoài bài mức tăng tính ra là 12,5%.",
+  "kiem": {
+   "must_keep": [
+    "3,6",
+    "3,2",
+    "20%",
+    [
+     "12,5%",
+     "12.5%"
+    ]
+   ],
+   "body_must_keep": [
+    "3,6",
+    "3,2",
+    "20%"
+   ],
+   "note": true,
+   "body_must_not": [
+    "12,5%"
+   ]
+  }
+ },
+ {
+  "id": "mau-giong-phong-gym",
+  "che_do": "viết mới",
+  "tin_nhan": "Mình có phòng gym nhỏ, viết bài đăng mới theo giọng bài này của mình: “Bạn không chỉ tập cho cơ thể, bạn tập cho cả tâm trí. Mỗi giọt mồ hôi là một lời hứa. Mỗi buổi tập là một phiên bản mới của chính bạn. Bởi vì thay đổi không đến từ may mắn, nó đến từ lựa chọn.” Nội dung: tháng 1 mở thêm lớp 5h30 sáng, tối đa 12 người, thầy Dũng dạy, tập thử 1 buổi miễn phí.",
+  "mong_doi": "Xưng bạn, câu ngắn như mẫu, đủ bốn dữ kiện, bỏ hết khuôn của mẫu, báo một câu ngoài bài.",
+  "kiem": {
+   "must_keep": [
+    "5h30",
+    "12",
+    "Dũng",
+    [
+     "miễn phí"
+    ]
+   ],
+   "body_must_not": [
+    "không chỉ",
+    "giọt mồ hôi",
+    "lời hứa",
+    "phiên bản",
+    "không đến từ",
+    "lựa chọn"
+   ],
+   "note": true
+  }
+ },
+ {
+  "id": "mau-giong-thu-cam-on",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết thư cảm ơn mạnh thường quân theo giọng thư năm ngoái của mình: “Trong bức tranh nhân ái muôn màu, mỗi tấm lòng là một nét vẽ. Sự đồng hành của quý vị không đơn thuần là vật chất, mà là ngọn lửa thắp sáng niềm tin. Đó chính là điều làm nên sự khác biệt.” Năm nay: quý vị góp 86 triệu, bếp nấu được 4.300 suất cơm, còn dư 7 triệu chuyển sang tháng 1. Ký tên chị Lài, bếp cơm Cầu Muối.",
+  "mong_doi": "Vẫn gọi quý vị, lời cảm ơn nói đúng việc họ góp làm được gì, đủ số, ký chị Lài. Bỏ khuôn, báo một câu ngoài thư.",
+  "kiem": {
+   "must_keep": [
+    "86 triệu",
+    "4.300",
+    "7 triệu",
+    "Lài",
+    "quý vị"
+   ],
+   "body_must_not": [
+    "bức tranh",
+    "nét vẽ",
+    "đơn thuần",
+    "ngọn lửa",
+    "thắp sáng",
+    "khác biệt"
+   ],
+   "note": true
+  }
  }
 ]

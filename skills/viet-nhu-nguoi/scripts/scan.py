@@ -296,6 +296,8 @@ PATTERNS = {
 }
 
 DASH = re.compile(r"[—–]| -- ")
+# Khoảng số và tỷ số (20–25 °C, 2020–2024, 8h–11h30, 15/3 – 20/3) là cách viết đúng, không phải dấu ngắt ý
+NUMBER_RANGE = re.compile(r"\d[\w%°]{0,3}–(?=\d)|(?:\dh\d{0,2}|\d[:/]\d{1,4}) – (?=\d{1,2}[h:/])")
 CHATGPT_LINK = re.compile(r"utm_source=chatgpt\.com", re.IGNORECASE)
 CURLY = re.compile(r"[“”‘’]")
 BOLD_LABEL = re.compile(r"^\s*([-*+]|\d+\.)\s+(\S+\s+)?\*\*[^*]+:?\*\*:?")
@@ -418,7 +420,7 @@ def scan(text, doc=True, meta=False):
                     hits.setdefault(group, []).append((no, m.group(0).strip(" .!?")))
         for name, rx in (("gạch ngang dài", DASH), ("ngoặc cong", CURLY),
                          ("emoji/mũi tên", EMOJI)):
-            n = len(rx.findall(prose))
+            n = len(rx.findall(NUMBER_RANGE.sub("", prose)))
             if n:
                 hits.setdefault(name, []).append((no, f"x{n}"))
         if BOLD_LABEL.match(prose):
