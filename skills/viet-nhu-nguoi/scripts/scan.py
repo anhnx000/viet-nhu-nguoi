@@ -509,6 +509,13 @@ def prose_lines(text):
 PLAIN_LABEL = re.compile(r"^\s*(?:[-*+•]|\d+[.)]|[\U0001F300-\U0001FAFF\u2600-\u27BF])\s*"
                          r"([^\W\d_][^:\n*]{0,40}): (?!https?:)(\S+(?:\s+\S+){5,})")
 BARE_LABEL = re.compile(r"^\s*([^\W\d_][^:\n*?!.,]{2,32}): (?!https?:)(\S.*)$")
+# Chia việc theo người, theo nơi, theo trạng thái ("Anh Tín: ...", "Biên Hòa: ...", "Đang làm: ...") là cách viết
+# thường ngày, khác với nhãn chủ đề kiểu "Rủi ro bảo mật: ..."
+PERSON = re.compile(r"(?:(?:bạn|anh|chị|em|cô|chú|bác|thầy|kho|nhóm|phòng|bên|chi nhánh)\s+)?[^\W\d_a-zà-ỹ][^\W\d_]*"
+                    r"(?:\s+[^\W\d_a-zà-ỹ][^\W\d_]*){0,3}(?:\s*\([^)]*\))?$")
+TITLED = re.compile(r"(?:bạn|anh|chị|em|cô|chú|bác|thầy|kho|nhóm|phòng|bên|chi nhánh)\s", re.IGNORECASE)
+STATUS = re.compile(r"(?:đã\s+)?(?:xong|hoàn thành|đang (?:làm|chạy|chờ|kẹt|vướng|sửa)|chờ|chưa (?:làm|xong)|(?:bị )?kẹt|"
+                    r"vướng|trễ hạn|cần (?:anh|chị|em|bạn)\b.*)(?:\s*\([^)]*\))?$", re.IGNORECASE)
 VI_VOWEL = re.compile(r"[AEIOUYÀ-ỹ]")
 
 
@@ -519,6 +526,15 @@ def scare_quotes(line):
     """Từ lóng, từ ví von bọc ngoặc kép cho an toàn ("ăn tiền", "tay ngang"): viết thường, một đến ba chữ."""
     return [m.group(1) for m in SCARE_QUOTE.finditer(line)
             if m.group(1).islower() and 2 <= len(m.group(1).split()) <= 3 and VI_LETTER.search(m.group(1))]
+
+
+def names_or_status(label):
+    """Nhãn là người, nơi, trạng thái việc. Một chữ viết hoa đứng một mình ("Nhanh", "Code") thì chưa đủ để coi là tên."""
+    label = label.strip()
+    if STATUS.match(label):
+        return True
+    person = PERSON.match(label[:1].lower() + label[1:] if TITLED.match(label) else label)
+    return bool(person and len(label.split()) >= 2)
 
 
 def bare_labels(text):
@@ -597,7 +613,7 @@ def document_checks(text, hits):
     loud = [(no, t) for no, line in prose_lines(text) for t in shouted(line)]
     if len(loud) >= 3:
         hits.setdefault("viết hoa để nhấn", []).append((loud[0][0], f"{len(loud)} chữ: " + ", ".join(t for _, t in loud[:5])))
-    plain = [no for no, line in prose_lines(text) if PLAIN_LABEL.match(line)]
+    plain = [no for no, line in prose_lines(text) for m in [PLAIN_LABEL.match(line)] if m and not names_or_status(m.group(1))]
     plain = plain if len(plain) >= 3 else bare_labels(text)
     scare = [(no, q) for no, line in prose_lines(text) for q in scare_quotes(line)]
     if len(scare) >= 5 and len(scare) * 200 >= len(text.split()):

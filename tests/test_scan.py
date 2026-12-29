@@ -376,6 +376,21 @@ class TinGiatGan(unittest.TestCase):
                 "Trâm: anh Vĩnh ơi em chưa có quyền vào Firebase ạ anh ơi")
         self.assertNotIn("gạch đầu dòng có nhãn", groups(chat))
 
+    def test_people_places_and_status_are_not_topic_labels(self):
+        work = ("- Anh Tín: báo lại bên âm thanh tới lúc 7h30 sáng Chủ nhật\n"
+                "- Chị Hoa (lễ tân): gọi 40 khách mời báo giờ mới, xong trong hôm nay\n"
+                "- Nguyễn Thành Long: cập nhật trang chi tiết sản phẩm và giỏ hàng\n"
+                "- Biên Hòa: lệch 358 mã do đọc nhầm thùng thành cái, đang sửa\n"
+                "- Đang làm: trang thực đơn, thứ Sáu tuần này em gửi chị xem\n"
+                "- Chưa làm: trang đặt bàn, em chờ chị gửi sơ đồ bàn")
+        self.assertNotIn("gạch đầu dòng có nhãn", groups(work))
+        topics = ("- Hiệu năng: trang tải nhanh hơn hẳn nhờ thuật toán mới tối ưu\n"
+                  "- Bảo mật: dữ liệu được mã hóa đầu cuối trên mọi thiết bị đang dùng\n"
+                  "- Trải nghiệm người dùng: giao diện mới gọn gàng, dễ nhìn hơn trước nhiều")
+        self.assertIn("gạch đầu dòng có nhãn", groups(topics))
+        # xen một dòng tên người vào danh sách nhãn chủ đề thì vẫn báo
+        self.assertIn("gạch đầu dòng có nhãn", groups(topics + "\n- Anh Tín: lo phần âm thanh với loa đài cho buổi hôm đó"))
+
     def test_closing_label_with_emoji(self):
         text = "Mở bài kể chuyện.\n\n🎯 TỔNG KẾT\n\nCông cụ còn lỗi vặt nhưng đáng thử."
         self.assertIn("mục kết dán nhãn", groups(text))

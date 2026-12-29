@@ -71,10 +71,24 @@ def contains(text, term):
     return term in text
 
 
+def deliverable(reply):
+    """Phần để gửi đi, bỏ lời dẫn và ghi chú cho người nhờ. Trợ lý ngăn các phần bằng dòng "---".
+
+    Bản gửi là phần đầu. Lời dẫn đứng trước nó thì kết bằng dấu hai chấm ("Anh/chị chép tin dưới đây:"),
+    còn phần chỉ có tiêu đề là đầu của một báo cáo có kẻ ngang.
+    """
+    parts = [x for x in re.split(r"\n\s*-{3,}\s*(?:\n|$)", "\n" + reply) if x.strip()]
+    while len(parts) > 1:
+        lines = [x.strip() for x in parts[0].splitlines() if x.strip()]
+        if not (lines[-1].endswith(":") or all(x.startswith("#") for x in lines)):
+            break
+        parts.pop(0)
+    return parts[0].strip("\n") if parts else reply
+
+
 def layout(reply):
-    """Số đo trình bày của phần để gửi: khối chữ dài nhất, link trần dài nhất, số mục, số dòng bảng.
-    Dòng "---" ngăn bản gửi với lời dẫn và ghi chú, nên phần dài nhất là bản gửi."""
-    body = max(re.split(r"\n\s*-{3,}\s*\n", reply), key=lambda part: len(part.split()))
+    """Số đo trình bày của phần để gửi: khối chữ dài nhất, link trần dài nhất, số mục, số dòng bảng."""
+    body = deliverable(reply)
     raw = max((len(u) for u in RAW_URL.findall(NAMED_LINK.sub(r"\1", body))), default=0)
     lines, code = [], False
     for line in body.splitlines():
@@ -167,10 +181,16 @@ def check_trace(rules, trace):
     return errors
 
 
-def check(scenario, reply, root=ROOT, saved=None):
+def tried(trace):
+    """Mọi lệnh Bash trợ lý đã gọi, kể cả lệnh bị chặn: run.py cố ý chặn copy_rich.py để không ghi đè clipboard."""
+    return "\n".join(str(data.get("command", "")) for tool, data, _ in trace if tool == "Bash" and isinstance(data, dict))
+
+
+def check(scenario, reply, root=ROOT, saved=None, commands=None):
     """Trả về danh sách lỗi phần nội dung (rỗng nghĩa là qua phần tự động).
 
-    saved là chữ trợ lý đã ghi ra file (xem written); None thì bỏ qua write_keep.
+    saved là chữ trợ lý đã ghi ra file (xem written), commands là các lệnh đã gọi (xem tried);
+    None thì bỏ qua write_keep, write_not, must_try.
     """
     rules, errors = scenario.get("kiem", {}), []
     words = len(reply.split())
@@ -231,7 +251,7 @@ def check(scenario, reply, root=ROOT, saved=None):
         flat = " ".join(reply.split()).casefold()
         need(any(" ".join(o.split()).casefold() in flat for o in options), f"mất dữ kiện \"{options[0]}\"")
     # Việc người nhận cần làm phải nằm ở đầu tin: tìm trong LEAD_WORDS chữ đầu tiên.
-    lead = " ".join(reply.split()[:LEAD_WORDS]).casefold()
+    lead = " ".join(deliverable(reply).split()[:LEAD_WORDS]).casefold()
     for fact in rules.get("lead_keep", []):
         options = fact if isinstance(fact, list) else [fact]
         need(any(o.casefold() in lead for o in options), f"\"{options[0]}\" không nằm trong {LEAD_WORDS} chữ đầu")
@@ -245,6 +265,12 @@ def check(scenario, reply, root=ROOT, saved=None):
     for fact in rules.get("write_keep", []) if saved is not None else []:
         options = fact if isinstance(fact, list) else [fact]
         need(any(o.casefold() in saved.casefold() for o in options), f"file đã ghi thiếu \"{options[0]}\"")
+    for bad in rules.get("write_not", []) if saved is not None else []:
+        need(bad.casefold() not in saved.casefold(), f"file đã ghi còn \"{bad}\"")
+    for name in rules.get("must_try", []) if commands is not None else []:
+        need(name in commands, f"không gọi {name}")
+    for name in rules.get("must_not_try", []) if commands is not None else []:
+        need(name not in commands, f"tự gọi {name} khi chưa được nhờ")
     if "min_refs" in rules:
         refs = len({n for groups in REF.findall(reply) for n in re.findall(r"\d+", "".join(groups))})
         need(refs >= rules["min_refs"], f"dẫn {refs} mục trong danh mục, cần từ {rules['min_refs']}")
@@ -257,10 +283,9 @@ def check(scenario, reply, root=ROOT, saved=None):
     if "max_added_numbers" in rules:
         # số có trong câu trả lời mà không có trong lời người dùng hay file đầu vào: chi tiết trợ lý tự thêm
         brief = check_facts.facts(scenario["tin_nhan"] + "\n" + source)
-        # Chỉ xét bài để gửi: ghi chú cho người dùng sau dòng "---" (chỉ ra chỗ hở, nói vì sao bài ngắn) không tới
-        # người nhận, mà hay có số tính ra hoặc số chữ của bài.
-        deliverable = re.split(r"\n\s*-{3,}\s*\n", reply)[0]
-        lines, _ = check_facts.added(brief, check_facts.facts(POINTER.sub(" ", deliverable)))
+        # Chỉ xét bài để gửi: ghi chú cho người dùng (chỉ ra chỗ hở, nói vì sao bài ngắn) không tới người nhận,
+        # mà hay có số tính ra hoặc số chữ của bài.
+        lines, _ = check_facts.added(brief, check_facts.facts(POINTER.sub(" ", deliverable(reply))))
         extra = [n for line in lines if line.startswith("[LỖI] số") for n in line.split(": ", 1)[1].split(", ")]
         # "4/1" viết đủ thành "4/1/2027" là suy ra từ ngày đang viết, không phải số bịa
         dated = [n for n in extra if n.count("/") == 2 and check_facts.canon(n).rpartition("/")[0] in brief["số"]]
@@ -270,7 +295,7 @@ def check(scenario, reply, root=ROOT, saved=None):
         need(len(extra) <= rules["max_added_numbers"], f"tự thêm số không có trong lời dặn: {', '.join(extra)}")
     if "min_mean_sentence" in rules:
         # thư, bài tâm sự người viết trung bình 21 chữ một câu; bản chặt mỗi câu một ý chỉ 14-15 chữ
-        body = re.split(r"\n-{3,}\n", reply)[0]
+        body = deliverable(reply)
         lengths = [len(x.split()) for x in re.split(r"(?<=[.!?…])\s+", re.sub(r"\s*\n+\s*", " ", body)) if len(x.split()) >= 2]
         mean = sum(lengths) / max(len(lengths), 1)
         need(mean >= rules["min_mean_sentence"], f"câu trung bình {mean:.1f} chữ, cần từ {rules['min_mean_sentence']}")
@@ -297,14 +322,14 @@ def grade(scenario, folder):
     answer = folder / f"{scenario['id']}.md"
     if not answer.exists():
         return None
-    route = saved = None
+    route = saved = commands = None
     trace_path = folder / f"{scenario['id']}.json"
     if trace_path.exists():
         data = json.loads(trace_path.read_text(encoding="utf-8"))
-        saved = written(load_trace(trace_path))
+        saved, commands = written(load_trace(trace_path)), tried(load_trace(trace_path))
         if not (isinstance(data, dict) and data.get("skill") is False):
             route = check_trace(scenario.get("kiem", {}), load_trace(trace_path))
-    return check(scenario, answer.read_text(encoding="utf-8"), saved=saved), route
+    return check(scenario, answer.read_text(encoding="utf-8"), saved=saved, commands=commands), route
 
 
 def wilson(k, n, z=1.96):

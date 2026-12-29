@@ -1,4 +1,4 @@
-Báo giá máy in cho phòng khám, nhận ngày 02/03/2027
+Báo giá máy in cho phòng khám, nhận sáng nay
 
 Nhà cung cấp Minh Phát: máy in laser đen trắng, giá 4.850.000 đồng, mực 780.000 đồng in được 2.400 trang, bảo hành 24 tháng tại chỗ, giao trong 2 ngày.
 

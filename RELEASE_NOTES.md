@@ -4,15 +4,15 @@ English notes for each GitHub release. The release workflow publishes the sectio
 
 ## 2.35.0
 
-Work messages, emails, short reports and any reply longer than four lines are now laid out to be read at a glance. What the reader must do comes first, each person or task gets its own line, links sit behind short names, and only one to three phrases are in bold. A message that goes with an attached report keeps the decision and the worrying lines, and leaves the rest in the file. Short messages, stories and Zalo chats stay plain.
+Work messages, emails, short reports and any reply longer than four lines are now laid out to be read at a glance. What the reader must do comes first, each person or task gets its own line, links sit behind short names, and only one or two phrases, three at most, are in bold. A message that goes with an attached report keeps the decision and the worrying lines, and leaves the rest in the file. Short messages, stories and Zalo chats stay plain.
 
-A new script, `copy_rich.py`, puts a message on the clipboard as rich text for Teams, Outlook and Word. Pasting raw Markdown into Teams leaves the `**` marks and breaks named links. The skill touches the clipboard only when you reply “chép” (copy). It has been run on Linux with `xclip`; the macOS, Windows, WSL and Wayland paths are covered by tests of the generated command only.
+A new script, `copy_rich.py`, puts a message on the clipboard as rich text for Teams, Outlook and Word. Pasting raw Markdown into Teams leaves the `**` marks and breaks named links. The skill touches the clipboard only when you reply “chép” (copy). Known issue: it may repeat the “chép” reminder in later replies. Pasting has been tried only in Teams on the web. It has been run on Linux with `xclip`; the macOS, Windows, WSL and Wayland paths are covered by tests of the generated command only.
 
 If you complain about a result, the assistant fixes the text first, then asks whether you want to file an issue here. Nothing is posted without your approval, since issues are public and carry your GitHub name.
 
 The scanner's chat mode no longer flags long messages that are already split into lines. On 469 Vietnamese GitHub issues and pull requests written before November 2022, false “formatted like a document” hits fell from 310 to 41.
 
-Twenty more cases bring the set to 164. On six cases written after the rules were final, with three runs each, Opus 5.6 went from 7 of 18 runs to 16, and Sonnet 5.6 from 6 to 12. One full run on Opus 5.6 at medium effort passed 161/164 common and 12/14 held-out cases.
+Twenty-three more cases bring the set to 167. On six cases written after the rules were final, with three runs each, Opus 5.6 went from 7 of 18 runs to 16, and Sonnet 5.6 from 6 to 12. One full run on Opus 5.6 at medium effort, made before the last three cases were added, passed 161/164 common and 12/14 held-out cases.
 
 ## 2.34.0
 

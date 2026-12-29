@@ -1,4 +1,4 @@
-# Biên bản họp chuẩn bị ngày hội đọc sách, 14h ngày 05/03/2027
+# Biên bản họp chuẩn bị ngày hội đọc sách, 14h ngày 05/03
 
 Có mặt: cô Mai (hiệu phó, chủ trì), cô Thư (thư viện), thầy Quý (thể dục), chị Lan (kế toán), anh Bách (hội phụ huynh).
 
