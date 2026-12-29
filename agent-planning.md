@@ -98,7 +98,7 @@ Muốn đổi điều nào ở đây thì cần số đo mới hoặc lời củ
 #### Cách làm việc
 
 - Dữ liệu tin nhắn, email thật không vào repo, commit, issue hay lời gửi mô hình ngoài. Đề thử dùng tên và số bịa.
-- Đo bằng Opus và Sonnet, không dùng Fable. Mô hình phụ chỉ thu thập dữ liệu, kết quả phải đối chiếu lại với nguồn, và không giao cho nó viết hay sửa skill.
+- Từ bản 2.36.0 không thử với Haiku nữa, chỉ đo bằng Opus và Sonnet. Số Haiku trong README là của các đợt trước, giữ nguyên. Cũng không dùng Fable. Mô hình phụ chỉ thu thập dữ liệu, kết quả phải đối chiếu lại với nguồn, và không giao cho nó viết hay sửa skill.
 - `run.py` cố ý chặn `copy_rich.py`. Đề nào cần xem trợ lý có gọi lệnh đó không thì dùng khoá `must_try`, tính cả lệnh bị chặn.
 - Lời commit, tên nhánh, tag, mô tả pull request viết tiếng Anh, không ghi công cho AI. `CHANGELOG.md` viết tiếng Việt. Push và mở pull request khi chủ repo đã đồng ý.
 
