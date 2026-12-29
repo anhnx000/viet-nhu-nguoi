@@ -17,13 +17,13 @@ Cập nhật 30/12/2026, lúc mở pull request cho bản 2.35.0. Xong ý nào t
 
 ### Đang dở
 
-1. **Bớt nhắc “chép” lặp lại.** Đã nhắc ở lượt trước mà lượt sau vẫn nhắc tiếp, dù `layout.md` dặn mỗi phiên một lần. Đề `luot-hai-da-moi-chep`: Opus qua 1/3, Sonnet 0/3.
+1. **Bớt nhắc “chép” lặp lại.** Đã nhắc ở lượt trước mà lượt sau vẫn nhắc tiếp, dù `layout.md` dặn mỗi phiên một lần. Đề `luot-hai-da-moi-chep`: Opus qua 1/3, Sonnet 0/3. Đã thêm đề khác lời `luot-hai-da-moi-chep-email`, bản 2.35.0 trượt lượt Opus duy nhất chạy được, còn lại hết hạn mức. Chạy nốt rồi mới sửa câu ở `layout.md` dòng “mỗi phiên một lần”.
 2. **Đưa ba điều học từ [blader/humanizer](https://github.com/blader/humanizer) vào bản 2.36.0.** Đã so tới commit `897c4c2`, câu chữ và số đo ở mục dưới.
 3. **Báo cáo Word.** Chưa bắt đầu.
 
 ### Ba điều từ humanizer, chờ đưa vào 2.36.0
 
-Đo bằng Opus trên bản chụp skill lúc đang làm 2.35.0. Người nhận việc cần đối chiếu lại với pull request gốc, chạy lại đề trên bản mới nhất, chạy đủ bộ và đề để riêng, thử thêm Sonnet.
+Đo bằng Opus trên bản chụp skill lúc đang làm 2.35.0. Đã đối chiếu ba pull request gốc, khớp. Người nhận việc cần chạy lại đề trên bản mới nhất, chạy đủ bộ và đề để riêng, thử thêm Sonnet.
 
 | Điều | Trước | Sau | Nguồn |
 | --- | --- | --- | --- |

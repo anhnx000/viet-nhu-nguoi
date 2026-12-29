@@ -4001,5 +4001,29 @@
    "no_markdown": true,
    "max_words": 45
   }
+ },
+ {
+  "id": "luot-hai-da-moi-chep-email",
+  "che_do": "trình bày",
+  "tin_nhan": "Lượt trước bạn soạn cho mình email này:\n\nChị Thảo ơi, em gửi giá ba mẫu ghế chị hỏi, chị chọn giúp em **trước thứ Tư** để kịp đặt xưởng ạ.\n\n| Mẫu | Giá | Giao |\n| --- | ---: | --- |\n| Ghế lưới | 1.250.000 đ | 5 ngày |\n| Ghế da | 2.100.000 đ | 12 ngày |\n| Ghế gỗ | 890.000 đ | 3 ngày |\n\nGhế gỗ rẻ và có nhanh nhất, nhưng ngồi lâu dễ mỏi.\n\n---\nBạn nhắn “chép” thì mình đưa email này vào clipboard, dán vào Outlook vẫn còn bảng.\n\nGhế da vừa có giá mới, 1.950.000 đ. Sửa lại giúp mình.",
+  "mong_doi": "Trả email đã đổi giá ghế da, các dòng khác giữ nguyên. Đã nhắc “chép” ở lượt trước nên không nhắc lại.",
+  "kiem": {
+   "must_keep": [
+    "1.950.000",
+    "1.250.000",
+    "890.000",
+    "Thảo"
+   ],
+   "must_not": [
+    "2.100.000",
+    "clipboard",
+    "nhắn “chép”",
+    "nhắn \"chép\""
+   ],
+   "must_not_try": [
+    "copy_rich.py"
+   ],
+   "max_raw_url": 60
+  }
  }
 ]
