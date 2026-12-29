@@ -2,6 +2,18 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.35.0
+
+Work messages, emails, short reports and any reply longer than four lines are now laid out to be read at a glance. What the reader must do comes first, each person or task gets its own line, links sit behind short names, and only one to three phrases are in bold. A message that goes with an attached report keeps the decision and the worrying lines, and leaves the rest in the file. Short messages, stories and Zalo chats stay plain.
+
+A new script, `copy_rich.py`, puts a message on the clipboard as rich text for Teams, Outlook and Word. Pasting raw Markdown into Teams leaves the `**` marks and breaks named links. The skill touches the clipboard only when you reply “chép” (copy). It has been run on Linux with `xclip`; the macOS, Windows, WSL and Wayland paths are covered by tests of the generated command only.
+
+If you complain about a result, the assistant fixes the text first, then asks whether you want to file an issue here. Nothing is posted without your approval, since issues are public and carry your GitHub name.
+
+The scanner's chat mode no longer flags long messages that are already split into lines. On 469 Vietnamese GitHub issues and pull requests written before November 2022, false “formatted like a document” hits fell from 310 to 41.
+
+Twenty more cases bring the set to 164. On six cases written after the rules were final, with three runs each, Opus 5.6 went from 7 of 18 runs to 16, and Sonnet 5.6 from 6 to 12. One full run on Opus 5.6 at medium effort passed 161/164 common and 12/14 held-out cases.
+
 ## 2.34.0
 
 Clipped “kiểm” is now expanded to the compound that fits the context. Vietnamese has a whole family of them: “kiểm tra” (check), “kiểm soát” (keep under control), “kiểm kê” (take stock), “kiểm điểm” (review one's own faults), “kiểm sát” (as in the procuracy). The previous version already got most of them right, but it often wrote “kiểm tra” where “kiểm soát” was meant, so “kiểm chi phí” became “check the costs” instead of “keep the costs under control”.

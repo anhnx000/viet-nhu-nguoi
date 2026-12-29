@@ -315,11 +315,11 @@ Mô hình viết cho người đọc không biết gì về chuyện đang bàn,
 
 ### 29. Kể lại tiêu đề và nội dung của thứ đã có link
 **Dấu hiệu:** Câu báo việc mà chép nguyên tiêu đề dài của trang hay file, kèm mô tả trang đó có gì, rồi mới tới link. Hay gặp trong daily report và tin báo xong việc.
-**Sửa:** Nói việc đã làm bằng động từ đơn giản, gắn link vào vài chữ ngắn ("link", "ở đây", tên ngắn). Ai cần chi tiết thì bấm link.
+**Sửa:** Nói việc đã làm bằng động từ đơn giản, gắn link vào tên ngắn của thứ được mở ("sơ đồ", "MR 214"). Ai cần chi tiết thì bấm link.
 **Trước:**
 > Vẽ lại sơ đồ luồng thanh toán từ code nhánh mới nhất và viết giải thích code, đăng lên Confluence: Payment v2: luồng code từ request tới hàng đợi settlement
 **Sau:**
-> Vẽ lại sơ đồ luồng thanh toán theo code nhánh mới nhất, kèm giải thích code ([link](...))
+> Vẽ lại [sơ đồ luồng thanh toán](...) theo code nhánh mới nhất, kèm giải thích code
 
 ## G. Riêng tiếng Việt
 
@@ -616,7 +616,7 @@ Tin nhắn trả lời bạn bè, đồng nghiệp thân thì người nhận bi
 > Cảm ơn bạn đã góp ý rất hay! Hiện tại ứng dụng chủ yếu tập trung vào việc ghi chép chi tiêu hằng ngày. Mình sẽ cân nhắc bổ sung tính năng này trong thời gian tới nhé!
 **Sau:**
 > chưa, mới xuất được csv thôi, excel để làm sau
-**Sửa:** Trả lời đúng ý được hỏi, độ dài và cách viết hoa, chấm câu theo tin người dùng hay gõ. Bỏ lời cảm ơn, lời hứa chung chung.
+**Sửa:** Trả lời đúng ý được hỏi, độ dài và cách viết hoa, chấm câu theo tin người dùng hay gõ. Bỏ lời cảm ơn, lời hứa chung chung. Tin công việc dài hơn bốn dòng thì chia khối, gạch đầu dòng là đúng, xem `references/layout.md`.
 
 ### 64. Icon và ngữ điệu lạc giọng: chồng lóng, icon lạ, đổi giọng giữa chừng
 **Dấu hiệu:** ba bốn chữ lóng trong một tin ("u là trời", "đỉnh nóc kịch trần", "slay", "gét gô"); lóng đã cũ hoặc của nhóm khác; câu chuẩn chính tả gắn thêm "khum"; emoji 🔥✨ trong khi người dùng quen ":v", ")))"; mấy tin đầu theo giọng người dùng, tới lúc bàn chuyện nghiêm túc thì quay về giọng chatbot.

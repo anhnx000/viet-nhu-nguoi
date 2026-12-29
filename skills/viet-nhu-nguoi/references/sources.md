@@ -78,6 +78,17 @@ Ngày 07-11-2026 đã kiểm tra, link nào cũng còn mở được. Mỗi mụ
 - Mailchimp, [Voice and tone](https://styleguide.mailchimp.com/voice-and-tone/). **Đọc thêm** (longhang2004). Giọng giữ nhất quán, sắc thái đổi theo tình huống.
 - Kate Moran, Nielsen Norman Group, [The Four Dimensions of Tone of Voice](https://www.nngroup.com/articles/tone-of-voice-dimensions/). **Đọc thêm** (longhang2004). Phân tích giọng theo bốn chiều; gần với cách skill chia giọng theo tên.
 
+## Trình bày tin nhắn, email, báo cáo
+
+Các trang dưới đây viết cho tiếng Anh, phần lớn nói về trang web và tài liệu. Áp sang tin nhắn tiếng Việt là suy ra, đã thử bằng bộ đề.
+
+- Kara Pernice, Nielsen Norman Group, [Text Scanning Patterns: Eyetracking Evidence](https://www.nngroup.com/articles/text-scanning-patterns-eyetracking/). **Dùng trực tiếp.** Người đọc lướt dừng ở tiêu đề, chữ khác màu, chữ đậm, link, rồi mới đọc phần dưới. Lý do đặt việc cần làm ở dòng đầu và chỉ in đậm thứ phải tìm.
+- Nielsen Norman Group, [Concise, SCANNABLE, and Objective](https://www.nngroup.com/articles/concise-scannable-and-objective-how-to-write-for-the-web/), 1997. **Dùng trực tiếp.** Cùng nội dung trang web, bản gọn dễ dùng hơn 58%, bản dễ lướt hơn 47%, gộp với giọng khách quan thì hơn 124%. Bản gọn hơn bản dễ lướt, nên `layout.md` dặn cắt trước, chia sau.
+- Nielsen Norman Group, [7 Tips for Presenting Bulleted Lists](https://www.nngroup.com/articles/presenting-bulleted-lists/) và Microsoft Style Guide, [Lists](https://learn.microsoft.com/en-us/style-guide/scannable-content/lists). **Dùng trực tiếp.** Các mục cùng một kiểu câu, chỉ đánh số khi thứ tự có nghĩa.
+- Google, [Tables](https://developers.google.com/style/tables) và Microsoft Style Guide, [Tables](https://learn.microsoft.com/en-us/style-guide/scannable-content/tables). **Dùng trực tiếp.** Bảng dành cho thứ có từ ba thông tin trở lên mỗi hàng.
+- Nielsen Norman Group, [Better Link Labels](https://www.nngroup.com/articles/better-link-labels/), Microsoft Style Guide, [URLs and web addresses](https://learn.microsoft.com/en-us/style-guide/urls-web-addresses), Google, [Cross-references and linking](https://developers.google.com/style/cross-references). **Dùng trực tiếp.** Tên link ngắn, nói đúng thứ sẽ mở ra, không dùng “tại đây”.
+- Microsoft, [Use Markdown formatting in Microsoft Teams](https://support.microsoft.com/en-us/teams/chat/use-markdown-formatting-in-microsoft-teams), xem 30-12-2026. **Dùng trực tiếp.** Teams đổi Markdown khi gõ, và một dấu sao là đậm. Chuyện dán cả đoạn thì dấu nằm nguyên là tự thử trên Teams bản web, ngày 30-12-2026.
+
 ## Skill và công cụ mã nguồn mở
 
 Skill tiếng Anh:

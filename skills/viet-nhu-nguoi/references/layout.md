@@ -1,0 +1,52 @@
+# Trình bày tin công việc, email, báo cáo
+
+Dùng khi bản gửi đi, hoặc câu trả lời cho chính người dùng, dài hơn bốn dòng (khoảng 70 chữ). Ngắn hơn thì viết một hai câu, để trơn. Chuyện kể, lời tâm sự, lời chúc thì dài mấy cũng viết liền mạch.
+
+## Cắt trước, chia sau
+
+- Dòng đầu là việc người nhận phải làm hoặc phải quyết, kèm hạn. Không cần họ làm gì thì là kết luận.
+- Mỗi khối một ý, tối đa chừng 40 chữ. Hai người nhận hay hai việc thì tách hai dòng, mở bằng tên người hoặc tên việc. Người nhận kêu “dài quá” thường vì các việc dồn chung một khối.
+- Chỗ bất thường lên trước, phần bình thường gộp một dòng: “Thủ Đức khớp hết; Tân Bình, Đà Nẵng lệch dưới 15 mã”.
+- Có file hay link kèm theo thì tin chỉ giữ điều cần quyết, kết luận và hai ba dòng đáng lo nhất, chừng 120 chữ. Nguyên nhân từng mục, việc của người khác, số liệu phụ để trong file.
+
+Báo cáo ba trang về lịch trực phòng khám, gửi trưởng khoa:
+
+> Chị Hạnh ơi, nhờ chị chốt giúp em trước thứ Tư: **ca đêm thiếu 2 người**, mình thuê ngoài hay giãn ca ạ?
+>
+> - Thiếu từ 05/04, do hai bạn nghỉ thai sản cùng lúc
+> - Thuê ngoài tốn thêm 18 triệu một tháng, giãn ca thì mỗi người thêm một đêm mỗi tuần
+> - Các ca khác đủ người
+>
+> Bảng trực từng tuần trong file đính kèm ạ.
+
+Báo cáo còn ghi cách tính công, lịch từng người, ý kiến các tổ. Trưởng khoa không cần chúng để chốt nên tin không nhắc.
+
+## Chọn dạng theo nội dung
+
+| Nội dung | Dạng |
+|---|---|
+| Vài ý ngang hàng | Gạch đầu dòng, các mục cùng một kiểu câu |
+| Việc làm theo thứ tự, câu hỏi cần trả lời | Đánh số theo đúng thứ tự làm |
+| Từ ba thứ, mỗi thứ cùng ba thông tin trở lên | Bảng, cột số căn phải, trong chat tối đa bốn cột |
+| Trạng thái nhiều ticket | Nhóm theo trạng thái: cần người nhận xử lý, đang làm, xong. Việc xong gộp chung một dòng nếu chỉ cần tên và link |
+| Lý do, lập luận | Câu văn liền |
+
+## In đậm
+
+Mắt lướt sẽ dừng ở chữ đậm, nên chỉ in đậm thứ người đọc phải tìm: hạn, con số quyết định, việc phải làm. Cả tin một đến ba chỗ, mỗi chỗ hai đến sáu chữ. Mã ticket, tên người, nhãn đầu dòng để thường vì đứng đầu dòng đã dễ thấy. Đọc riêng các chỗ đậm mà ra được ý chính là đúng.
+
+## Link
+
+Gắn link vào tên ngắn cho biết bấm vào thấy gì: `[MR 214](…)`, `[biên bản 12/01](…)`. Đừng dùng “tại đây”, đừng dán địa chỉ dài giữa câu. Nơi chỉ hiện chữ thường thì để địa chỉ cuối dòng, sau tên, bỏ phần đuôi không cần như `?utm_source=…`, `?view=…`.
+
+## Nơi gửi
+
+| Nơi | Cách viết |
+|---|---|
+| Teams, Outlook, Gmail, Word, Google Docs | Viết Markdown, chép bằng `copy_rich.py`. Báo cáo Word dùng `##` để thành tiêu đề mục thật |
+| PR, GitLab, GitHub | Markdown, dán thẳng |
+| Zalo, Facebook, SMS | Chữ thường, mỗi ý một dòng, cách nhau dòng trống |
+
+Dán thẳng Markdown vào Teams thì dấu ** nằm nguyên và link có tên bị hỏng. Khi người dùng nhờ chép, ghi bản gửi ra file tạm rồi chạy `python3 -I scripts/copy_rich.py <file>`. Chưa nhờ thì để yên clipboard của họ: sau bản có link, bảng hay chữ đậm, để một dòng `---` và một câu mời nhắn “chép”, mỗi phiên một lần. Người dùng xin chỉ bản cuối thì bỏ câu này. Công cụ gửi tin nhận HTML thì lấy bằng `--html`.
+
+Trước khi trả, lướt riêng dòng đầu, chữ đậm và chữ đầu mỗi dòng. Chừng đó phải đủ biết ai làm gì, trước khi nào.

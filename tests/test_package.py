@@ -180,7 +180,8 @@ class Evals(unittest.TestCase):
     def test_scenarios_are_well_formed(self):
         known = {"min_words", "max_words", "min_questions", "max_questions", "max_placeholders", "max_bold",
                  "must_keep", "must_not", "min_refs", "min_overlap", "max_overlap", "scan_max",
-                 "max_added_numbers", "lead_keep", "must_word", "write_keep", "min_mean_sentence", "must_read", "must_not_read", "allow_read", "max_refs"}
+                 "max_added_numbers", "lead_keep", "must_word", "write_keep", "min_mean_sentence", "must_read", "must_not_read", "allow_read", "max_refs",
+                 "max_block_words", "max_body_words", "max_raw_url", "min_items", "max_items", "max_bold_share", "no_markdown"}
         self.assertGreaterEqual(len(self.scenarios), 16)
         for sid, sc in self.scenarios.items():
             self.assertTrue(sc["tin_nhan"] and sc["mong_doi"], sid)
@@ -188,6 +189,34 @@ class Evals(unittest.TestCase):
             if "tep" in sc:
                 self.assertTrue((ROOT / sc["tep"]).exists(), sc["tep"])
                 self.assertIn("{tep}", sc["tin_nhan"], sid)
+
+    def test_layout_measures(self):
+        url = "https://git.example.com/kho/-/merge_requests/214/diffs?commit_id=8f31c2"
+        dense = f"Nhờ chị Ngà xem {url} và nhờ anh Phát xem màn hình, " + "hạn thứ Năm " * 12
+        split = f"Nhờ hai anh chị xem **trước thứ Năm**:\n\n- Chị Ngà: [MR 214]({url})\n- Anh Phát: màn hình\n"
+        rules = {"max_block_words": 30, "max_raw_url": 60, "min_items": 2, "max_bold_share": 0.3}
+        self.assertEqual(self.check.check({"kiem": rules}, split), [])
+        self.assertEqual(len(self.check.check({"kiem": rules}, dense)), 3)
+        self.assertTrue(self.check.check({"kiem": {"max_bold_share": 0.3}}, "**cả câu này đậm hết** nhé"))
+        self.assertTrue(self.check.check({"kiem": {"max_items": 0}}, split))
+        table = "Số sáng nay:\n\n| Kho | Lệch |\n|---|---|\n| Biên Hòa | 358 |"
+        self.assertEqual(self.check.check({"kiem": {"min_items": 2}}, table), [])
+        for markup in ("**8h**", "## Họp", "[lịch](https://example.com)", "| a | b |"):
+            self.assertTrue(self.check.check({"kiem": {"no_markdown": True}}, "Họp lớp\n" + markup), markup)
+        self.assertEqual(self.check.check({"kiem": {"no_markdown": True}}, "- 8h sáng, phòng 204"), [])
+        # ghi chú gửi người dùng sau --- không tính vào bản gửi đi
+        self.assertEqual(self.check.check({"kiem": {"max_block_words": 5}}, "Mai em gửi anh ạ\n\n---\nNhắn chép nhé"), [])
+        framed = "Chép tin này:\n\n---\n\n" + "chữ " * 30 + "\n\n---\n\nNhắn chép nhé"  # tin kẹp giữa lời dẫn và ghi chú
+        self.assertEqual(self.check.layout(framed)["words"], 30)
+        self.assertTrue(self.check.check({"kiem": {"max_body_words": 20}}, framed))
+
+    def test_link_number_is_not_invented(self):
+        sc = {"tin_nhan": "Nhờ anh xem https://git.example.com/-/merge_requests/214", "kiem": {"max_added_numbers": 0}}
+        self.assertEqual(self.check.check(sc, "Nhờ anh xem [MR 214](https://git.example.com/-/merge_requests/214)"), [])
+        self.assertTrue(self.check.check(sc, "Nhờ anh xem 5 file trong MR 214"))
+        named = {"tin_nhan": "In file https://files.example.com/lich-v3.pdf", "kiem": {"max_added_numbers": 0}}
+        self.assertEqual(self.check.check(named, "In [lịch v3](https://files.example.com/lich-v3.pdf)"), [])
+        self.assertTrue(self.check.check(named, "In lịch v4"))
 
     def test_refs_accept_capitals_and_comma_lists(self):
         scenario = {"kiem": {"min_refs": 3}}
