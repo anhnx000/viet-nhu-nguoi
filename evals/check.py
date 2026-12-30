@@ -121,6 +121,20 @@ def layout(reply):
             "bold_words": sum(len(x.split()) for x in BOLD.findall(body)), "words": len(body.split())}
 
 
+def names_line(line, name, alone):
+    """Dòng mở đầu bằng tên (có thể kèm @, chữ đậm, dấu #). alone: dòng chỉ có tên, thêm dấu câu thì được."""
+    line = re.sub(r"^[\s@*#_]+", "", line).casefold()
+    rest = line[len(name):]
+    return line.startswith(name.casefold()) and not (re.search(r"\w", rest) if alone else rest[:1].isalnum())
+
+
+def opens_block(body, options, alone):
+    """Tên đứng đầu một khối: ở dòng đầu bản gửi hoặc ngay sau một dòng trống."""
+    lines = body.splitlines()
+    return any((i == 0 or not lines[i - 1].strip()) and any(names_line(line, o, alone) for o in options)
+               for i, line in enumerate(lines))
+
+
 def load_trace(path):
     """Đọc vết run.py ghi. Nhận cả dạng cũ: danh sách [tên công cụ, tham số], coi như lệnh nào cũng chạy được."""
     data = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
@@ -259,6 +273,13 @@ def check(scenario, reply, root=ROOT, saved=None, commands=None):
     if "max_bold_share" in rules:
         share = shape["bold_words"] / max(shape["words"], 1)
         need(share <= rules["max_bold_share"], f"in đậm {share:.0%} số chữ, quá {rules['max_bold_share']:.0%}")
+    if "max_lines" in rules:
+        count = sum(bool(x.strip()) for x in deliverable(reply).splitlines())
+        need(count <= rules["max_lines"], f"{count} dòng, quá {rules['max_lines']}")
+    for key, alone, what in (("own_line", True, "không đứng riêng một dòng"), ("own_block", False, "không mở đầu một khối")):
+        for name in rules.get(key, []):  # mỗi tên có thể viết theo vài cách, như must_keep
+            options = name if isinstance(name, list) else [name]
+            need(opens_block(deliverable(reply), options, alone), f"\"{options[0]}\" {what}")
     if rules.get("no_markdown"):
         need(not MARKDOWN.search(reply), "còn dấu Markdown ở nơi không hiện định dạng")
     for fact in rules.get("must_keep", []):

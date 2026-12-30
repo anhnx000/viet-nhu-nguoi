@@ -38,6 +38,8 @@ BARE = re.compile(r"https?://[^\s<>\"\x00]+")
 CODE = re.compile(r"`([^`\n]+)`")
 BOLD = re.compile(r"\*\*(?=\S)(.+?)(?<=\S)\*\*")
 ITALIC = re.compile(r"(?<![\w*])\*(?=[^\s*])([^*\n]+?)(?<=[^\s*])\*(?![\w*])|(?<!\w)_(?=[^\s_])([^_\n]+?)(?<=[^\s_])_(?!\w)")
+# Dòng chỉ có tag, như "@Trần Minh Đức" hay "**@Trần Minh Đức**": nội dung đi sát ngay bên dưới
+TAG_LINE = re.compile(r"^[*_]*@[^\W\d_][^@:.,;!?]*[*_]*$")
 CELL = "border:1px solid #bfbfbf;padding:4px 8px;text-align:"
 
 
@@ -133,8 +135,13 @@ def item_list(lines):
 
 
 def blocks(text):
-    """Tách bài thành (loại, các dòng)."""
+    """Tách bài thành (loại, các dòng, có dòng trống phía trên không)."""
     lines, i, out = text.replace("\r\n", "\n").expandtabs(4).split("\n"), 0, []
+
+    def add(kind, body, start):
+        after_tag = out and out[-1][0] == "text" and len(out[-1][1]) == 1 and TAG_LINE.match(out[-1][1][0])
+        out.append((kind, body, bool(out) and not after_tag and not lines[start - 1].strip()))
+
     while i < len(lines):
         line = lines[i]
         if not line.strip():
@@ -143,25 +150,25 @@ def blocks(text):
             mark, j = FENCE.match(line).group(1), i + 1
             while j < len(lines) and not lines[j].strip().startswith(mark):
                 j += 1
-            out.append(("code", lines[i + 1:j]))
+            add("code", lines[i + 1:j], i)
             i = j + 1
         elif HEADING.match(line):
-            out.append(("heading", [line]))
+            add("heading", [line], i)
             i += 1
         elif RULE.match(line):
-            out.append(("rule", []))
+            add("rule", [], i)
             i += 1
         elif TABLE_LINE.match(line) and i + 1 < len(lines) and TABLE_SPLIT.match(lines[i + 1]):
             j = i + 2
             while j < len(lines) and TABLE_LINE.match(lines[j]):
                 j += 1
-            out.append(("table", lines[i:j]))
+            add("table", lines[i:j], i)
             i = j
         elif QUOTE.match(line):
             j = i
             while j < len(lines) and QUOTE.match(lines[j]):
                 j += 1
-            out.append(("quote", [QUOTE.match(x).group(1) for x in lines[i:j]]))
+            add("quote", [QUOTE.match(x).group(1) for x in lines[i:j]], i)
             i = j
         elif ITEM.match(line):
             j = i + 1
@@ -173,13 +180,13 @@ def blocks(text):
                     j += 1  # danh sách cách dòng vẫn là một danh sách
                 else:
                     break
-            out.append(("list", [x for x in lines[i:j] if x.strip()]))
+            add("list", [x for x in lines[i:j] if x.strip()], i)
             i = j
         else:
             j = i
             while j < len(lines) and lines[j].strip() and (j == i or not starts_block(lines, j)):
                 j += 1
-            out.append(("text", [x.strip() for x in lines[i:j]]))
+            add("text", [x.strip() for x in lines[i:j]], i)
             i = j
     return out
 
@@ -191,8 +198,15 @@ def starts_block(lines, i):
 
 
 def to_html(text):
+    """Teams không chừa khoảng giữa hai thẻ <p>, nên dòng trống trong tin phải thành một đoạn trống.
+    Lề đặt về 0 để Outlook, Word không cách thêm lần nữa. Bài có tiêu đề là báo cáo, để lề theo nơi dán."""
+    parts = blocks(text)
+    message = not any(kind == "heading" for kind, _, _ in parts) and any(gap for _, _, gap in parts)
+    flat = ' style="margin:0"' if message else ""
     out = []
-    for kind, lines in blocks(text):
+    for kind, lines, gap in parts:
+        if message and gap:
+            out.append(f"<p{flat}>&nbsp;</p>")
         if kind == "code":
             out.append("<pre><code>" + html.escape("\n".join(lines), quote=False) + "</code></pre>")
         elif kind == "heading":
@@ -206,9 +220,10 @@ def to_html(text):
         elif kind == "quote":
             out.append(f"<blockquote>{to_html(chr(10).join(lines))}</blockquote>")
         elif kind == "list":
-            out.append(item_list(lines))
+            page = item_list(lines)
+            out.append(re.sub(r"^<([uo]l)", r'<\1 style="margin-top:0;margin-bottom:0"', page) if message else page)
         else:
-            out.append("<p>" + "<br>".join(inline(x) for x in lines) + "</p>")
+            out.append(f"<p{flat}>" + "<br>".join(inline(x) for x in lines) + "</p>")
     return "\n".join(out)
 
 
@@ -221,7 +236,8 @@ def plain_inline(text):
 def to_plain(text):
     """Chữ thường cho nơi không hiện định dạng: bỏ dấu Markdown, bảng thành mỗi hàng một dòng."""
     out = []
-    for kind, lines in blocks(text):
+    for kind, lines, gap in blocks(text):
+        out.append("\n\n" if gap else "\n")
         if kind == "code":
             out.append("\n".join(lines))
         elif kind == "heading":
@@ -237,7 +253,7 @@ def to_plain(text):
             out.append(to_plain("\n".join(lines)))
         elif kind != "rule":
             out.append("\n".join(plain_inline(x) for x in lines))
-    return "\n\n".join(x for x in out if x)
+    return re.sub(r"\n{3,}", "\n\n", "".join(out)).strip("\n")
 
 
 ONE_FORMAT = ("wl-copy", "xclip")  # hai công cụ này mỗi lần chỉ đưa một dạng dữ liệu vào clipboard

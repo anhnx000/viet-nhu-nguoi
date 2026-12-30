@@ -21,6 +21,25 @@ Báo cáo ba trang về lịch trực phòng khám, gửi trưởng khoa:
 
 Báo cáo còn ghi cách tính công, lịch từng người, ý kiến các tổ. Trưởng khoa không cần chúng để chốt nên tin không nhắc.
 
+## Tag tên, báo việc của nhiều người
+
+Người dùng nhờ tag mà tin dài hơn bốn dòng thì tách tên khỏi chữ. Tin ngắn thì để tag trong câu. Lời nhờ không có tag thì đừng tự thêm @, và mỗi người chỉ một việc thì gạch đầu dòng mở bằng tên: “- Anh Tâm đặt xe trước 17h”.
+
+- Tag một người: tên đứng riêng dòng đầu, câu mở xuống dòng dưới.
+- Tag nhiều người: mỗi người một khối mở đầu bằng tag của họ, giữa hai khối một dòng trống.
+- Báo việc của nhiều người, mỗi người vài việc: mỗi người một khối, tên đứng riêng một dòng, việc gạch đầu dòng ngay bên dưới.
+
+> @Trần Minh Đức
+> Em báo việc sửa phòng của em và Hòa ạ. Phòng 302 còn chờ anh duyệt giá.
+>
+> Lan
+> - Phòng 302 (chống thấm): đang chờ duyệt giá 12 triệu
+> - Phòng 201 (thay ống nước): xong
+>
+> Hòa
+> - Phòng 405 (sơn lại): đang làm, thứ Sáu xong
+> - Sảnh tầng 1 (thay đèn): xong, đã thử cả tối
+
 ## Chọn dạng theo nội dung
 
 | Nội dung | Dạng |
@@ -28,7 +47,7 @@ Báo cáo còn ghi cách tính công, lịch từng người, ý kiến các t�
 | Vài ý ngang hàng | Gạch đầu dòng, các mục cùng một kiểu câu |
 | Việc làm theo thứ tự, câu hỏi cần trả lời | Đánh số theo đúng thứ tự làm |
 | Từ ba thứ, mỗi thứ cùng ba thông tin trở lên | Bảng, cột số căn phải, trong chat tối đa bốn cột |
-| Trạng thái nhiều ticket | Nhóm theo trạng thái: cần người nhận xử lý, đang làm, xong. Việc xong gộp chung một dòng nếu chỉ cần tên và link |
+| Trạng thái nhiều ticket của một người | Nhóm theo trạng thái: cần người nhận xử lý, đang làm, xong. Việc xong gộp chung một dòng nếu chỉ cần tên và link |
 | Lý do, lập luận | Câu văn liền |
 
 ## In đậm

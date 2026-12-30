@@ -1,11 +1,11 @@
 # Bộ đề thử skill
 
-`scenarios.json` có 217 tình huống thường gặp, dùng khi chỉnh skill. `held-out.json` có 18 đề để riêng, chỉ chạy trên bản đã chốt. Mỗi đề có `tin_nhan` là lời người dùng, `tep` (nếu có) là file đầu vào, `mong_doi` là điều người đọc cần thấy trong câu trả lời, `kiem` là phần script đếm được. `trigger.json` có 42 lời nhờ để thử skill có tự bật đúng lúc không, `trigger-held-out.json` có 32 lời nhờ để riêng cho phần này. File trong `inputs/` là văn viết ra để thử, tên người và số liệu đều bịa.
+`scenarios.json` có 222 tình huống thường gặp, dùng khi chỉnh skill. `held-out.json` có 19 đề để riêng, chỉ chạy trên bản đã chốt. Mỗi đề có `tin_nhan` là lời người dùng, `tep` (nếu có) là file đầu vào, `mong_doi` là điều người đọc cần thấy trong câu trả lời, `kiem` là phần script đếm được. `trigger.json` có 42 lời nhờ để thử skill có tự bật đúng lúc không, `trigger-held-out.json` có 32 lời nhờ để riêng cho phần này. File trong `inputs/` là văn viết ra để thử, tên người và số liệu đều bịa.
 
 ## Chạy
 
 ```bash
-python3 -I evals/run.py evals/results/<bản> --runs 3            # 217 đề, mỗi đề 3 lượt
+python3 -I evals/run.py evals/results/<bản> --runs 3            # 222 đề, mỗi đề 3 lượt
 python3 -I evals/run.py evals/results/<bản>-held-out --held-out --runs 3
 python3 -I evals/run.py evals/results/<bản>-khong-skill --khong-skill   # cùng đề, không bật skill
 python3 -I evals/run.py evals/results/trigger-<bản> --trigger --runs 3   # skill có tự bật đúng lúc không
@@ -64,6 +64,9 @@ Thêm một mục vào `scenarios.json` và một đáp án mẫu. Điều kiệ
 | `max_raw_url` | số ký tự của link trần dài nhất |
 | `min_items`, `max_items` | số mục danh sách cộng số dòng bảng |
 | `max_bold_share` | tỉ lệ chữ in đậm |
+| `max_lines` | số dòng có chữ của bản gửi |
+| `own_line` | tên người đứng riêng một dòng, ở đầu một khối |
+| `own_block` | tên người mở đầu một khối, trên nó là dòng trống |
 | `no_markdown` | cả câu trả lời không còn dấu Markdown, dùng cho Zalo, Facebook, SMS |
 
 Số đo chỉ bắt được khối chữ đặc, link dài, đậm tràn lan. Dòng đầu có đúng việc cần làm không, bảng có đáng là bảng không thì phải đọc tay.

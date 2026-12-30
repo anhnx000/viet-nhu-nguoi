@@ -78,6 +78,32 @@ class ToHtml(unittest.TestCase):
         self.assertIn("<pre><code>SELECT **1** &lt; 2</code></pre>", page)
 
 
+class BlankLines(unittest.TestCase):
+    """Teams xếp các <p> sát nhau, nên dòng trống trong tin phải thành một đoạn trống."""
+    MESSAGE = "@Trần Minh Đức\nEm báo việc của hai người ạ.\n\nLan\n- Phòng 201: xong\n\nHòa\n- Phòng 405: đang làm"
+    GAP = '<p style="margin:0">&nbsp;</p>'
+
+    def test_blank_line_between_people_is_kept(self):
+        page = rich.to_html(self.MESSAGE).split("\n")
+        self.assertEqual(page[0], '<p style="margin:0">@Trần Minh Đức<br>Em báo việc của hai người ạ.</p>')
+        self.assertEqual([i for i, x in enumerate(page) if x == self.GAP], [1, 4])
+        self.assertTrue(page[3].startswith("<ul style="))  # danh sách đi sát tên, không có dòng trống xen vào
+
+    def test_text_stays_close_to_the_tag(self):
+        for tag in ("@Trần Minh Đức", "**@Trần Minh Đức**"):
+            self.assertNotIn("&nbsp;", rich.to_html(f"{tag}\n\nEm báo việc ạ."))
+        self.assertIn("&nbsp;", rich.to_html("@Lan phòng 201 xong rồi nhé.\n\n@Hòa phòng 405 sao rồi?"))
+
+    def test_report_keeps_the_margins_of_word(self):
+        page = rich.to_html("## Tồn kho\n\nBiên Hòa lệch.\n\nĐà Nẵng khớp.")
+        self.assertNotIn("&nbsp;", page)
+        self.assertNotIn("margin", page)
+
+    def test_plain_text_keeps_the_same_blank_lines(self):
+        self.assertEqual(rich.to_plain(self.MESSAGE), self.MESSAGE)
+        self.assertEqual(rich.to_plain("a\n\n---\n\nb"), "a\n\nb")
+
+
 class ToPlain(unittest.TestCase):
     def test_no_markdown_left(self):
         text = f"## Tồn kho\n\n**Biên Hòa** lệch [358 mã]({URL})\n\n| Kho | Lệch |\n|---|---|\n| Đà Nẵng | 6 |\n\n- `ton_kho` lỗi"

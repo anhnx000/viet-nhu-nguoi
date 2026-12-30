@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.37.0 (2026-12-30)
+
+Tin có tag tên mà dài hơn bốn dòng thì tên tách khỏi chữ, việc của mỗi người thành một khối, và dòng cách còn nguyên khi dán vào Teams.
+
+- `references/layout.md` có thêm mục "Tag tên, báo việc của nhiều người": tag một người thì tên đứng riêng dòng đầu, tag nhiều người thì mỗi người một khối. Báo việc của nhiều người thì nhóm theo người, tên một dòng, việc gạch đầu dòng bên dưới. Bản cũ dặn mọi tin trạng thái đều nhóm theo trạng thái công việc. Tin ngắn vẫn để tag trong câu.
+- `scripts/copy_rich.py` giữ dòng trống giữa hai khối bằng một đoạn trống. Bản cũ chỉ xuất các thẻ `<p>` liền nhau, mà Teams không chừa khoảng giữa chúng. Lề đặt về 0 để Outlook, Word không cách hai lần. Bài có tiêu đề `##` là báo cáo nên giữ lề như cũ. `--plain` cũng giữ đúng dòng trống của bản gốc. Chưa dán thử lại trên Teams, Outlook, Word.
+- `scan.py --chat` có nhóm mới "tag chưa tách khối", chỉ xét tin dài hơn 70 chữ. Tag chung vài người ở dòng đầu, tag giữa câu, tin ngắn thì không báo. Chưa đo trên kho tin nhắn người viết.
+- Sửa lỗi cũ trong `scan.py`: tên bắt đầu bằng chữ hoa có dấu như "Đạt", "Anh Đức" không được nhận là tên người, nên dòng "Anh Đức: ..." bị tính là nhãn chủ đề.
+- Sáu đề mới, thành 222 đề thường gặp và 19 đề để riêng. Opus mức medium, ba lượt mỗi đề: hai đề tag một người từ 0/6 lên 6/6 lượt. Hai đề tag nhiều người và đề tin ngắn qua 9/9 ở cả hai bản, giữ làm chốt chặn. Đề để riêng qua 3/3. `check.py` có thêm `own_line`, `own_block`, `max_lines`.
+- Bản nháp đầu làm hỏng `teams-phan-viec-su-kien`: trợ lý tự thêm "@" khi không ai nhờ tag, rồi tách việc một dòng thành từng khối (4/4 xuống 1/4). Siết lại câu dặn thì về 4/4.
+- Chạy lại 22 đề trình bày cũ, một lượt: qua 20. `teams-gui-bao-cao-dai` và `tra-loi-so-bao-gia` trượt vì dài quá mức vài chữ tới vài chục chữ. Chạy thêm bốn lượt mỗi đề thì bản này qua 1/8, bản 2.36.0 qua 3/8, chưa đủ để nói bản nào hơn. Không chạy lại cả bộ 222 đề.
+
 ## 2.36.0 (2026-12-30)
 
 Ba điều học thêm từ [blader/humanizer](https://github.com/blader/humanizer), và thôi nhắc "chép" lặp lại.
