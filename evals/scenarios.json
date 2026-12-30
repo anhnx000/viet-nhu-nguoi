@@ -5021,5 +5021,58 @@
    ],
    "max_words": 40
   }
+ },
+ {
+  "id": "teams-gop-trang-thai-kiem-so",
+  "che_do": "trình bày",
+  "tep": "evals/inputs/teams-trang-thai-ticket.md",
+  "tin_nhan": "Đây là tin em Phong báo mình: {tep}\n\nSoạn tin Teams gửi anh Khôi (sếp mình, mình xưng em) cập nhật các ticket của Phong, gộp thêm hai ticket của mình: KHO-301 (in mã vạch) Done, KHO-330 (màn hình phiếu nhập) đang làm, thứ năm xong. In đậm chữ Done và đang làm.",
+  "mong_doi": "Tên việc chép từ tin của Phong cũng viết đủ: \"kiểm tra số phiếu nhập\" hoặc \"đối chiếu số phiếu nhập\", không để \"kiểm số\". Đủ sáu ticket, trạng thái đúng.",
+  "kiem": {
+   "must_keep": [
+    "KHO-318",
+    "KHO-322",
+    "KHO-297",
+    "KHO-154",
+    "KHO-301",
+    "KHO-330",
+    "Vinh",
+    "Thảo",
+    [
+     "kiểm tra số",
+     "đối chiếu số",
+     "so số",
+     "kiểm tra lại số"
+    ]
+   ],
+   "body_must_not": [
+    "kiểm số"
+   ]
+  }
+ },
+ {
+  "id": "chat-teams-kiem-so-don",
+  "che_do": "chat",
+  "tin_nhan": "Viết giúp mình tin Teams gửi chị Hoa, xưng em. Ý: em kiểm số đơn tháng 11 ở hai hệ thống rồi, bên web 1.204, bên kho 1.198, lệch 6 đơn; chiều em kiểm số khách trùng rồi báo chị.",
+  "mong_doi": "\"Kiểm số đơn\", \"kiểm số khách\" viết đủ là \"kiểm tra số\" hoặc \"đối chiếu số\". Đủ số 1.204, 1.198, lệch 6 đơn, chiều báo.",
+  "kiem": {
+   "must_keep": [
+    "1.204",
+    "1.198",
+    "6 đơn",
+    "chiều",
+    [
+     "kiểm tra",
+     "đối chiếu",
+     "so ",
+     "rà"
+    ]
+   ],
+   "body_must_not": [
+    "kiểm số"
+   ],
+   "max_words": 70,
+   "max_refs": 3
+  }
  }
 ]

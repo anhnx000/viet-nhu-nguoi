@@ -316,7 +316,7 @@ KIEM_OBJECTS = {
     "kiểm tra hoặc kiểm duyệt": "nội dung",
     "kiểm tra hoặc kiểm điểm": "tiến độ",
     "kiểm tra": "file|tệp|log|api|dữ kiện|dữ liệu|số liệu|cấu hình|kết nối|phiên bản|đường dẫn|mã nguồn|hồ sơ|giấy tờ|"
-                "sức khỏe|sức khoẻ|nồng độ|hiện trường|thông tin|quy trình",
+                "sức khỏe|sức khoẻ|nồng độ|hiện trường|thông tin|quy trình|số",
 }
 # Từ ghép có “kiểm” đứng sau: đăng kiểm, hậu kiểm, hạnh kiểm... “phiếu tự kiểm”, “bảng kiểm” là tên giấy tờ.
 _AFTER = "".join(f"(?<!{w} )" for w in "đăng hậu tiền đồng hạnh tái phúc kế đo bảng phiếu".split())

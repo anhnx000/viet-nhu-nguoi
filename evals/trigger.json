@@ -212,5 +212,10 @@
   "id": "dat-ten-tiem",
   "bat": null,
   "tin_nhan": "Nghĩ giúp 10 cái tên cho tiệm bánh mì của mình."
+ },
+ {
+  "id": "tin-gop-trang-thai-ticket",
+  "bat": true,
+  "tin_nhan": "viết draft tin nhắn cho a Khôi cập nhật các ticket của tôi và Phong 1 thể luôn, bôi đậm chữ Done và đang làm lên. Của tôi: KHO-301 (in mã vạch) Done. Của Phong: KHO-322 (kiểm số phiếu nhập trước/sau đồng bộ) đã chuyển Vinh, KHO-154 chưa làm"
  }
 ]
