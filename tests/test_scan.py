@@ -84,6 +84,19 @@ class DetectsAiTells(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertNotIn("“kiểm” viết cụt", groups(phrase))
 
+    def test_kiem_so(self):
+        """Không ai nói "kiểm số": số gì cũng là "kiểm tra số"."""
+        for phrase in ("KHO-322 (kiểm số phiếu nhập trước/sau đồng bộ): đã chuyển Vinh", "Kiểm số đơn hai bên.", "Chị kiểm lại số tiền giúp em.",
+                       "Kho kiểm số lượng hàng rồi.", "Em kiểm số."):
+            with self.subTest(phrase=phrase):
+                hits = scan.scan(phrase)[0].get("“kiểm” viết cụt", [])
+                self.assertEqual(len(hits), 1)
+                self.assertIn("nên là “kiểm tra”", hits[0][1])
+        for phrase in ("Em kiểm tra số đơn rồi.", "Kiểm kê số hàng tồn.", "Kiểm đếm số kiện.", "Bảng kiểm số 3.", "Phiếu kiểm số 12.",
+                       "Hậu kiểm số hồ sơ này.", "Trạm đăng kiểm số 5.", "Kiểm toán số liệu quý 3.", "Trung tâm kiểm định số 2."):
+            with self.subTest(phrase=phrase):
+                self.assertNotIn("“kiểm” viết cụt", groups(phrase))
+
     def test_kiem_dung_mot_minh(self):
         """"Kiểm" không có tân ngữ: người Việt nói "kiểm tra xong", "kiểm tra lại"."""
         for phrase in ("Nạp và kiểm xong OPS-418 em báo anh ạ.", "Bạn nên tự kiểm lại các chi tiết này.",

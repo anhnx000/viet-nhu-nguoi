@@ -1,0 +1,1 @@
+Chị Hoa ơi, em kiểm tra số đơn tháng 11 ở hai hệ thống rồi ạ. Bên web có 1.204 đơn, bên kho có 1.198 đơn, lệch 6 đơn. Chiều em kiểm tra tiếp số khách trùng rồi báo chị ạ.

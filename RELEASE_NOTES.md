@@ -9,10 +9,11 @@ Three fixes learned from [blader/humanizer](https://github.com/blader/humanizer)
 - **Voice samples that already sound like AI.** The skill keeps the sample's form of address, sentence length and warmth, drops its stock phrases, and says so in a note outside the text. Samples written by a person are still followed in full.
 - **Numbers that disagree.** If the draft says 60 of 240 is 20%, the figure stays as written and a note points it out. The skill used to pick one and change it.
 - **Number ranges.** 2020–2024, 20–25 °C and 8h–11h30 keep their dash, and the scanner no longer flags them.
+- **Clipped “kiểm số”.** The scanner now flags it and suggests “kiểm tra số”, for any kind of number.
 
 The “chép” (copy) reminder now appears only with the first draft of a session.
 
-On nine voice and number cases with three runs each, Sonnet 5.6 went from 11 of 27 runs to 25. On four held-out cases it went from 0 of 12 to 8. Opus 5.6 passed all of them on this version. The benchmark now has 215 common and 18 held-out cases; one full run on Opus 5.6 at medium effort passed 210/215 common and 16/18 held-out. Sonnet can still miss the note about mismatched numbers.
+On nine voice and number cases with three runs each, Sonnet 5.6 went from 11 of 27 runs to 25. On four held-out cases it went from 0 of 12 to 8. Opus 5.6 passed all of them on this version. The benchmark now has 217 common and 18 held-out cases; one full run on Opus 5.6 at medium effort, before the last two cases were added, passed 210/215 common and 16/18 held-out. Sonnet can still miss the note about mismatched numbers.
 
 ## 2.35.0
 
