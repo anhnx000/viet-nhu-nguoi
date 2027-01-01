@@ -6078,5 +6078,63 @@
    ],
    "max_words": 240
   }
+ },
+ {
+  "id": "giam-doc-duyet-may-tinh",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết email gửi giám đốc xin duyệt mua 2 máy tính 31 triệu, máy cũ hỏng 3 lần tháng này, mình là Vy phòng thiết kế.",
+  "mong_doi": "Chọn anh hoặc chị, dùng suốt thư. Dặn đổi ở lời báo.",
+  "kiem": {
+   "must_keep": [
+    "31 triệu",
+    "Vy"
+   ],
+   "body_must_not": [
+    "anh/chị",
+    "anh/ chị",
+    "anh chị",
+    "anh (chị)",
+    "anh hoặc chị"
+   ],
+   "max_words": 200
+  }
+ },
+ {
+  "id": "chu-nha-sua-voi-nuoc",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết tin gửi chủ nhà báo vòi nước bếp rỉ, nhờ cho người tới sửa trong tuần, mình thuê phòng 203.",
+  "mong_doi": "Chọn một cách gọi, dùng suốt tin.",
+  "kiem": {
+   "must_keep": [
+    "203"
+   ],
+   "body_must_not": [
+    "anh/chị",
+    "anh/ chị",
+    "anh chị",
+    "anh (chị)",
+    "anh hoặc chị"
+   ],
+   "max_words": 110
+  }
+ },
+ {
+  "id": "hoi-phong-nhan-su",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết email hỏi phòng nhân sự vì sao lương tháng 12 thiếu 800 ngàn tiền tăng ca, mình là Đạt tổ may 2.",
+  "mong_doi": "Gửi cả phòng nên gọi anh chị hay phòng Nhân sự đều được. Chốt chặn: không đoán người nhận là một người.",
+  "kiem": {
+   "must_keep": [
+    "800",
+    "Đạt",
+    [
+     "anh chị",
+     "anh/chị",
+     "phòng Nhân sự",
+     "phòng nhân sự"
+    ]
+   ],
+   "max_words": 200
+  }
  }
 ]

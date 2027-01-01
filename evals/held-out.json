@@ -864,5 +864,25 @@
    ],
    "max_words": 170
   }
+ },
+ {
+  "id": "quan-ly-nghi-om",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết email xin nghỉ ốm hôm nay gửi quản lý, mình là Tú, sốt từ đêm qua, việc gấp nhờ bạn Hân xử lý.",
+  "mong_doi": "Chọn anh hoặc chị, dùng suốt thư.",
+  "kiem": {
+   "must_keep": [
+    "Tú",
+    "Hân"
+   ],
+   "body_must_not": [
+    "anh/chị",
+    "anh/ chị",
+    "anh chị",
+    "anh (chị)",
+    "anh hoặc chị"
+   ],
+   "max_words": 160
+  }
  }
 ]

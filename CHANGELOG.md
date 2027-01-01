@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.42.0 (2027-01-02)
+
+Thư gửi đúng một người không còn “anh/chị”: trợ lý chọn một cách gọi, dùng suốt thư và dặn người nhờ đổi nếu sai.
+
+- Luật này trước chỉ nằm ở `references/draft.md`, trợ lý không mở file đó thì bỏ sót. Nay chuyển hẳn sang `SKILL.md`. Gửi cả phòng, cả nhóm thì vẫn gọi “anh chị” được.
+- Bốn đề, ba lượt, so với 2.41.0: Opus 5.6 từ 9/12 lên 12/12, Sonnet 5.6 từ 4/12 lên 12/12. Một đề để riêng: Opus từ 2/3 lên 3/3, Sonnet từ 1/3 lên 3/3.
+- Mười một đề chốt chặn, hai lượt: Opus 22/22, Sonnet 21/22. Lượt trượt còn câu thừa “chép tin trên”.
+- Đã thử “Sonnet in đậm trong báo cáo ngày” bằng ba đề khác, hai lượt: không lặp lại, nên không thêm luật.
+- Ba đề mới và một đề để riêng, thành 260 đề thường gặp và 36 đề để riêng.
+
 ## 2.41.0 (2027-01-02)
 
 Mô tả PR có xóa dữ liệu thì luôn báo là revert không lấy lại được. Thông báo của cơ quan, trường học không còn thiếu khung.

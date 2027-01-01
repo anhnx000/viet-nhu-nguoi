@@ -2,6 +2,12 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.42.0
+
+- **Letters to one person pick “anh” or “chị”** and use it throughout, with a short note telling you to switch it if needed. Before, drafts to a manager, director or landlord often said “anh/chị”.
+
+On four cases with three runs each, Opus 5.6 went from 9 of 12 runs to 12, and Sonnet 5.6 from 4 to 12.
+
 ## 2.41.0
 
 - **PR descriptions that delete or merge data always warn that a revert won't bring it back.**
