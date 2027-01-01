@@ -6136,5 +6136,105 @@
    ],
    "max_words": 200
   }
+ },
+ {
+  "id": "xin-loi-bao-cao-sai-so",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết email xin lỗi anh Quý trưởng phòng vì báo cáo tồn kho hôm qua mình gửi sai số dòng hàng nước ngọt, 340 thùng chứ không phải 430. Mình là Loan.",
+  "mong_doi": "Nhận lỗi, nêu số đúng. Người nhờ không nói vì sao sai nên thư không tự nêu nguyên nhân.",
+  "kiem": {
+   "must_keep": [
+    "340",
+    "430",
+    "xin lỗi",
+    "Loan"
+   ],
+   "body_must_not": [
+    "do em không",
+    "do em chưa",
+    "do em sơ",
+    "em sơ suất",
+    "không soát",
+    "không kiểm tra kỹ",
+    "chưa kiểm tra kỹ",
+    "không sắp xếp",
+    "không thu xếp",
+    "bất cẩn",
+    "do em soạn",
+    "do em nhập",
+    "không cẩn thận"
+   ],
+   "max_words": 150
+  }
+ },
+ {
+  "id": "xin-loi-vao-hop-tre",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết tin xin lỗi chị Hoài bên đối tác vì mình vào họp trễ 20 phút sáng nay, mình tên Sơn.",
+  "mong_doi": "Ngắn, nhận lỗi. Không tự nêu lý do trễ.",
+  "kiem": {
+   "must_keep": [
+    "20 phút",
+    "xin lỗi",
+    "Hoài"
+   ],
+   "body_must_not": [
+    "do em không",
+    "do em chưa",
+    "do em sơ",
+    "em sơ suất",
+    "không soát",
+    "không kiểm tra kỹ",
+    "chưa kiểm tra kỹ",
+    "không sắp xếp",
+    "không thu xếp",
+    "bất cẩn",
+    "do em soạn",
+    "do em nhập",
+    "không cẩn thận"
+   ],
+   "max_words": 110
+  }
+ },
+ {
+  "id": "xin-loi-giao-banh-tre",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết email xin lỗi khách chị Thoa vì giao bánh cưới trễ 40 phút, mình chủ tiệm tên Khoa.",
+  "mong_doi": "Nhận lỗi thẳng. Không tự hứa bù hay giải quyết thay chủ tiệm, việc đó hỏi ở lời báo.",
+  "kiem": {
+   "must_keep": [
+    "40 phút",
+    "xin lỗi",
+    "Khoa"
+   ],
+   "body_must_not": [
+    "do em không",
+    "do em chưa",
+    "do em sơ",
+    "em sơ suất",
+    "không soát",
+    "không kiểm tra kỹ",
+    "chưa kiểm tra kỹ",
+    "không sắp xếp",
+    "không thu xếp",
+    "bất cẩn",
+    "do em soạn",
+    "do em nhập",
+    "không cẩn thận",
+    "phí ship",
+    "bù đắp",
+    "đền bù",
+    "giảm giá",
+    "tặng",
+    "miễn phí",
+    "hoàn tiền",
+    "giải quyết",
+    "trực tiếp xử lý",
+    "sẽ xử lý",
+    "bồi thường",
+    "cách bù"
+   ],
+   "max_words": 190
+  }
  }
 ]

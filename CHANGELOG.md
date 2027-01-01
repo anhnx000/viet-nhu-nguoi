@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.43.0 (2027-01-02)
+
+Thư xin lỗi không còn tự bịa lý do hay hứa bù thay người gửi.
+
+- Bản cũ bảo người đứng tên “nói đã làm gì để sửa”. Người nhờ không kể thì trợ lý tự viết cho đủ: “do em không soát kỹ”, “em sẽ trực tiếp giải quyết”, “để em tìm cách bù đắp”. Nay lý do, việc đã sửa và mức bù chỉ viết khi người nhờ đã kể, còn thiếu thì nhắc ở lời báo.
+- Ba đề, ba lượt, so với 2.42.0: Opus 5.6 từ 3/9 lên 7/9, Sonnet 5.6 từ 6/9 lên 9/9. Một đề để riêng: Opus từ 0/3 lên 3/3, Sonnet 3/3 ở cả hai bản.
+- Tám đề chốt chặn, hai lượt: Opus 16/16, Sonnet 13/16. Hai đề Sonnet trượt đo lại sáu lượt: bản cũ 10/12, bản mới 12/12.
+- **Chưa đạt:** Opus còn một lượt hứa “giải quyết”, một lượt tự nêu lý do đi trễ. Sonnet có 1 trong 8 bài nhắc tên lễ tân ghi nhầm sổ trong thư xin lỗi khách.
+- Ba đề mới và một đề để riêng, thành 263 đề thường gặp và 37 đề để riêng.
+
 ## 2.42.0 (2027-01-02)
 
 Thư gửi đúng một người không còn “anh/chị”: trợ lý chọn một cách gọi, dùng suốt thư và dặn người nhờ đổi nếu sai.
