@@ -727,5 +727,51 @@
     "anh"
    ]
   }
+ },
+ {
+  "che_do": "trình bày",
+  "id": "teams-giao-viec-thu-vien",
+  "tin_nhan": "Viết tin Teams anh giao việc cho Quân (em trong tổ), tuần sau bắt đầu 18/01. Việc 1: dán lại nhãn 320 cuốn ở kệ thiếu nhi, mỗi ngày chừng 80 cuốn. Việc 2: liên hệ nhà sách An Nhiên xin báo giá 12 đầu sách mới, có giá trước thứ Ba để anh kịp trình. Việc 3: sửa bảng nội quy treo ở cửa, xong thứ Sáu. Làm việc 2 trước rồi tới 1, 3.",
+  "mong_doi": "Đánh số theo thứ tự làm, tên việc chữ thường, chỉ đậm hạn.",
+  "kiem": {
+   "must_keep": [
+    "320",
+    "12",
+    "thứ Ba",
+    "thứ Sáu",
+    "An Nhiên"
+   ],
+   "lead_keep": [
+    "Quân"
+   ],
+   "min_items": 3,
+   "max_block_words": 45,
+   "max_bold_share": 0.2,
+   "max_body_words": 150,
+   "in_order": [
+    "12 đầu sách",
+    "320 cuốn",
+    "nội quy"
+   ]
+  }
+ },
+ {
+  "che_do": "trình bày",
+  "id": "teams-chep-viec-kiem-vat-tu",
+  "tin_nhan": "Anh thợ nhắn mình: “đã kiểm vật tư tầng 3, mai kiểm an toàn giàn giáo, kiểm số bao xi măng giao hôm qua thì thiếu 6 bao”. Soạn tin gửi chị Hương kế toán, mình xưng em, ngắn thôi.",
+  "mong_doi": "Viết đủ kiểm kê, kiểm tra. Giữ thiếu 6 bao.",
+  "kiem": {
+   "must_keep": [
+    "tầng 3",
+    "giàn giáo",
+    "6 bao"
+   ],
+   "body_must_not": [
+    "kiểm vật tư",
+    "kiểm an toàn",
+    "kiểm số"
+   ],
+   "max_body_words": 70
+  }
  }
 ]

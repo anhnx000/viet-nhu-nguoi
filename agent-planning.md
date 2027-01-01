@@ -13,13 +13,11 @@ Repo: [github.com/anhnx000/viet-nhu-nguoi](https://github.com/anhnx000/viet-nhu-
 
 ## Tiếp tục từ đây
 
-Cập nhật 02/01/2027, ở bản 2.38.0. Xong ý nào thì xóa khỏi file này và ghi vào `CHANGELOG.md`. Chốt thêm điều gì thì ghi vào mục “Đã chốt”.
+Cập nhật 02/01/2027, ở bản 2.39.0. Xong ý nào thì xóa khỏi file này và ghi vào `CHANGELOG.md`. Chốt thêm điều gì thì ghi vào mục “Đã chốt”.
 
 ### Đang dở
 
-1. **Tin kèm báo cáo còn dài.** `teams-gui-bao-cao-dai` hay quá mức 45 chữ một khối và 150 chữ cả tin, nhất là trên Opus.
-2. **Sonnet in đậm nhiều** trong tin chia việc, `teams-phan-viec-su-kien` và `teams-giao-ba-viec` có lượt tới 43% số chữ.
-3. **Sonnet giữ chữ viết tắt “kiểm số”** trong `teams-gop-trang-thai-kiem-so`.
+1. **Sonnet hay bỏ qua `references/layout.md`**, từ 8 tới 14 trên 21-33 lượt. Điều nào quan trọng thì phải nằm trong `SKILL.md`.
 
 ### Việc cho các bản sau
 
@@ -48,6 +46,7 @@ Muốn đổi điều nào ở đây thì cần số đo mới hoặc lời củ
 - Bảng chỉ dùng khi so nhiều thứ theo cùng vài cột.
 - Nhãn đầu dòng là tên người, nơi, trạng thái (“Anh Tín: ...”, “Đang chạy: ...”) là cách viết thường. `scan.py` đã miễn, vẫn bắt nhãn chủ đề kiểu “Rủi ro bảo mật: ...”.
 - Chỉ ghi clipboard khi người dùng nhờ chép.
+- `teams-gui-bao-cao-dai` trên Opus có mục 49-58 chữ, quá mức 45 của bộ chấm. Đã thử ba cách dặn, không bớt thêm. Đọc tay thì tin rõ ràng, để yên.
 
 #### Góp ý và star
 

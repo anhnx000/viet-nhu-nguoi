@@ -7,7 +7,7 @@ Dùng khi bản gửi đi, hoặc câu trả lời cho chính người dùng, d�
 - Dòng đầu là việc người nhận phải làm hoặc phải quyết, kèm hạn. Không cần họ làm gì thì là kết luận.
 - Mỗi khối một ý, tối đa chừng 40 chữ. Hai người nhận hay hai việc thì tách hai dòng, mở bằng tên người hoặc tên việc. Các việc dồn chung một khối thì tin vài dòng cũng khó đọc.
 - Chỗ bất thường lên trước, phần bình thường gộp một dòng: “Thủ Đức khớp hết; Tân Bình, Đà Nẵng lệch dưới 15 mã”.
-- Có file hay link kèm theo thì tin chỉ giữ điều cần quyết, kết luận và hai ba dòng đáng lo nhất, chừng 120 chữ. Nguyên nhân từng mục, việc của người khác, số liệu phụ để trong file.
+- Có file hay link kèm theo thì tin chỉ giữ điều cần quyết, kết luận và hai ba dòng đáng lo nhất, chừng 120 chữ. Mỗi dòng nêu một điều kèm hậu quả của nó rồi dừng; nguyên nhân, cách sửa, việc của người khác, số liệu phụ để trong file.
 
 Báo cáo ba trang về lịch trực phòng khám, gửi trưởng khoa:
 
@@ -45,7 +45,7 @@ Người dùng nhờ tag mà tin dài hơn bốn dòng thì tách tên khỏi ch
 | Nội dung | Dạng |
 |---|---|
 | Vài ý ngang hàng | Gạch đầu dòng, các mục cùng một kiểu câu |
-| Việc làm theo thứ tự, câu hỏi cần trả lời | Đánh số theo đúng thứ tự làm |
+| Việc làm theo thứ tự, câu hỏi cần trả lời | Đánh số lại từ 1 theo đúng thứ tự làm, kể cả khi lời nhờ đánh số khác |
 | Từ ba thứ, mỗi thứ cùng ba thông tin trở lên | Bảng, cột số căn phải, trong chat tối đa bốn cột |
 | Trạng thái nhiều ticket của một người | Nhóm theo trạng thái: cần người nhận xử lý, đang làm, xong. Việc xong gộp chung một dòng nếu chỉ cần tên và link |
 | Lý do, lập luận | Câu văn liền |

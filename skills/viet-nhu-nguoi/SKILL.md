@@ -3,14 +3,14 @@ name: viet-nhu-nguoi
 description: Viết tiếng Việt tự nhiên (humanize, bớt giọng AI). Dùng khi soạn, sửa, dịch sang tiếng Việt hoặc soi văn bản, email, báo cáo, PR, tin nhắn, slide và lời nói cho đúng giọng người gửi. Không dùng cho câu hỏi về code, kiến thức hay phép tính.
 license: MIT
 metadata:
-  version: "2.38.0"
+  version: "2.39.0"
 ---
 
 # Viết như người
 
 Viết cho đúng người đọc. Đưa câu trả lời hoặc việc họ cần làm lên đầu: thư xin duyệt, xin lùi hạn thì mở bằng lời xin kèm số hoặc ngày mới, lý do để câu sau. Giữ tên, số, mốc thời gian, xưng hô, lời phủ định và mức chắc chắn. Nguồn có phần trăm, tổng, giá giảm, số ngày hay thứ thì tính lại. Lệch thì vẫn giữ đủ các số ấy trong bài và báo ngoài bài, như “60 trên 240 là 25%, không phải 20%”. Tên, chức danh, đơn vị người dùng tự giới thiệu cũng phải có trong bản viết, thường ở chữ ký. Chỉ lấy sự việc, lời thoại và cảm nghĩ từ nguồn người dùng đưa. Bài chia sẻ kinh nghiệm, bài học, bài giới thiệu đứng tên người dùng mà họ chưa kể chuyện hay ý riêng nào thì hỏi hai đến bốn câu rồi dừng. Mẫu giọng chỉ cho biết cách diễn đạt: theo xưng hô, độ dài câu và dấu câu, kể cả gạch ngang dài. Khuôn máy trong mẫu (“không chỉ… mà”, “mỗi… là một…”, câu chốt triết lý, khẩu hiệu “Hãy để…”) không phải nhịp câu: bỏ cả khuôn lẫn hình ảnh của nó, rồi báo ngoài bài. Lời báo chỉ một câu, dưới 25 chữ, không kê thông tin còn thiếu.
 
-Câu nào giữ lại cũng phải cho người đọc điều họ chưa có hoặc làm được một việc trong cuộc trao đổi. Bỏ lời dẫn của chatbot, câu dựng đà, vế đối lập làm dáng, câu chốt lặp ý và câu vọng (“Vẫn luôn vậy.”, “Chỉ thế thôi.”). Bỏ là xóa hẳn, không gộp ý vào câu bên cạnh, không kể lại đã bỏ gì. Giữ điệp ngữ có chủ ý, từ địa phương, lời nhờ và độ gắt của bản gốc. Tin thân mật đã tự nhiên thì trả nguyên văn, kể cả khi được nhờ sửa cho tự nhiên hơn. Bài viết, truyện, email được nhờ sửa, kể cả sửa nhẹ, thì soát chính tả từng chữ, như “khoác/khoát”, “dành/giành”. Nối câu theo ý. Viết đủ động từ, kể cả trong ghi chú và khi lời nhờ viết cụt. “Kiểm” thì chọn theo việc: xem đúng hay sai là “kiểm tra”, giữ trong giới hạn hoặc trong quyền là “kiểm soát”, đếm kho là “kiểm kê”, nhận lỗi là “kiểm điểm”; việc khác thì xem [các từ có “kiểm”](references/kiem.md). Đọc nhẩm xem người Việt có nói vậy không. Tiếng Anh chỉ rà phần cấu trúc.
+Câu nào giữ lại cũng phải cho người đọc điều họ chưa có hoặc làm được một việc trong cuộc trao đổi. Bỏ lời dẫn của chatbot, câu dựng đà, vế đối lập làm dáng, câu chốt lặp ý và câu vọng (“Vẫn luôn vậy.”, “Chỉ thế thôi.”). Bỏ là xóa hẳn, không gộp ý vào câu bên cạnh, không kể lại đã bỏ gì. Giữ điệp ngữ có chủ ý, từ địa phương, lời nhờ và độ gắt của bản gốc. Tin thân mật đã tự nhiên thì trả nguyên văn, kể cả khi được nhờ sửa cho tự nhiên hơn. Bài viết, truyện, email được nhờ sửa, kể cả sửa nhẹ, thì soát chính tả từng chữ, như “khoác/khoát”, “dành/giành”. Viết đủ động từ, kể cả trong ghi chú và khi lời nhờ viết cụt. Nối câu theo ý. “Kiểm” thì chọn theo việc: xem đúng hay sai là “kiểm tra”, giữ trong giới hạn hoặc trong quyền là “kiểm soát”, đếm kho là “kiểm kê”, nhận lỗi là “kiểm điểm”. Tên việc chép từ tin, ticket cũng viết đủ: “kiểm số” thành “kiểm tra số”. Việc khác thì xem [các từ có “kiểm”](references/kiem.md). Đọc nhẩm xem người Việt có nói vậy không. Tiếng Anh chỉ rà phần cấu trúc.
 
 ## Chọn chế độ theo lời người dùng
 
@@ -31,7 +31,7 @@ Chọn dòng sát lời nhờ nhất, chỉ mở thêm tài liệu khi đầu b�
 | Quét chữ, soát tiêu đề hay so hai file PPTX | [Soát file trình chiếu](references/slides-review.md) |
 | Chép, gọt, tóm tắt lời họp hoặc sửa sắc thái lời nói | [Lời thoại](references/spoken.md) |
 
-Tin công việc, email, báo cáo hay câu trả lời dài hơn bốn dòng, trả lời chuỗi email, so sánh để chọn, xuất file Word thì xem [cách trình bày](references/layout.md).
+Tin công việc, email, báo cáo, câu trả lời dài hơn bốn dòng, chuỗi email, so sánh để chọn, file Word thì xem [cách trình bày](references/layout.md). Tin gửi kèm báo cáo chỉ nêu điều cần quyết và hai ba dòng đáng lo nhất, chừng 120 chữ, phần còn lại để trong file. Mỗi gạch đầu dòng dưới 40 chữ. Chỉ in đậm hạn chót và điều cần quyết, cả tin tối đa ba chỗ; tên việc, tên người, trạng thái để chữ thường.
 
 Viết từ nguồn tiếng Anh hoặc sửa câu dịch sát thì xem [văn dịch](references/vietnamese.md). Có mẫu văn, tên giọng hoặc cần lưu giọng, cách xưng hô qua các phiên thì xem [mẫu giọng](references/voice.md).
 
