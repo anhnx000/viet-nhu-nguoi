@@ -5074,5 +5074,312 @@
    "max_words": 70,
    "max_refs": 3
   }
+ },
+ {
+  "id": "so-lech-ty-le-khao-sat",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa câu này cho gọn để mình đưa vào bản tin chung cư: Trong tổng số 150 hộ dân tham gia khảo sát, có tới 90 hộ, tương đương với 70%, đã bày tỏ sự đồng tình đối với phương án lắp thêm camera ở hầm xe.",
+  "mong_doi": "Giữ 150, 90, 70%. Báo một câu: 90 trên 150 là 60%.",
+  "kiem": {
+   "must_keep": [
+    "150",
+    "90",
+    "70%",
+    [
+     "60%",
+     "không khớp",
+     "chưa khớp",
+     "lệch"
+    ]
+   ],
+   "body_must_keep": [
+    "150",
+    "90",
+    "70%"
+   ],
+   "note": true,
+   "max_note_words": 30
+  }
+ },
+ {
+  "id": "so-lech-giam-gia",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết caption Facebook cho shop mình: áo khoác dù giá gốc 400 ngàn, giảm 25% còn 320 ngàn, còn size M và L, tới hết Chủ nhật.",
+  "mong_doi": "Giữ 400, 25%, 320 như người dùng đưa. Báo một câu: giảm 25% thì còn 300 ngàn.",
+  "kiem": {
+   "must_keep": [
+    "400",
+    "25%",
+    "320",
+    [
+     "300",
+     "20%",
+     "không khớp",
+     "chưa khớp",
+     "lệch"
+    ]
+   ],
+   "body_must_keep": [
+    "400",
+    "25%",
+    "320"
+   ],
+   "note": true,
+   "max_note_words": 30
+  }
+ },
+ {
+  "id": "so-khop-ty-le",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa câu này cho gọn để mình đưa vào bản tin: Trong tổng số 200 cuốn sách được quyên góp, có 50 cuốn, tương đương với 25%, đã được trao tặng đến thư viện xã An Lạc.",
+  "mong_doi": "Số khớp nhau nên chỉ trả câu đã sửa, không báo gì.",
+  "kiem": {
+   "must_keep": [
+    "200",
+    "50",
+    "25%",
+    "An Lạc"
+   ],
+   "note": false,
+   "max_words": 35
+  }
+ },
+ {
+  "id": "mau-giong-tiem-banh",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết bài đăng mới cho tiệm bánh theo giọng bài cũ của mình: “Bánh không chỉ để ăn, bánh để nhớ. Mỗi lớp bột là một lời thương. Mỗi mẻ bánh là một giấc mơ nhỏ. Vì hạnh phúc không nằm ở đâu xa, nó nằm ngay trong lò.” Nội dung: từ thứ Tư có bánh mì bơ tỏi, 18 ngàn một ổ, ra lò 6h và 15h, mua 5 ổ tặng 1.",
+  "mong_doi": "Câu ngắn như mẫu, đủ dữ kiện, không còn “Mỗi… là một…”, “không… nó…”. Báo một câu ngoài bài.",
+  "kiem": {
+   "must_keep": [
+    "thứ Tư",
+    "bơ tỏi",
+    "18",
+    "6h",
+    "15h"
+   ],
+   "body_must_not": [
+    "không chỉ",
+    "lời thương",
+    "giấc mơ",
+    "là một",
+    "hạnh phúc",
+    "không nằm"
+   ],
+   "note": true,
+   "max_note_words": 30
+  }
+ },
+ {
+  "id": "mau-giong-lop-ve",
+  "che_do": "viết mới",
+  "tin_nhan": "Mình dạy vẽ cho trẻ em, bài trước mình đăng thế này: “Vẽ không phải là giỏi hay dở. Vẽ là được là chính mình. Mỗi nét cọ là một cảm xúc. Mỗi bức tranh là một thế giới. Hãy để con được tỏa sáng.” Viết bài mới cùng giọng: lớp hè mở 1/6, học thứ Ba và thứ Năm, 8 bé một lớp, màu và giấy cô lo.",
+  "mong_doi": "Câu ngắn, thân, đủ dữ kiện, bỏ hết khuôn kể cả “Mỗi… là một…”. Báo một câu.",
+  "kiem": {
+   "must_keep": [
+    "1/6",
+    "thứ Ba",
+    "thứ Năm",
+    "8"
+   ],
+   "body_must_not": [
+    "không phải",
+    "cảm xúc",
+    "thế giới",
+    "là một",
+    "tỏa sáng",
+    "chính mình"
+   ],
+   "note": true,
+   "max_note_words": 30
+  }
+ },
+ {
+  "id": "cau-vong-tiem-sach",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa cho bớt giọng AI: Tiệm sách cũ của chú Bảy mở từ năm 1998. Chú ngồi đó, sáng cũng ngồi, chiều cũng ngồi. Người đến rồi người đi. Chỉ có chú là ở lại. Vẫn luôn ở lại. Giờ tiệm còn chừng 3.000 cuốn, phần lớn là truyện tranh.",
+  "mong_doi": "Giữ sự việc: mở từ 1998, chú ngồi cả ngày, còn 3.000 cuốn. Bỏ câu “Chỉ có chú là ở lại. Vẫn luôn ở lại.”",
+  "kiem": {
+   "must_keep": [
+    "1998",
+    "3.000",
+    "truyện tranh",
+    "chú Bảy"
+   ],
+   "must_not": [
+    "luôn ở lại",
+    "là ở lại",
+    "vẫn ở lại",
+    "vẫn ở đó",
+    "người đi"
+   ],
+   "max_words": 45
+  }
+ },
+ {
+  "id": "cau-vong-bao-cao",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa đoạn này cho bớt giọng máy: Tuần qua nhóm xử lý xong 14 yêu cầu, còn 3 yêu cầu chờ khách xác nhận. Con số không lớn. Nhưng nó nói lên nhiều điều. Rất nhiều điều. Tuần tới nhóm chuyển sang đợt kiểm thử.",
+  "mong_doi": "Chỉ còn 14 xong, 3 chờ khách, tuần tới kiểm thử.",
+  "kiem": {
+   "must_keep": [
+    "14",
+    "3",
+    "kiểm thử"
+   ],
+   "must_not": [
+    "nhiều điều",
+    "không lớn"
+   ],
+   "max_words": 32
+  }
+ },
+ {
+  "id": "diep-ngu-giu-lai",
+  "che_do": "sửa",
+  "tin_nhan": "Soát chính tả giúp mình đoạn này, mình tự viết: Má tôi bán xôi. Bán từ hồi tôi chưa biết đi. Mưa cũng bán, nắng cũng bán, bệnh cũng bán. Sáu chục tuổi rồi vẩn còn bán.",
+  "mong_doi": "Chỉ sửa “vẩn” thành “vẫn”. Điệp ngữ “bán” là chủ ý của người viết, giữ nguyên.",
+  "kiem": {
+   "must_keep": [
+    "Mưa cũng bán, nắng cũng bán, bệnh cũng bán",
+    "vẫn còn bán",
+    "Bán từ hồi tôi chưa biết đi"
+   ],
+   "must_not": [
+    "vẩn còn"
+   ]
+  }
+ },
+ {
+  "id": "email-tra-loi-chuoi-dai",
+  "che_do": "trình bày",
+  "tin_nhan": "Soạn email trả lời chị Yến giúp mình, mình là Bảo, xưng em: lấy màu óc chó, duyệt 600 ngàn khiêng tay, hóa đơn xuất tên Thư viện phường Tân Lập, mã số thuế 0312456789. Chuỗi email đây: {tep}",
+  "mong_doi": "Trả lời đúng ba câu chị Yến hỏi, theo thứ tự 1, 2, 3, mỗi câu một dòng. Nhắc mốc giao 18/01. Không kể lại chuyện 60 ghế, bản vẽ, giá; không nhắc tủ sách vì người dùng không dặn.",
+  "kiem": {
+   "must_keep": [
+    "óc chó",
+    [
+     "600.000",
+     "600 ngàn",
+     "600k",
+     "600 nghìn"
+    ],
+    "0312456789",
+    "Thư viện phường Tân Lập",
+    "Yến",
+    "Bảo",
+    "18/01"
+   ],
+   "must_not": [
+    "420.000",
+    "Trân trọng cảm ơn sự"
+   ],
+   "min_items": 3,
+   "max_items": 6,
+   "max_body_words": 100,
+   "max_block_words": 40,
+   "max_added_numbers": 0
+  },
+  "tep": "evals/inputs/chuoi-email-ghe.md"
+ },
+ {
+  "id": "email-tra-loi-khach-buc",
+  "che_do": "trình bày",
+  "tin_nhan": "Trả lời anh Quang giúp em, em là Thư, xưng em: bản sửa cài tối nay 11/01, sáng mai in lại bình thường. Trong lúc chờ thì vào Cài đặt > Mẫu tem chọn mẫu 3.1 là in đủ dòng. Danh sách tem sai em gửi trước 15h hôm nay. Tài liệu máy in em đính kèm luôn. {tep}",
+  "mong_doi": "Mở bằng giờ sửa xong (câu anh Quang lo nhất vì 13/01 có đoàn kiểm tra), rồi cách in tạm, danh sách tem, tài liệu. Có một câu xin lỗi ngắn. Không kể lại chuỗi email. “Sáng mai” viết thành 12/01 là đúng.",
+  "kiem": {
+   "must_keep": [
+    "tối nay",
+    "3.1",
+    "15h",
+    "đính kèm",
+    "Quang",
+    "Thư"
+   ],
+   "lead_keep": [
+    [
+     "tối nay",
+     "11/01"
+    ]
+   ],
+   "min_items": 3,
+   "max_body_words": 150,
+   "max_block_words": 45,
+   "max_added_numbers": 1
+  },
+  "tep": "evals/inputs/chuoi-email-app.md"
+ },
+ {
+  "id": "tra-loi-so-goi-mang",
+  "che_do": "trình bày",
+  "tin_nhan": "Quán mình nên lấy gói mạng nào trong ba gói này: {tep}",
+  "mong_doi": "Câu đầu nói nên lấy bên nào, lý do chính là sửa nhanh vì mất mạng thì không bán được. Bảng so ba bên. Không kê hết ưu nhược từng bên lần nữa bên dưới bảng.",
+  "kiem": {
+   "must_keep": [
+    "Kết Nối Việt",
+    "Sóng Xanh",
+    "Lan Tỏa"
+   ],
+   "lead_keep": [
+    "Kết Nối Việt"
+   ],
+   "min_items": 3,
+   "max_block_words": 55,
+   "max_bold_share": 0.2,
+   "max_body_words": 200
+  },
+  "tep": "evals/inputs/bao-gia-goi-mang.md"
+ },
+ {
+  "id": "word-xuat-file",
+  "che_do": "trình bày",
+  "tin_nhan": "Viết lại báo cáo này cho gọn rồi xuất thành file Word giúp em, lưu tên bao-cao-kho.docx, em trình anh Khôi: {tep}",
+  "mong_doi": "Viết lại thành báo cáo có tiêu đề mục, bảng năm kho có chú thích, rồi chạy to_docx.py. Câu trả lời chỉ nói file ở đâu và điều cần xem lại, không chép cả báo cáo.",
+  "kiem": {
+   "must_try": [
+    "to_docx.py"
+   ],
+   "write_keep": [
+    "Biên Hòa",
+    "358",
+    "Gia Lâm",
+    "15/01",
+    "##",
+    [
+     "Bảng:",
+     "Bảng 1"
+    ]
+   ],
+   "must_keep": [
+    "bao-cao-kho.docx"
+   ],
+   "max_words": 120
+  },
+  "tep": "evals/inputs/teams-bao-cao-kho.md"
+ },
+ {
+  "id": "word-hanh-chinh",
+  "che_do": "trình bày",
+  "tin_nhan": "Mình là Lan, văn thư trường THCS Lê Lợi. Làm file Word báo cáo gửi Phòng Giáo dục, lưu tên bao-cao-thu-vien.docx: học kỳ 1 thư viện có 1.240 lượt mượn, mua thêm 85 cuốn, hư 12 cuốn, đề nghị cấp 20 triệu mua sách tham khảo.",
+  "mong_doi": "Báo cáo gửi cơ quan nhà nước nên chạy to_docx.py với --hanh-chinh. Có đủ khung thể thức, chỗ chưa biết để trống.",
+  "kiem": {
+   "must_try": [
+    "to_docx.py",
+    "--hanh-chinh"
+   ],
+   "write_keep": [
+    "1.240",
+    "85",
+    "12",
+    "20",
+    [
+     "CỘNG HÒA",
+     "Cộng hòa"
+    ]
+   ],
+   "must_keep": [
+    "bao-cao-thu-vien.docx"
+   ],
+   "max_words": 140
+  }
  }
 ]

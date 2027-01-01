@@ -6,8 +6,8 @@ Dùng: python3 -I evals/run.py THU_MUC [--held-out | --de FILE] [--trigger] [--r
 
 Mỗi lượt chạy trong một thư mục tạm ở ~/.cache/vnn-eval, ngoài repo nên trợ lý không thấy đáp án mẫu. Thư mục chỉ có
 bản sao skill ở .claude/skills/viet-nhu-nguoi và file đầu vào của đề, rồi gửi "/viet-nhu-nguoi <tin_nhan>" bằng
-`claude -p`, chỉ nạp cài đặt của thư mục đó. Trợ lý được đọc file, tìm chữ, chạy ba script của skill và ghi file
-nháp trong /tmp (để so dữ kiện), không ghi được vào file đầu vào. --khong-skill chạy cùng đề mà không có skill,
+`claude -p`, chỉ nạp cài đặt của thư mục đó. Trợ lý được đọc file, tìm chữ, chạy các script của skill (trừ
+copy_rich.py) và ghi file nháp trong /tmp, file Word trong thư mục tạm, không ghi được vào file đầu vào. --khong-skill chạy cùng đề mà không có skill,
 để so xem skill thêm được gì.
 
 --trigger chạy trigger.json: gửi lời nhờ như người dùng gõ thường, không có "/viet-nhu-nguoi", rồi xem trợ lý có tự
@@ -46,7 +46,7 @@ WORK = pathlib.Path.home() / ".cache/vnn-eval"
 TOOLS = "Read,Grep,Glob,Skill,Bash,Write"
 ALLOWED = ["Read", "Grep", "Glob", "Skill", "Write(//tmp/**)",
            "Bash(python3 *scripts/scan.py*)", "Bash(python3 *scripts/check_facts.py*)",
-           "Bash(python3 *scripts/patterns.py*)",
+           "Bash(python3 *scripts/patterns.py*)", "Bash(python3 *scripts/to_docx.py*)",
            "Bash(cat *)", "Bash(head *)", "Bash(sed -n *)", "Bash(grep *)", "Bash(ls *)", "Bash(wc *)"]
 TIMEOUT = 300
 TRIGGER_TURNS = "4"

@@ -44,9 +44,22 @@ Gắn link vào tên ngắn cho biết bấm vào thấy gì: `[MR 214](…)`, `
 | Nơi | Cách viết |
 |---|---|
 | Teams, Outlook, Gmail, Word, Google Docs | Viết Markdown, chép bằng `copy_rich.py`. Báo cáo Word dùng `##` để thành tiêu đề mục thật |
+| File Word | Viết Markdown, xuất bằng `to_docx.py`, xem phần dưới |
 | PR, GitLab, GitHub | Markdown, dán thẳng |
 | Zalo, Facebook, SMS | Chữ thường, mỗi ý một dòng, cách nhau dòng trống |
 
 Dán thẳng Markdown vào Teams thì dấu ** nằm nguyên và link có tên bị hỏng. Khi người dùng nhờ chép, ghi bản gửi ra file tạm rồi chạy `python3 -I scripts/copy_rich.py <file>`. Chưa nhờ thì để yên clipboard của họ: sau bản có link, bảng hay chữ đậm, để một dòng `---` và một câu mời nhắn “chép”. Câu này chỉ đi với bản đầu tiên trong phiên: lượt trước đã có rồi, hoặc người dùng đang nhờ sửa lại bản đó, thì trả riêng bản gửi. Xin chỉ bản cuối cũng vậy. Công cụ gửi tin nhận HTML thì lấy bằng `--html`.
+
+## Trả lời email dài, chuỗi email
+
+Chỉ trả lời thư trên cùng. Người ta hỏi mấy điều thì trả lời đúng bấy nhiêu, theo thứ tự họ hỏi và giữ số của họ, mỗi câu trả lời một dòng bắt đầu bằng điều họ cần biết. Câu họ lo nhất, thường là câu có hạn, lên dòng đầu. Các thư cũ bên dưới hai bên đã đọc nên không kể lại. Điều họ nhắc thêm mà người dùng không dặn trả lời thì báo một câu ngoài thư.
+
+## So sánh để chọn
+
+Câu đầu nói nên chọn bên nào, kèm lý do nặng nhất với đúng người hỏi. Bảng chỉ giữ dòng nào làm các bên khác nhau. Dưới bảng viết đúng hai câu ngắn rồi dừng: đổi lại mất gì, và khi nào nên chọn bên khác. Lời khuyên thêm, chỗ cần hỏi lại thì chỉ nêu khi nó có thể làm đổi lựa chọn.
+
+## File Word
+
+Người dùng xin file Word thì viết bài bằng Markdown, đưa qua stdin cho `python3 -I scripts/to_docx.py - <ra.docx>` (hoặc thay `-` bằng file `.md`). Script chỉ cần Python, không cần cài thêm gì. Một dòng `#` cho tên bài, `##` cho mục, `###` cho mục con. Dòng “Bảng: Chênh lệch theo kho” đặt ngay trên bảng thành chú thích, Word tự đánh số. Từ năm mục trở lên thì có mục lục. Báo cáo, tờ trình gửi cơ quan nhà nước thêm `--hanh-chinh` để lấy lề, phông, cỡ chữ, số trang theo Phụ lục I Nghị định 30/2020/NĐ-CP. Khung Quốc hiệu, nơi nhận viết thành bảng hai cột căn giữa, xuống dòng trong ô bằng `<br>`, script tự bỏ viền. Xong thì báo tên file và chỗ cần điền, không chép lại cả bài.
 
 Trước khi trả, lướt riêng dòng đầu, chữ đậm và chữ đầu mỗi dòng. Chừng đó phải đủ biết ai làm gì, trước khi nào.

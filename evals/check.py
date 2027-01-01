@@ -89,7 +89,7 @@ def deliverable(reply):
 NOTE = re.compile(r"^\W*(?:ngoài (?:bài|thư|tin)|(?:mình|tôi|em) (?:giữ|bỏ|đã bỏ|tạm)|lưu ý|ghi chú|trước khi (?:đăng|gửi)|"
                   r"(?:bạn |cần |bạn cần )(?:xem|sửa|kiểm tra) lại|về giọng|số (?:liệu )?(?:chưa khớp|đang lệch)|có (?:hai|ba) chỗ|"
                   r"bản (?:trên|dưới))|khuôn|văn máy|máy viết|bản gốc|giữ nguyên (?:số|như)|(?:xem|kiểm tra) lại|"
-                  r"để nguyên (?:số|như|theo|trong|các)", re.I)
+                  r"để nguyên (?:số|như|theo|trong|các)|(?:sửa|xem|kiểm tra)(?: lại)? trước khi (?:đăng|gửi)", re.I)
 
 
 def split_note(reply):
@@ -172,6 +172,8 @@ def written(trace):
     """Chữ trợ lý đã ghi ra file bằng Write, Edit (lệnh chạy được); None nếu vết không giữ nội dung (Codex chỉ ghi tên file)."""
     parts = []
     for tool, data, ok in trace:
+        if tool == "Bash" and ok and isinstance(data, dict) and "to_docx.py" in str(data.get("command")):
+            parts.append(data["command"])  # nội dung file Word đưa thẳng vào script qua stdin
         if tool not in ("Write", "Edit") or not ok or not isinstance(data, dict):
             continue
         if "changes" in data:
@@ -289,7 +291,7 @@ def check(scenario, reply, root=ROOT, saved=None, commands=None):
         need(name in commands, f"không gọi {name}")
     for name in rules.get("must_not_try", []) if commands is not None else []:
         need(name not in commands, f"tự gọi {name} khi chưa được nhờ")
-    if {"body_must_keep", "body_must_not", "note"} & rules.keys():
+    if {"body_must_keep", "body_must_not", "note", "max_note_words"} & rules.keys():
         body, note = split_note(reply)
         flat = " ".join(body.split()).casefold()
         for fact in rules.get("body_must_keep", []):
@@ -299,6 +301,8 @@ def check(scenario, reply, root=ROOT, saved=None, commands=None):
             need(bad.casefold() not in flat, f"bản gửi còn \"{bad}\"")
         if "note" in rules:
             need(bool(note) == rules["note"], "không báo ngoài bài" if rules["note"] else "báo thừa ngoài bài")
+        if "max_note_words" in rules:  # lời báo để người nhờ quyết một việc, không phải bài giải thích
+            need(len(note.split()) <= rules["max_note_words"], f"lời báo {len(note.split())} chữ, quá {rules['max_note_words']}")
     if "min_refs" in rules:
         refs = len({n for groups in REF.findall(reply) for n in re.findall(r"\d+", "".join(groups))})
         need(refs >= rules["min_refs"], f"dẫn {refs} mục trong danh mục, cần từ {rules['min_refs']}")

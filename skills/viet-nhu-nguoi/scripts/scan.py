@@ -831,10 +831,17 @@ CHAT_POLITE = re.compile(
 
 CHAT_SHORT = 70  # chữ, cỡ bốn dòng trong khung chat Teams
 CHAT_BLOCK = 45  # chữ trong một dòng của tin, cỡ ba dòng rưỡi trên màn hình
+CHAT_LINK = 100  # ký tự; 19/469 mô tả issue, pull request người viết trước 11/2022 có link trần dài hơn mức này
+NAMED_LINK = re.compile(r"\[[^\]\n]+\]\(https?://[^)\s]+\)")
+BARE_LINK = re.compile(r"https?://[^\s<>)\]]+")
 
 
 def chat_checks(text, hits):
     """Chỉ chạy với --chat: tin nhắn trả lời mà viết như email hay văn bản."""
+    for no, line in enumerate(text.splitlines(), 1):  # prose_lines đã bỏ link nên phải đọc từ bài gốc
+        for url in BARE_LINK.findall(NAMED_LINK.sub("", line)):
+            if len(url) > CHAT_LINK:
+                hits.setdefault("link trần dài", []).append((no, f"{url[:40]}… ({len(url)} ký tự)"))
     lines = [(no, s) for no, s in prose_lines(text) if s.strip()]
     total = sum(len(s.split()) for _, s in lines)
     for no, s in lines:
@@ -924,7 +931,7 @@ WEIGHTS = {
     "từ vựng AI (en)": 2, "né là/có": 2, "danh hóa (vi)": 2, "thừa nghĩa (vi)": 2,
     "chuỗi \"của\"": 2, "việc/sự dày": 2, "\"Điều này\"/\"Nó\" mở câu": 2,
     "hứa suông": 2, "tiêu đề dạng nhãn": 2, "tiêu đề đếm số ý": 2, "số gạch đầu dòng đều": 2,
-    "lộ tên khung": 2, "tin nhắn định dạng như văn bản": 2, "tin nhắn khách sáo": 3, "tin nhắn dài": 2,
+    "lộ tên khung": 2, "tin nhắn định dạng như văn bản": 2, "tin nhắn khách sáo": 3, "tin nhắn dài": 2, "link trần dài": 2,
 }
 # Dấu hiệu cả bài: điểm cố định, không chia theo độ dài.
 FILLER_WORDS = [

@@ -24,7 +24,7 @@ LESSONS = {
     "anthropics/skills": "eval:sua-tin-gian-giu-nguyen",
     "DietrichGebert/ponytail": "chỗ nào không chỉ ra được dấu hiệu cụ thể thì trả về câu gốc",
     "nextlevelbuilder/ui-ux-pro-max-skill": "## Chọn chế độ theo lời người dùng",
-    "Graphify-Labs/graphify": "Nếu người dùng nhắc số mục, tra thẳng số đó",
+    "Graphify-Labs/graphify": "Người dùng nhắc số mục thì tra đúng mục đó",
     "garrytan/gstack": "Xong thì báo đã rà bao nhiêu mục",
     "JuliusBrussee/caveman": "scripts/check_facts.py <gốc> <mới>",
     "addyosmani/agent-skills": "thiếu nội dung chính thì hỏi trước",
@@ -183,7 +183,7 @@ class Evals(unittest.TestCase):
                  "max_added_numbers", "lead_keep", "must_word", "write_keep", "min_mean_sentence", "must_read", "must_not_read", "allow_read", "max_refs",
                  "max_block_words", "max_body_words", "max_raw_url", "min_items", "max_items", "max_bold_share", "no_markdown",
                  "write_not", "must_try", "must_not_try",
-                 "body_must_keep", "body_must_not", "note"}
+                 "body_must_keep", "body_must_not", "note", "max_note_words"}
         self.assertGreaterEqual(len(self.scenarios), 16)
         for sid, sc in self.scenarios.items():
             self.assertTrue(sc["tin_nhan"] and sc["mong_doi"], sid)

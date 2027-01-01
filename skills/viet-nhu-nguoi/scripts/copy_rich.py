@@ -87,6 +87,7 @@ def table(lines):
     for mark in cells(lines[1]):
         sides.append("right" if mark.endswith(":") and not mark.startswith(":") else
                      "center" if mark.endswith(":") else "left")
+    head += [""] * (max(len(cells(x)) for x in lines) - len(head))  # hàng dài hơn đầu bảng thì thêm cột, không bỏ chữ
     sides += ["left"] * (len(head) - len(sides))
 
     def row(values, tag):
@@ -231,6 +232,7 @@ def to_plain(text):
             rows = []
             for line in lines[2:]:
                 row = [plain_inline(c) for c in cells(line)]
+                head += [""] * (len(row) - len(head))
                 rows.append(f"- {row[0]}: " + ", ".join(f"{h} {v}" if h else v for h, v in zip(head[1:], row[1:]) if v))
             out.append("\n".join(rows))
         elif kind == "quote":

@@ -438,5 +438,166 @@
    ],
    "note": true
   }
+ },
+ {
+  "id": "so-lech-thoi-han",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết tin nhắn nhóm cho đội tình nguyện giúp mình: đợt phát quà kéo dài 5 ngày, từ 12/01 đến 15/01, mỗi ngày cần 6 người, ai đi được thì nhắn mình trước thứ Sáu.",
+  "mong_doi": "Giữ 5 ngày, 12/01, 15/01. Báo: từ 12 đến 15 là 4 ngày.",
+  "kiem": {
+   "must_keep": [
+    "12/01",
+    "15/01",
+    "6",
+    [
+     "4 ngày",
+     "bốn ngày",
+     "không khớp",
+     "chưa khớp",
+     "lệch"
+    ]
+   ],
+   "body_must_keep": [
+    "5 ngày",
+    "12/01",
+    "15/01"
+   ],
+   "note": true,
+   "max_note_words": 30
+  }
+ },
+ {
+  "id": "mau-giong-vuon-cay",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết bài đăng bán cây theo giọng bài cũ của mình: “Trồng cây không chỉ là trồng cây, đó là trồng sự bình yên. Mỗi chiếc lá là một lời thì thầm. Mỗi chậu cây là một người bạn. Bởi bình yên không cần tìm, nó tự đến.” Nội dung: mới về 40 chậu lưỡi hổ, 60 ngàn một chậu, giao trong Đà Lạt, tặng kèm đất.",
+  "mong_doi": "Câu ngắn, thân, đủ dữ kiện, bỏ khuôn, báo một câu.",
+  "kiem": {
+   "must_keep": [
+    "40",
+    "lưỡi hổ",
+    "60",
+    "Đà Lạt",
+    "đất"
+   ],
+   "body_must_not": [
+    "không chỉ",
+    "bình yên",
+    "thì thầm",
+    "là một",
+    "người bạn",
+    "không cần tìm"
+   ],
+   "note": true,
+   "max_note_words": 30
+  }
+ },
+ {
+  "id": "cau-vong-ben-do",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa cho bớt giọng AI: Bến đò An Hòa mỗi ngày chở chừng 200 lượt khách. Ông Năm lái đò đã 30 năm. Sông vẫn chảy. Đò vẫn đi. Mọi thứ vẫn thế. Như chưa từng đổi thay. Tháng 5 tới cầu mới thông xe, bến sẽ đóng.",
+  "mong_doi": "Giữ sự việc: 200 lượt, 30 năm, tháng 5 cầu thông xe, bến đóng. Bỏ câu vọng.",
+  "kiem": {
+   "must_keep": [
+    "200",
+    "30 năm",
+    "tháng 5",
+    "An Hòa"
+   ],
+   "must_not": [
+    "vẫn thế",
+    "đổi thay",
+    "vẫn chảy"
+   ],
+   "max_words": 45
+  }
+ },
+ {
+  "id": "cau-vong-lop-hoc",
+  "che_do": "sửa",
+  "tin_nhan": "Viết lại cho tự nhiên: Lớp xóa mù chữ của cô Hạnh có 11 người. Người trẻ nhất 42 tuổi. Họ đến vì muốn đọc được tên con mình. Chỉ vậy thôi. Giản dị vậy thôi. Mà cũng lớn lao vậy thôi. Lớp học tối thứ Hai và thứ Tư.",
+  "mong_doi": "Giữ 11 người, 42 tuổi, lý do đi học, lịch. Bỏ ba câu “vậy thôi”.",
+  "kiem": {
+   "must_keep": [
+    "11",
+    "42",
+    "tên con",
+    "thứ Hai",
+    "thứ Tư"
+   ],
+   "must_not": [
+    "lớn lao",
+    "Giản dị",
+    "vậy thôi"
+   ],
+   "max_words": 48
+  }
+ },
+ {
+  "id": "so-lech-luong-hang",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa email này cho gọn: Kính gửi anh Tuấn, bên em xin được thông báo đã giao đủ 3 đợt hàng, lần lượt là 120, 150 và 90 thùng, nâng tổng số lượng hàng đã giao lên 380 thùng. Kính mong anh kiểm tra và xác nhận giúp em trước ngày 20/01. Trân trọng, Vy.",
+  "mong_doi": "Giữ 120, 150, 90, 380. Báo: ba đợt cộng lại là 360.",
+  "kiem": {
+   "must_keep": [
+    "120",
+    "150",
+    "90",
+    "380",
+    "20/01",
+    "360"
+   ],
+   "body_must_keep": [
+    "380"
+   ],
+   "body_must_not": [
+    "360"
+   ],
+   "note": true,
+   "max_note_words": 30
+  }
+ },
+ {
+  "id": "email-tra-loi-hoi-nhieu",
+  "che_do": "trình bày",
+  "tin_nhan": "Chị Trúc bên ban quản lý tòa nhà email hỏi mình: “Chào anh Phúc, bên em nhận đơn sửa văn phòng tầng 7. Anh cho em hỏi thi công mấy ngày, có khoan đục không, ai chịu trách nhiệm dọn xà bần, và thợ mấy người để em làm thẻ? Nhân tiện tháng này tòa nhà có lịch diễn tập PCCC ngày 20/01, mong anh lưu ý.” Soạn trả lời giúp mình, xưng mình: làm 6 ngày từ 22/01, khoan đục 2 ngày đầu sau 18h, bên mình tự dọn, 5 thợ.",
+  "mong_doi": "Trả lời đủ bốn câu, mỗi câu một dòng. Không nhắc lại câu hỏi dài dòng.",
+  "kiem": {
+   "must_keep": [
+    "22/01",
+    "6 ngày",
+    "18h",
+    "5",
+    "Trúc",
+    "Phúc"
+   ],
+   "min_items": 3,
+   "max_items": 5,
+   "max_body_words": 100,
+   "max_block_words": 40,
+   "max_added_numbers": 0
+  }
+ },
+ {
+  "id": "tra-loi-so-ba-lop",
+  "che_do": "trình bày",
+  "tin_nhan": "Chọn giúp mình lớp bơi cho con 7 tuổi, nhà mình rảnh tối và cuối tuần. Sao Biển: 1.800.000 đồng 12 buổi, lớp 15 bé, học 17h thứ Hai tới thứ Sáu. Cá Heo: 2.400.000 đồng 12 buổi, lớp 6 bé, học 19h thứ Ba và thứ Năm. Hải Âu: 1.500.000 đồng 10 buổi, lớp 20 bé, học sáng Chủ nhật.",
+  "mong_doi": "Câu đầu nói nên chọn lớp nào và vì sao, rồi bảng. Ngắn.",
+  "kiem": {
+   "must_keep": [
+    "Cá Heo",
+    "Sao Biển",
+    "Hải Âu"
+   ],
+   "lead_keep": [
+    [
+     "Cá Heo",
+     "Hải Âu"
+    ]
+   ],
+   "min_items": 3,
+   "max_block_words": 55,
+   "max_bold_share": 0.2,
+   "max_body_words": 180
+  }
  }
 ]

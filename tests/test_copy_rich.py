@@ -25,6 +25,11 @@ class ToHtml(unittest.TestCase):
     def test_text_is_escaped(self):
         self.assertEqual(rich.to_html("a < b & <script>x</script>"), "<p>a &lt; b &amp; &lt;script&gt;x&lt;/script&gt;</p>")
 
+    def test_row_longer_than_header_keeps_every_cell(self):
+        text = "| Kho | Lệch |\n|---|---:|\n| Gia Lâm | 358 | chưa so |"
+        self.assertIn("chưa so", rich.to_html(text))
+        self.assertIn("chưa so", rich.to_plain(text))
+
     def test_only_web_and_mail_links_become_links(self):
         self.assertNotIn("<a", rich.to_html("[bấm](javascript:alert(1))"))
         self.assertIn('href="mailto:a@example.com"', rich.to_html("[gửi mail](mailto:a@example.com)"))

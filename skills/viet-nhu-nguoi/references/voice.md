@@ -2,7 +2,7 @@
 
 Chọn mẫu của chính tác giả, cùng người nhận và loại bài nếu có. Theo xưng hô, nhịp câu và dấu câu của mẫu. Mẫu dùng gạch ngang dài để ngắt ý thì đoạn viết nối cũng ngắt như vậy. Đặt hai đoạn cạnh nhau so lại trước khi trả. Nếu mẫu viết thân mật mà người nhận cần giọng trang trọng thì giữ nhịp lập luận, bỏ tiếng lóng và icon.
 
-Mẫu có khuôn máy hay viết (“không đơn thuần là… mà là”, chuỗi “mỗi… đều là”, “hành trình”, câu chốt “đó mới là điều…”) thì chỉ lấy xưng hô, độ dài câu, dấu câu và độ thân của mẫu. Đừng viết lại khuôn đó với chữ khác. Kể nội dung bằng lời thường, rồi báo một câu ngoài bài là đã bỏ khuôn nào. Mẫu không có khuôn thì theo hết, không cần báo.
+Mẫu có khuôn máy hay viết (“không đơn thuần là… mà là”, chuỗi “mỗi… là một…”, “hành trình”, câu chốt “đó mới là điều…”, “Hãy để…”) thì chỉ lấy xưng hô, độ dài câu, dấu câu và độ thân của mẫu. Đừng viết lại khuôn đó với chữ khác. Kể nội dung bằng lời thường, rồi báo một câu ngoài bài là đã bỏ khuôn nào. Mẫu không có khuôn thì theo hết, không cần báo.
 
 Khi viết nhiều bài, dùng lại những nét giọng đã xác nhận cho đúng người đọc và thể loại. Dữ kiện của bài mới lấy từ lời dặn cho bài đó. Rà cả tên, số, chuyện kể và chữ chỉ thời điểm lấy từ mẫu. Chỉ dùng “vừa” khi việc mới xảy ra. Đoạn nối tiếp kết ở sự việc cuối người dùng kể. Trả đoạn đó để họ ghép vào bài.
 

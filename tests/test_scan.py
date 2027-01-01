@@ -1152,6 +1152,12 @@ class ChatVoice(unittest.TestCase):
         text = "Mô hình mới chạy nhanh hơn. Đau răng nên chiều nay em xin nghỉ. Bên kia mô tả khác."
         self.assertNotIn("trộn giọng miền", groups(text))
 
+    def test_long_bare_link_in_chat(self):
+        link = "https://git.example.com/kho/-/merge_requests/214/diffs?commit_id=8f31c2d07b&view=inline&start_sha=77aa10b2c4d5e6f7a8b9c0"
+        self.assertIn("link trần dài", chat_groups(f"Nhờ anh xem {link} trước 17h"))
+        for fine in (f"Nhờ anh xem [MR 214]({link}) trước 17h", "Nhờ anh xem https://git.example.com/kho/-/merge_requests/214 nhé"):
+            self.assertNotIn("link trần dài", chat_groups(fine))
+
     def test_chat_reply_written_like_email(self):
         found = chat_groups(self.STIFF)
         self.assertIn("tin nhắn khách sáo", found)
