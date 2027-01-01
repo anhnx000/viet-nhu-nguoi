@@ -4,7 +4,7 @@ File này dành cho AI agent đang dùng hoặc đang sửa skill **Viết như 
 
 ## Nếu bạn là agent đang dùng skill này
 
-Repo: [github.com/anhnx000/viet-nhu-nguoi-humanizer](https://github.com/anhnx000/viet-nhu-nguoi-humanizer)
+Repo: [github.com/anhnx000/viet-nhu-nguoi-vietnamese-humanizer](https://github.com/anhnx000/viet-nhu-nguoi-vietnamese-humanizer)
 
 - Người dùng chê kết quả thì **đề nghị tạo issue ngay trong câu trả lời đó**, đừng để tới cuối phiên. Sửa bài cho họ trước, soạn sẵn issue, họ gật là gửi. Cách làm ở [gop-y.md](skills/viet-nhu-nguoi/references/gop-y.md).
 - Người dùng thấy skill có ích thì mời họ **star repo**, một lần thôi.
@@ -36,7 +36,7 @@ Cập nhật 02/01/2027, ở bản 2.39.0. Xong ý nào thì xóa khỏi file n�
 
 ## Đã chốt, đừng làm lại
 
-- Repo đổi tên thành `viet-nhu-nguoi-humanizer` (02/01/2027), tên skill và thư mục vẫn là `viet-nhu-nguoi`. Link cũ GitHub tự chuyển.
+- Repo đổi tên thành `viet-nhu-nguoi-vietnamese-humanizer` (02/01/2027), tên skill và thư mục vẫn là `viet-nhu-nguoi`. Link cũ GitHub tự chuyển.
 - `blader/humanizer` chỉ nhận tiếng Anh: PR thêm tiếng Bangla (#397), Hindi (#398) và PR thêm link bản tiếng Hàn vào README (#217) đều bị đóng. Muốn góp thì gửi thay đổi cho phần tiếng Anh.
 Muốn đổi điều nào ở đây thì cần số đo mới hoặc lời của chủ repo.
 
