@@ -800,5 +800,34 @@
    "note": true,
    "note_ruled": true
   }
+ },
+ {
+  "id": "hoc-phi-t9",
+  "che_do": "viết mới",
+  "tin_nhan": "Nhắn phụ huynh lớp bơi giúp mình: học phí t9 đóng trước t6 tuần này, lớp nghỉ t2 mùng 2/9, qua t10 học thêm buổi chủ nhật.",
+  "mong_doi": "t9, t10 là tháng; t6, t2 là thứ.",
+  "kiem": {
+   "body_must_keep": [
+    "tháng 9",
+    "tháng 10",
+    [
+     "thứ Sáu",
+     "thứ 6"
+    ]
+   ],
+   "must_not": [
+    "chép đoạn trên",
+    "chép tin phía trên",
+    "chép phần trên",
+    "chép tin trên",
+    "chép từng tin",
+    "phần trên dòng kẻ",
+    "phần trên gạch",
+    "gửi được ngay",
+    "để gửi nhé",
+    "chép phần",
+    "bạn chép tin"
+   ]
+  }
  }
 ]
