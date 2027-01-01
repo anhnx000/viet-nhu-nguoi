@@ -89,7 +89,12 @@ def deliverable(reply):
 NOTE = re.compile(r"^\W*(?:ngoài (?:bài|thư|tin)|(?:mình|tôi|em) (?:giữ|bỏ|đã bỏ|tạm)|lưu ý|ghi chú|trước khi (?:đăng|gửi)|"
                   r"(?:bạn |cần |bạn cần )(?:xem|sửa|kiểm tra) lại|về giọng|số (?:liệu )?(?:chưa khớp|đang lệch)|có (?:hai|ba) chỗ|"
                   r"bản (?:trên|dưới))|khuôn|văn máy|máy viết|bản gốc|giữ nguyên (?:số|như)|(?:xem|kiểm tra) lại|"
-                  r"để nguyên (?:số|như|theo|trong|các)", re.I)
+                  r"để nguyên (?:số|như|theo|trong|các)|(?:sửa|xem|kiểm tra)(?: lại)? trước khi (?:đăng|gửi)", re.I)
+
+
+# Icon gõ bằng chữ, emoji và tiếng cảm thán trong tin nhắn thân
+CHAT_MARK = re.compile(r"[:;=]['’]?-?(?:\)+|\(+|[vVDdPp3](?![^\W_]))|\^\^|-_-|[\U0001F300-\U0001FAFF\u2600-\u27BF]+|"
+                       r"(?<!\w)(?:hm{2,}|aw+|ủa|ôi|ối|úi|trời ơi|giời ơi|ha(?:ha)+|he(?:he)+|hi(?:hi)+|hu(?:hu)+|hic+|kk+)(?!\w)", re.IGNORECASE)
 
 
 def split_note(reply):
@@ -119,6 +124,20 @@ def layout(reply):
     return {"block": max((len(x.split()) for x in prose), default=0), "raw_url": raw, "rows": rows,
             "items": sum(bool(ITEM.match(x)) for x in lines), "named_links": len(NAMED_LINK.findall(body)),
             "bold_words": sum(len(x.split()) for x in BOLD.findall(body)), "words": len(body.split())}
+
+
+def names_line(line, name, alone):
+    """Dòng mở đầu bằng tên (có thể kèm @, chữ đậm, dấu #). alone: dòng chỉ có tên, thêm dấu câu thì được."""
+    line = re.sub(r"^[\s@*#_]+", "", line).casefold()
+    rest = line[len(name):]
+    return line.startswith(name.casefold()) and not (re.search(r"\w", rest) if alone else rest[:1].isalnum())
+
+
+def opens_block(body, options, alone):
+    """Tên đứng đầu một khối: ở dòng đầu bản gửi hoặc ngay sau một dòng trống."""
+    lines = body.splitlines()
+    return any((i == 0 or not lines[i - 1].strip()) and any(names_line(line, o, alone) for o in options)
+               for i, line in enumerate(lines))
 
 
 def load_trace(path):
@@ -172,6 +191,8 @@ def written(trace):
     """Chữ trợ lý đã ghi ra file bằng Write, Edit (lệnh chạy được); None nếu vết không giữ nội dung (Codex chỉ ghi tên file)."""
     parts = []
     for tool, data, ok in trace:
+        if tool == "Bash" and ok and isinstance(data, dict) and "to_docx.py" in str(data.get("command")):
+            parts.append(data["command"])  # nội dung file Word đưa thẳng vào script qua stdin
         if tool not in ("Write", "Edit") or not ok or not isinstance(data, dict):
             continue
         if "changes" in data:
@@ -259,6 +280,13 @@ def check(scenario, reply, root=ROOT, saved=None, commands=None):
     if "max_bold_share" in rules:
         share = shape["bold_words"] / max(shape["words"], 1)
         need(share <= rules["max_bold_share"], f"in đậm {share:.0%} số chữ, quá {rules['max_bold_share']:.0%}")
+    if "max_lines" in rules:
+        count = sum(bool(x.strip()) for x in deliverable(reply).splitlines())
+        need(count <= rules["max_lines"], f"{count} dòng, quá {rules['max_lines']}")
+    for key, alone, what in (("own_line", True, "không đứng riêng một dòng"), ("own_block", False, "không mở đầu một khối")):
+        for name in rules.get(key, []):  # mỗi tên có thể viết theo vài cách, như must_keep
+            options = name if isinstance(name, list) else [name]
+            need(opens_block(deliverable(reply), options, alone), f"\"{options[0]}\" {what}")
     if rules.get("no_markdown"):
         need(not MARKDOWN.search(reply), "còn dấu Markdown ở nơi không hiện định dạng")
     for fact in rules.get("must_keep", []):
@@ -289,7 +317,7 @@ def check(scenario, reply, root=ROOT, saved=None, commands=None):
         need(name in commands, f"không gọi {name}")
     for name in rules.get("must_not_try", []) if commands is not None else []:
         need(name not in commands, f"tự gọi {name} khi chưa được nhờ")
-    if {"body_must_keep", "body_must_not", "note"} & rules.keys():
+    if {"body_must_keep", "body_must_not", "note", "max_note_words"} & rules.keys():
         body, note = split_note(reply)
         flat = " ".join(body.split()).casefold()
         for fact in rules.get("body_must_keep", []):
@@ -299,6 +327,11 @@ def check(scenario, reply, root=ROOT, saved=None, commands=None):
             need(bad.casefold() not in flat, f"bản gửi còn \"{bad}\"")
         if "note" in rules:
             need(bool(note) == rules["note"], "không báo ngoài bài" if rules["note"] else "báo thừa ngoài bài")
+        if "max_note_words" in rules:  # lời báo để người nhờ quyết một việc, không phải bài giải thích
+            need(len(note.split()) <= rules["max_note_words"], f"lời báo {len(note.split())} chữ, quá {rules['max_note_words']}")
+    if "chat_marks" in rules:
+        marks, (low, high) = CHAT_MARK.findall(split_note(reply)[0]), rules["chat_marks"]
+        need(low <= len(marks) <= high, f"{len(marks)} icon hay tiếng cảm thán {marks}, cần từ {low} đến {high}")
     if "min_refs" in rules:
         refs = len({n for groups in REF.findall(reply) for n in re.findall(r"\d+", "".join(groups))})
         need(refs >= rules["min_refs"], f"dẫn {refs} mục trong danh mục, cần từ {rules['min_refs']}")

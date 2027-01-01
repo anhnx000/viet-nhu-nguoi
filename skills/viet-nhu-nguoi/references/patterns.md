@@ -624,7 +624,7 @@ Tin nhắn trả lời bạn bè, đồng nghiệp thân thì người nhận bi
 > U là trời ý tưởng đỉnh nóc kịch trần luôn á 🔥🔥 chưa có nha bà, để tui gét gô làm liền, slay quá trời ✨
 **Sau:**
 > chưa :v excel để làm sau 🌱
-**Sửa:** Lấy icon và ngữ điệu từ các lượt của chính người dùng trong 30 lượt gần nhất: chữ lóng, kiểu cười, emoji nào có thì mới dùng, và dùng thưa như vậy. Giữ hồ sơ đó cho mọi tin sau trong phiên. Không có lượt nào để học thì viết đời thường, không lóng, không icon.
+**Sửa:** Lấy icon và ngữ điệu từ các lượt của chính người dùng trong 30 lượt gần nhất: chữ lóng, kiểu cười, emoji nào có thì mới dùng, và dùng thưa như vậy. Giữ hồ sơ đó cho mọi tin sau trong phiên. Không có lượt nào để học thì viết đời thường. Gửi bạn bè, các em, cấp dưới chuyện thường ngày thì thêm một icon gõ chữ hoặc một tiếng cảm thán, xem `references/chat.md`.
 
 ### 65. Giả giọng miền: trộn vùng, nhại phát âm, tự rải
 **Dấu hiệu:** một tin có cả "rứa" (Trung), "nghen" (Nam), "giời ơi" (Bắc); viết theo phát âm cả câu ("dzậy dzồi dzô"); tự thêm giọng miền khi người dùng không nói thế, hoặc đoán vùng từ tên, quê quán.

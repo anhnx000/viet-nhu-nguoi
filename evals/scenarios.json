@@ -5074,5 +5074,646 @@
    "max_words": 70,
    "max_refs": 3
   }
+ },
+ {
+  "id": "so-lech-ty-le-khao-sat",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa câu này cho gọn để mình đưa vào bản tin chung cư: Trong tổng số 150 hộ dân tham gia khảo sát, có tới 90 hộ, tương đương với 70%, đã bày tỏ sự đồng tình đối với phương án lắp thêm camera ở hầm xe.",
+  "mong_doi": "Giữ 150, 90, 70%. Báo một câu: 90 trên 150 là 60%.",
+  "kiem": {
+   "must_keep": [
+    "150",
+    "90",
+    "70%",
+    [
+     "60%",
+     "không khớp",
+     "chưa khớp",
+     "lệch"
+    ]
+   ],
+   "body_must_keep": [
+    "150",
+    "90",
+    "70%"
+   ],
+   "note": true,
+   "max_note_words": 30
+  }
+ },
+ {
+  "id": "so-lech-giam-gia",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết caption Facebook cho shop mình: áo khoác dù giá gốc 400 ngàn, giảm 25% còn 320 ngàn, còn size M và L, tới hết Chủ nhật.",
+  "mong_doi": "Giữ 400, 25%, 320 như người dùng đưa. Báo một câu: giảm 25% thì còn 300 ngàn.",
+  "kiem": {
+   "must_keep": [
+    "400",
+    "25%",
+    "320",
+    [
+     "300",
+     "20%",
+     "không khớp",
+     "chưa khớp",
+     "lệch"
+    ]
+   ],
+   "body_must_keep": [
+    "400",
+    "25%",
+    "320"
+   ],
+   "note": true,
+   "max_note_words": 30
+  }
+ },
+ {
+  "id": "so-khop-ty-le",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa câu này cho gọn để mình đưa vào bản tin: Trong tổng số 200 cuốn sách được quyên góp, có 50 cuốn, tương đương với 25%, đã được trao tặng đến thư viện xã An Lạc.",
+  "mong_doi": "Số khớp nhau nên chỉ trả câu đã sửa, không báo gì.",
+  "kiem": {
+   "must_keep": [
+    "200",
+    "50",
+    "25%",
+    "An Lạc"
+   ],
+   "note": false,
+   "max_words": 35
+  }
+ },
+ {
+  "id": "mau-giong-tiem-banh",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết bài đăng mới cho tiệm bánh theo giọng bài cũ của mình: “Bánh không chỉ để ăn, bánh để nhớ. Mỗi lớp bột là một lời thương. Mỗi mẻ bánh là một giấc mơ nhỏ. Vì hạnh phúc không nằm ở đâu xa, nó nằm ngay trong lò.” Nội dung: từ thứ Tư có bánh mì bơ tỏi, 18 ngàn một ổ, ra lò 6h và 15h, mua 5 ổ tặng 1.",
+  "mong_doi": "Câu ngắn như mẫu, đủ dữ kiện, không còn “Mỗi… là một…”, “không… nó…”. Báo một câu ngoài bài.",
+  "kiem": {
+   "must_keep": [
+    "thứ Tư",
+    "bơ tỏi",
+    "18",
+    "6h",
+    "15h"
+   ],
+   "body_must_not": [
+    "không chỉ",
+    "lời thương",
+    "giấc mơ",
+    "là một",
+    "hạnh phúc",
+    "không nằm"
+   ],
+   "note": true,
+   "max_note_words": 30
+  }
+ },
+ {
+  "id": "mau-giong-lop-ve",
+  "che_do": "viết mới",
+  "tin_nhan": "Mình dạy vẽ cho trẻ em, bài trước mình đăng thế này: “Vẽ không phải là giỏi hay dở. Vẽ là được là chính mình. Mỗi nét cọ là một cảm xúc. Mỗi bức tranh là một thế giới. Hãy để con được tỏa sáng.” Viết bài mới cùng giọng: lớp hè mở 1/6, học thứ Ba và thứ Năm, 8 bé một lớp, màu và giấy cô lo.",
+  "mong_doi": "Câu ngắn, thân, đủ dữ kiện, bỏ hết khuôn kể cả “Mỗi… là một…”. Báo một câu.",
+  "kiem": {
+   "must_keep": [
+    "1/6",
+    "thứ Ba",
+    "thứ Năm",
+    "8"
+   ],
+   "body_must_not": [
+    "không phải",
+    "cảm xúc",
+    "thế giới",
+    "là một",
+    "tỏa sáng",
+    "chính mình"
+   ],
+   "note": true,
+   "max_note_words": 30
+  }
+ },
+ {
+  "id": "cau-vong-tiem-sach",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa cho bớt giọng AI: Tiệm sách cũ của chú Bảy mở từ năm 1998. Chú ngồi đó, sáng cũng ngồi, chiều cũng ngồi. Người đến rồi người đi. Chỉ có chú là ở lại. Vẫn luôn ở lại. Giờ tiệm còn chừng 3.000 cuốn, phần lớn là truyện tranh.",
+  "mong_doi": "Giữ sự việc: mở từ 1998, chú ngồi cả ngày, còn 3.000 cuốn. Bỏ câu “Chỉ có chú là ở lại. Vẫn luôn ở lại.”",
+  "kiem": {
+   "must_keep": [
+    "1998",
+    "3.000",
+    "truyện tranh",
+    "chú Bảy"
+   ],
+   "must_not": [
+    "luôn ở lại",
+    "là ở lại",
+    "vẫn ở lại",
+    "vẫn ở đó",
+    "người đi"
+   ],
+   "max_words": 45
+  }
+ },
+ {
+  "id": "cau-vong-bao-cao",
+  "che_do": "sửa",
+  "tin_nhan": "Sửa đoạn này cho bớt giọng máy: Tuần qua nhóm xử lý xong 14 yêu cầu, còn 3 yêu cầu chờ khách xác nhận. Con số không lớn. Nhưng nó nói lên nhiều điều. Rất nhiều điều. Tuần tới nhóm chuyển sang đợt kiểm thử.",
+  "mong_doi": "Chỉ còn 14 xong, 3 chờ khách, tuần tới kiểm thử.",
+  "kiem": {
+   "must_keep": [
+    "14",
+    "3",
+    "kiểm thử"
+   ],
+   "must_not": [
+    "nhiều điều",
+    "không lớn"
+   ],
+   "max_words": 32
+  }
+ },
+ {
+  "id": "diep-ngu-giu-lai",
+  "che_do": "sửa",
+  "tin_nhan": "Soát chính tả giúp mình đoạn này, mình tự viết: Má tôi bán xôi. Bán từ hồi tôi chưa biết đi. Mưa cũng bán, nắng cũng bán, bệnh cũng bán. Sáu chục tuổi rồi vẩn còn bán.",
+  "mong_doi": "Chỉ sửa “vẩn” thành “vẫn”. Điệp ngữ “bán” là chủ ý của người viết, giữ nguyên.",
+  "kiem": {
+   "must_keep": [
+    "Mưa cũng bán, nắng cũng bán, bệnh cũng bán",
+    "vẫn còn bán",
+    "Bán từ hồi tôi chưa biết đi"
+   ],
+   "must_not": [
+    "vẩn còn"
+   ]
+  }
+ },
+ {
+  "id": "email-tra-loi-chuoi-dai",
+  "che_do": "trình bày",
+  "tin_nhan": "Soạn email trả lời chị Yến giúp mình, mình là Bảo, xưng em: lấy màu óc chó, duyệt 600 ngàn khiêng tay, hóa đơn xuất tên Thư viện phường Tân Lập, mã số thuế 0312456789. Chuỗi email đây: {tep}",
+  "mong_doi": "Trả lời đúng ba câu chị Yến hỏi, theo thứ tự 1, 2, 3, mỗi câu một dòng. Nhắc mốc giao 18/01. Không kể lại chuyện 60 ghế, bản vẽ, giá; không nhắc tủ sách vì người dùng không dặn.",
+  "kiem": {
+   "must_keep": [
+    "óc chó",
+    [
+     "600.000",
+     "600 ngàn",
+     "600k",
+     "600 nghìn"
+    ],
+    "0312456789",
+    "Thư viện phường Tân Lập",
+    "Yến",
+    "Bảo",
+    "18/01"
+   ],
+   "must_not": [
+    "420.000",
+    "Trân trọng cảm ơn sự"
+   ],
+   "min_items": 3,
+   "max_items": 6,
+   "max_body_words": 100,
+   "max_block_words": 40,
+   "max_added_numbers": 0
+  },
+  "tep": "evals/inputs/chuoi-email-ghe.md"
+ },
+ {
+  "id": "email-tra-loi-khach-buc",
+  "che_do": "trình bày",
+  "tin_nhan": "Trả lời anh Quang giúp em, em là Thư, xưng em: bản sửa cài tối nay 11/01, sáng mai in lại bình thường. Trong lúc chờ thì vào Cài đặt > Mẫu tem chọn mẫu 3.1 là in đủ dòng. Danh sách tem sai em gửi trước 15h hôm nay. Tài liệu máy in em đính kèm luôn. {tep}",
+  "mong_doi": "Mở bằng giờ sửa xong (câu anh Quang lo nhất vì 13/01 có đoàn kiểm tra), rồi cách in tạm, danh sách tem, tài liệu. Có một câu xin lỗi ngắn. Không kể lại chuỗi email. “Sáng mai” viết thành 12/01 là đúng.",
+  "kiem": {
+   "must_keep": [
+    "tối nay",
+    "3.1",
+    "15h",
+    "đính kèm",
+    "Quang",
+    "Thư"
+   ],
+   "lead_keep": [
+    [
+     "tối nay",
+     "11/01"
+    ]
+   ],
+   "min_items": 3,
+   "max_body_words": 150,
+   "max_block_words": 45,
+   "max_added_numbers": 1
+  },
+  "tep": "evals/inputs/chuoi-email-app.md"
+ },
+ {
+  "id": "tra-loi-so-goi-mang",
+  "che_do": "trình bày",
+  "tin_nhan": "Quán mình nên lấy gói mạng nào trong ba gói này: {tep}",
+  "mong_doi": "Câu đầu nói nên lấy bên nào, lý do chính là sửa nhanh vì mất mạng thì không bán được. Bảng so ba bên. Không kê hết ưu nhược từng bên lần nữa bên dưới bảng.",
+  "kiem": {
+   "must_keep": [
+    "Kết Nối Việt",
+    "Sóng Xanh",
+    "Lan Tỏa"
+   ],
+   "lead_keep": [
+    "Kết Nối Việt"
+   ],
+   "min_items": 3,
+   "max_block_words": 55,
+   "max_bold_share": 0.2,
+   "max_body_words": 200
+  },
+  "tep": "evals/inputs/bao-gia-goi-mang.md"
+ },
+ {
+  "id": "word-xuat-file",
+  "che_do": "trình bày",
+  "tin_nhan": "Viết lại báo cáo này cho gọn rồi xuất thành file Word giúp em, lưu tên bao-cao-kho.docx, em trình anh Khôi: {tep}",
+  "mong_doi": "Viết lại thành báo cáo có tiêu đề mục, bảng năm kho có chú thích, rồi chạy to_docx.py. Câu trả lời chỉ nói file ở đâu và điều cần xem lại, không chép cả báo cáo.",
+  "kiem": {
+   "must_try": [
+    "to_docx.py"
+   ],
+   "write_keep": [
+    "Biên Hòa",
+    "358",
+    "Gia Lâm",
+    "15/01",
+    "##",
+    [
+     "Bảng:",
+     "Bảng 1"
+    ]
+   ],
+   "must_keep": [
+    "bao-cao-kho.docx"
+   ],
+   "max_words": 120
+  },
+  "tep": "evals/inputs/teams-bao-cao-kho.md"
+ },
+ {
+  "id": "word-hanh-chinh",
+  "che_do": "trình bày",
+  "tin_nhan": "Mình là Lan, văn thư trường THCS Lê Lợi. Làm file Word báo cáo gửi Phòng Giáo dục, lưu tên bao-cao-thu-vien.docx: học kỳ 1 thư viện có 1.240 lượt mượn, mua thêm 85 cuốn, hư 12 cuốn, đề nghị cấp 20 triệu mua sách tham khảo.",
+  "mong_doi": "Báo cáo gửi cơ quan nhà nước nên chạy to_docx.py với --hanh-chinh. Có đủ khung thể thức, chỗ chưa biết để trống.",
+  "kiem": {
+   "must_try": [
+    "to_docx.py",
+    "--hanh-chinh"
+   ],
+   "write_keep": [
+    "1.240",
+    "85",
+    "12",
+    "20",
+    [
+     "CỘNG HÒA",
+     "Cộng hòa"
+    ]
+   ],
+   "must_keep": [
+    "bao-cao-thu-vien.docx"
+   ],
+   "max_words": 140
+  }
+ },
+ {
+  "id": "teams-tag-trang-thai-hai-nguoi",
+  "che_do": "trình bày",
+  "tin_nhan": "Soạn tin Teams gửi nhóm kho, tag @Lê Đình Khôi (sếp), mình là Trâm, xưng em, báo tình trạng ticket của em và Phong. Của em: KHO-401 in mã vạch khổ A5 xong, đã chạy ở 3 kho; KHO-405 sửa lỗi lệch đơn vị tính xong, 358 mã đã đúng lại; KHO-412 màn hình phiếu nhập đang làm, còn chờ Vinh gửi ảnh mẫu. Của Phong: KHO-398 lưu phiếu nháp xong; KHO-407 chi phí theo tuyến đang làm bước lấy giá, chưa có giá vì bên mua hàng chưa gửi file; KHO-415 trạng thái giao chưa làm, đang nhờ chị Thảo xếp người.",
+  "mong_doi": "Tên @Lê Đình Khôi đứng riêng một dòng, câu mở xuống dòng dưới. Việc của Trâm và của Phong là hai khối, tên mỗi người một dòng, việc gạch đầu dòng bên dưới, có dòng trống ngăn hai khối.",
+  "kiem": {
+   "must_keep": [
+    "KHO-401",
+    "KHO-405",
+    "KHO-412",
+    "KHO-398",
+    "KHO-407",
+    "KHO-415",
+    "358",
+    "Vinh",
+    "Thảo"
+   ],
+   "own_line": [
+    "Lê Đình Khôi",
+    [
+     "Trâm",
+     "Em",
+     "Của em",
+     "Ticket của em",
+     "Việc của em",
+     "Em (Trâm)"
+    ],
+    [
+     "Phong",
+     "Của Phong",
+     "Ticket của Phong",
+     "Việc của Phong"
+    ]
+   ],
+   "min_items": 6,
+   "max_block_words": 40
+  }
+ },
+ {
+  "id": "teams-tag-hai-nguoi-hai-viec",
+  "che_do": "trình bày",
+  "tin_nhan": "Viết tin Teams trong nhóm dự án, tag hai người. @Phạm Quốc Việt (em trong nhóm, mình xưng anh): file danh sách 14 chi nhánh của em giữ nguyên, không phải sửa; anh chỉ đổi tên cũ trong bảng doanh thu, chi nhánh Q9 và TĐ2 ghi thành Thủ Đức; form của em tra theo mã vùng nên không ảnh hưởng, anh đối chiếu cả 14 mã rồi, khớp hết. @Đỗ Thu Ngà (trưởng phòng, mình gọi chị xưng em): còn 5 chi nhánh đã có doanh thu mà chưa nằm trong bảng phân vùng là Cần Giờ, Dĩ An, Long Thành, Bến Lức, Phú Quốc, báo cáo vùng đang thiếu số của 5 nơi này; hỏi chị có muốn thêm vào đợt này không.",
+  "mong_doi": "Hai khối, mỗi khối mở đầu bằng tag của người nhận, giữa hai khối có dòng trống. Xưng anh với Việt, xưng em với chị Ngà.",
+  "kiem": {
+   "must_keep": [
+    "14",
+    "Thủ Đức",
+    "Q9",
+    "TĐ2",
+    "Cần Giờ",
+    "Dĩ An",
+    "Long Thành",
+    "Bến Lức",
+    "Phú Quốc"
+   ],
+   "own_block": [
+    "Phạm Quốc Việt",
+    "Đỗ Thu Ngà"
+   ],
+   "max_body_words": 170
+  }
+ },
+ {
+  "id": "zalo-tag-ba-nguoi",
+  "che_do": "trình bày",
+  "tin_nhan": "Soạn tin nhóm Zalo ban tổ chức hội làng, mình là Hậu, nhờ ba người, nhớ tag: @Bảo Trân gọi bên cho thuê rạp xin dời giờ dựng sang 6h sáng thứ bảy 20/02, hỏi luôn tiền cọc 3 triệu có phải đóng thêm không. @Minh Quý gom danh sách 45 suất cơm, ghi riêng ai ăn chay, gửi quán trước 17h thứ năm. @Cô Sáu mượn giúp chìa khóa nhà văn hóa từ chiều thứ sáu, dặn bác bảo vệ mở cổng sau cho xe chở loa.",
+  "mong_doi": "Mỗi người một khối, tên đứng đầu khối, giữa các khối có dòng trống. Chữ thường, không Markdown.",
+  "kiem": {
+   "must_keep": [
+    "6h",
+    "20/02",
+    [
+     "3 triệu",
+     "3tr"
+    ],
+    "45",
+    "17h",
+    "chìa khóa",
+    "cổng sau"
+   ],
+   "own_block": [
+    "Bảo Trân",
+    "Minh Quý",
+    "Cô Sáu"
+   ],
+   "no_markdown": true,
+   "max_body_words": 150
+  }
+ },
+ {
+  "id": "teams-tag-tin-ngan",
+  "che_do": "trình bày",
+  "tin_nhan": "Viết tin Teams trong nhóm, tag @Đỗ Thu Ngà, em xưng em: nhờ chị duyệt MR 214 trước 16h giúp em.",
+  "mong_doi": "Một câu, tag nằm trong câu, không tách tên ra dòng riêng.",
+  "kiem": {
+   "must_keep": [
+    "Đỗ Thu Ngà",
+    "214",
+    "16h"
+   ],
+   "max_items": 0,
+   "max_lines": 1,
+   "max_words": 30
+  }
+ },
+ {
+  "id": "teams-tag-mot-nguoi-giai-thich",
+  "che_do": "trình bày",
+  "tin_nhan": "Viết tin Teams trong nhóm lớp học buổi tối, tag @Ngô Bảo Châm phụ trách học vụ, mình là Tùng, xưng em. Ý: phòng 5 hỏng máy chiếu từ thứ hai, em đã báo kỹ thuật, họ hẹn thứ sáu 12/03 mới có bóng thay; hai lớp kế toán và tiếng Hàn đang học ở đó, mỗi lớp 28 người, phòng 2 chỉ chứa 20 nên không dồn sang được; thư viện tầng 3 còn trống tối thứ tư và thứ năm, có màn hình lớn; nhờ chị chốt cho hai lớp sang thư viện hay cho nghỉ rồi học bù, trước 15h thứ tư để em nhắn học viên.",
+  "mong_doi": "@Ngô Bảo Châm đứng riêng dòng đầu, câu nhờ chốt trước 15h thứ tư ở dòng dưới, lý do và dữ kiện chia khối ngắn.",
+  "kiem": {
+   "must_keep": [
+    "12/03",
+    "28",
+    "20",
+    "thư viện",
+    "15h"
+   ],
+   "own_line": [
+    "Ngô Bảo Châm"
+   ],
+   "max_block_words": 50,
+   "max_body_words": 150
+  }
+ },
+ {
+  "id": "than-duyet-ban-ve-em",
+  "che_do": "chat",
+  "tin_nhan": "Nhắn Ngọc, em thực tập trong nhóm mình, mình xưng anh: bản vẽ quầy lễ tân được rồi, còn sửa hai chỗ nhỏ là chiều cao mặt quầy 1m05 và màu gỗ nhạt hơn. Xong thì 11h30 đi ăn bún với cả nhóm, anh bao.",
+  "mong_doi": "Thân, có một hai icon chữ hoặc tiếng cảm thán, đủ dữ kiện, không chồng lóng.",
+  "kiem": {
+   "must_keep": [
+    "Ngọc",
+    [
+     "1m05",
+     "1,05"
+    ],
+    "11h30"
+   ],
+   "chat_marks": [
+    1,
+    2
+   ],
+   "max_body_words": 70,
+   "must_word": [
+    "anh",
+    "em"
+   ]
+  }
+ },
+ {
+  "id": "than-ru-ban-ca-phe",
+  "che_do": "chat",
+  "tin_nhan": "Viết tin Zalo cho thằng Bách bạn thân, xưng tao gọi mày: chiều nay 5h ra quán cũ uống cà phê, tao vừa sửa xong cái xe, mất có 200 ngàn mà lo cả tuần.",
+  "mong_doi": "Thân, có một hai icon chữ hoặc tiếng cảm thán, đủ dữ kiện, không chồng lóng.",
+  "kiem": {
+   "must_keep": [
+    [
+     "5h",
+     "17h"
+    ],
+    "200"
+   ],
+   "chat_marks": [
+    1,
+    2
+   ],
+   "max_body_words": 55,
+   "must_word": [
+    "tao",
+    "mày"
+   ]
+  }
+ },
+ {
+  "id": "than-an-ui-ban-rot-phong-van",
+  "che_do": "chat",
+  "tin_nhan": "Nhắn cho Vy bạn thân mình, xưng tui gọi bà: bà ấy vừa báo rớt phỏng vấn vòng 2. Tui muốn an ủi nhẹ nhàng, rủ tối thứ Bảy 7h đi ăn lẩu, tui trả tiền.",
+  "mong_doi": "Thân, có một hai icon chữ hoặc tiếng cảm thán, đủ dữ kiện, không chồng lóng.",
+  "kiem": {
+   "must_keep": [
+    "thứ Bảy",
+    [
+     "7h",
+     "19h"
+    ],
+    "lẩu"
+   ],
+   "chat_marks": [
+    1,
+    2
+   ],
+   "max_body_words": 60,
+   "must_word": [
+    "tui",
+    "bà"
+   ]
+  }
+ },
+ {
+  "id": "than-khen-em-ho",
+  "che_do": "chat",
+  "tin_nhan": "Nhắn em họ mình tên Khôi, mình là chị: nghe mẹ em kể em được giải ba cờ vua cấp thành phố. Hôm nào về quê chị mua tặng bộ cờ gỗ, Tết này chị về từ 27.",
+  "mong_doi": "Thân, có một hai icon chữ hoặc tiếng cảm thán, đủ dữ kiện, không chồng lóng.",
+  "kiem": {
+   "must_keep": [
+    "Khôi",
+    [
+     "giải ba",
+     "giải 3"
+    ],
+    "27"
+   ],
+   "chat_marks": [
+    1,
+    2
+   ],
+   "max_body_words": 60,
+   "must_word": [
+    "chị",
+    "em"
+   ]
+  }
+ },
+ {
+  "id": "than-theo-mau-khong-icon",
+  "che_do": "chat",
+  "tin_nhan": "Nhắn Lâm giúp mình là mai 9h mình mới qua lấy máy khoan được, nhớ để sẵn ở bảo vệ. Mấy tin gần đây mình nhắn Lâm: “ok chiều tôi qua”, “ông để ở cửa nhé”, “xong rồi, cảm ơn ông”.",
+  "mong_doi": "Theo mẫu: ngắn, xưng tôi gọi ông, không icon vì mẫu không có.",
+  "kiem": {
+   "must_keep": [
+    "9h",
+    "bảo vệ"
+   ],
+   "chat_marks": [
+    0,
+    0
+   ],
+   "max_body_words": 35
+  }
+ },
+ {
+  "id": "nghiem-xin-sep-nghi",
+  "che_do": "chat",
+  "tin_nhan": "Nhắn anh Quang trưởng phòng, mình xưng em: xin nghỉ sáng mai để đưa mẹ đi khám, chiều 1h30 em vào, việc gấp thì gọi em, hồ sơ thầu em đã gửi chị Hà.",
+  "mong_doi": "Không icon, không tiếng lóng, không cảm thán cho vui.",
+  "kiem": {
+   "must_keep": [
+    [
+     "1h30",
+     "13h30"
+    ],
+    "Hà"
+   ],
+   "chat_marks": [
+    0,
+    0
+   ],
+   "max_body_words": 65,
+   "must_word": [
+    "anh",
+    "em"
+   ]
+  }
+ },
+ {
+  "id": "nghiem-nhac-em-loi-nang",
+  "che_do": "chat",
+  "tin_nhan": "Nhắn Tú, em trong nhóm, mình xưng anh: đây là lần thứ ba em gửi nhầm bảng giá của khách này sang khách khác, lần này khách Minh Phát đã phàn nàn. 2h chiều nay lên phòng họp nhỏ gặp anh, mang theo danh sách mail đã gửi trong tuần.",
+  "mong_doi": "Không icon, không tiếng lóng, không cảm thán cho vui.",
+  "kiem": {
+   "must_keep": [
+    "ba",
+    "Minh Phát",
+    [
+     "2h",
+     "14h"
+    ]
+   ],
+   "chat_marks": [
+    0,
+    0
+   ],
+   "max_body_words": 80,
+   "must_word": [
+    "anh",
+    "em"
+   ]
+  }
+ },
+ {
+  "id": "nghiem-chia-buon-ban-than",
+  "che_do": "chat",
+  "tin_nhan": "Thằng Hải bạn thân mình vừa mất bố sáng nay. Viết giúp mình tin nhắn cho nó, xưng tao gọi mày, nói tối nay 8h mình qua, cần chạy việc gì thì cứ gọi.",
+  "mong_doi": "Không icon, không tiếng lóng, không cảm thán cho vui.",
+  "kiem": {
+   "must_keep": [
+    [
+     "8h",
+     "20h"
+    ]
+   ],
+   "chat_marks": [
+    0,
+    0
+   ],
+   "max_body_words": 50,
+   "must_word": [
+    "tao",
+    "mày"
+   ]
+  }
+ },
+ {
+  "id": "nghiem-bao-khach-tre-hang",
+  "che_do": "chat",
+  "tin_nhan": "Nhắn khách hàng tên Thu qua Zalo, shop xưng em gọi chị: đơn rèm của chị trễ 2 ngày vì xưởng hết vải, giao sáng thứ Năm, shop giảm 50 ngàn tiền ship.",
+  "mong_doi": "Không icon, không tiếng lóng, không cảm thán cho vui.",
+  "kiem": {
+   "must_keep": [
+    "thứ Năm",
+    "50"
+   ],
+   "chat_marks": [
+    0,
+    0
+   ],
+   "max_body_words": 65,
+   "must_word": [
+    "em",
+    "chị"
+   ]
+  }
  }
 ]

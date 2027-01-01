@@ -2,6 +2,30 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.38.0
+
+- **Casual messages sound casual.** Messages to friends, younger relatives and junior teammates now carry one typed emoticon (`:))`, `:v`, `:D`) or one interjection, when there is no voice sample to follow. Messages to managers and customers, reprimands, condolences and bad news stay plain. The pace comes from counting 421 dated forum comments from 2020-2021. On four new cases, Opus 5.6 and Sonnet went from 0 of 24 runs to 23.
+- **Numbers are rechecked.** When a percentage, total, discount or day count in the source does not add up, the text keeps the original numbers and a short note outside it says what is off.
+- **Word export.** `to_docx.py` turns Markdown into a `.docx` with real headings, a table of contents and numbered table captions. `--hanh-chinh` follows the page setup in Vietnam's Decree 30/2020. Checked in LibreOffice, not yet in Word.
+- **Stock phrasing in voice samples** is dropped while the writer's pronouns and sentence length are kept. Echo lines that close a paragraph are removed.
+- **New layout guidance** for replying to long email threads and for comparing options.
+- `copy_rich.py` no longer loses cells in table rows longer than the header.
+
+Messages that accompany a long report are still often too long, and Sonnet still overuses bold in task lists.
+
+This release also includes the changes from 2.37.0 below.
+
+## 2.37.0
+
+Long messages that tag people are now easier to scan:
+
+- **Tags stand apart.** In a message longer than four lines, the tagged name gets its own line and the text starts below it. With several people tagged, each gets a separate block. Short messages keep the tag in the sentence.
+- **Status updates for several people** are grouped by person, with the name on its own line and the tasks as bullets.
+- **Blank lines are kept when you paste.** `copy_rich.py` now writes them as empty paragraphs, because Teams shows no gap between plain ones. This has not been checked by hand in Teams, Outlook or Word yet.
+- **`scan.py --chat`** flags long messages where a tag is stuck to the text. Names that start with an accented capital, such as “Đạt”, are now recognised as names.
+
+On two new cases with one tagged person, Opus 5.6 at medium effort went from 0 of 6 runs to 6.
+
 ## 2.36.0
 
 Three fixes learned from [blader/humanizer](https://github.com/blader/humanizer):

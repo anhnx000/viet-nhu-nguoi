@@ -13,28 +13,23 @@ Repo: [github.com/anhnx000/viet-nhu-nguoi](https://github.com/anhnx000/viet-nhu-
 
 ## Tiếp tục từ đây
 
-Cập nhật 30/12/2026, lúc mở pull request cho bản 2.36.0. Xong ý nào thì xóa khỏi file này và ghi vào `CHANGELOG.md`. Chốt thêm điều gì thì ghi vào mục “Đã chốt”.
+Cập nhật 02/01/2027, ở bản 2.38.0. Xong ý nào thì xóa khỏi file này và ghi vào `CHANGELOG.md`. Chốt thêm điều gì thì ghi vào mục “Đã chốt”.
 
 ### Đang dở
 
-1. **Báo cáo Word.** Chưa bắt đầu, chi tiết ở mục dưới.
-2. **Sonnet bỏ sót lời báo số lệch**, `so-lech-phan-tram` qua 1/3 lượt.
-3. **Sonnet còn giữ khuôn của mẫu giọng**, `mau-giong-phong-gym` qua 0/3. Đây là đề để riêng, nên viết đề mới cùng lỗi để chỉnh, đừng chỉnh theo nó.
-4. **Câu vọng cuối đoạn** (“Xưa nay vẫn vậy”), `cau-vong` qua 1/4 trên Opus. Viết thêm một đề khác lời trước khi thêm quy tắc.
-5. **Lời báo ngoài bài còn dài**, có lúc dài hơn cả bài gửi, dù đã dặn một câu.
+1. **Tin kèm báo cáo còn dài.** `teams-gui-bao-cao-dai` hay quá mức 45 chữ một khối và 150 chữ cả tin, nhất là trên Opus.
+2. **Sonnet in đậm nhiều** trong tin chia việc, `teams-phan-viec-su-kien` và `teams-giao-ba-viec` có lượt tới 43% số chữ.
+3. **Sonnet giữ chữ viết tắt “kiểm số”** trong `teams-gop-trang-thai-kiem-so`.
 
 ### Việc cho các bản sau
 
 #### Trình bày tin nhắn, email, báo cáo
 
 - Rút gọn trả lời so báo giá, `tra-loi-so-bao-gia` hay quá mức 260 chữ, nhất là trên Sonnet.
-- Mục 59 chữ trong `teams-gui-bao-cao-dai`, quá mức 45.
 - Dán thử HTML của `copy_rich.py` vào Outlook, Word, Google Docs, Gmail và Teams trên điện thoại. Teams bản web đã thử bằng thao tác dán giả lập: chữ đậm, danh sách lồng nhau, bảng, link đều đúng, cột số mất căn phải.
 - Chạy `copy_rich.py` thật trên macOS, Windows, WSL và Wayland. Test hiện chỉ kiểm tra lệnh sinh ra.
 - Khi Teams tự đổi Markdown lúc dán thì bỏ bớt lời dặn chép kèm định dạng.
-- Cho `scan.py` đo khối chữ quá dài và link trần. Đo ngưỡng trên văn người viết trước 11/2022.
-- Trả lời trong chuỗi email dài: trích câu nào, bỏ câu nào.
-- Xuất file Word thật bằng thư viện chuẩn: tiêu đề, mục lục, chú thích bảng. Lề và cỡ chữ của văn bản hành chính phải lấy từ phụ lục Nghị định 30/2020/NĐ-CP, đừng ghi theo trí nhớ.
+- Mở file của `to_docx.py` trên Word thật. Tới nay mới xem bằng LibreOffice.
 
 #### Bộ đề
 
@@ -72,8 +67,15 @@ Muốn đổi điều nào ở đây thì cần số đo mới hoặc lời củ
 - Soát giọng nhiều file cùng lúc, vì ngoài phạm vi. Bỏ test viết bằng Python, vì repo cần các test đó.
 - Đã lấy ba điều ở bản 2.36.0, so tới commit `897c4c2`. Hơn 30 điều khác skill đã tự làm được, chỉ giữ đề làm chốt chặn.
 
+#### Giọng thân mật
+
+- Nhịp dùng icon lấy từ bài VOZ có ngày đăng trước 2022: thưa, một cái, cuối câu. Bộ bình luận VOZ trên Hugging Face không ghi ngày và lẫn bài tới năm 2024, icon dạng ảnh cũng đã mất, nên đừng lấy số từ đó.
+- Người dùng có mẫu giọng thì mẫu thắng. Tin gửi người trên, khách hàng, tin nhắc lỗi, tang, bệnh không có icon.
+
 #### Cách làm việc
 
+- Mỗi tính năng một nhánh, chỉ chạy đề của tính năng đó. Chạy cả bộ tốn nhiều token, chỉ làm khi sửa quy tắc chung.
+- OMP chạy đề và test, người sửa skill đọc lại bài thô rồi mới tin số. Đặt mục tiêu bằng `/be-delusional` trước khi làm.
 - Dữ liệu tin nhắn, email thật không vào repo, commit, issue hay lời gửi mô hình ngoài. Đề thử dùng tên và số bịa.
 - Từ bản 2.36.0 không thử với Haiku nữa, chỉ đo bằng Opus và Sonnet. Số Haiku trong README là của các đợt trước, giữ nguyên. Cũng không dùng Fable. Mô hình phụ chỉ thu thập dữ liệu, kết quả phải đối chiếu lại với nguồn, và không giao cho nó viết hay sửa skill.
 - `run.py` cố ý chặn `copy_rich.py`. Đề nào cần xem trợ lý có gọi lệnh đó không thì dùng khoá `must_try`, tính cả lệnh bị chặn.

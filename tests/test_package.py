@@ -24,7 +24,7 @@ LESSONS = {
     "anthropics/skills": "eval:sua-tin-gian-giu-nguyen",
     "DietrichGebert/ponytail": "chỗ nào không chỉ ra được dấu hiệu cụ thể thì trả về câu gốc",
     "nextlevelbuilder/ui-ux-pro-max-skill": "## Chọn chế độ theo lời người dùng",
-    "Graphify-Labs/graphify": "Nếu người dùng nhắc số mục, tra thẳng số đó",
+    "Graphify-Labs/graphify": "Người dùng nhắc số mục thì tra đúng mục đó",
     "garrytan/gstack": "Xong thì báo đã rà bao nhiêu mục",
     "JuliusBrussee/caveman": "scripts/check_facts.py <gốc> <mới>",
     "addyosmani/agent-skills": "thiếu nội dung chính thì hỏi trước",
@@ -182,8 +182,9 @@ class Evals(unittest.TestCase):
                  "must_keep", "must_not", "min_refs", "min_overlap", "max_overlap", "scan_max",
                  "max_added_numbers", "lead_keep", "must_word", "write_keep", "min_mean_sentence", "must_read", "must_not_read", "allow_read", "max_refs",
                  "max_block_words", "max_body_words", "max_raw_url", "min_items", "max_items", "max_bold_share", "no_markdown",
+                 "max_lines", "own_line", "own_block", "chat_marks",
                  "write_not", "must_try", "must_not_try",
-                 "body_must_keep", "body_must_not", "note"}
+                 "body_must_keep", "body_must_not", "note", "max_note_words"}
         self.assertGreaterEqual(len(self.scenarios), 16)
         for sid, sc in self.scenarios.items():
             self.assertTrue(sc["tin_nhan"] and sc["mong_doi"], sid)
@@ -206,6 +207,15 @@ class Evals(unittest.TestCase):
         for markup in ("**8h**", "## Họp", "[lịch](https://example.com)", "| a | b |"):
             self.assertTrue(self.check.check({"kiem": {"no_markdown": True}}, "Họp lớp\n" + markup), markup)
         self.assertEqual(self.check.check({"kiem": {"no_markdown": True}}, "- 8h sáng, phòng 204"), [])
+        tagged = "@Lê Đình Khôi\nEm báo việc ạ.\n\n**Phong**\n- KHO-398: xong"
+        self.assertEqual(self.check.check({"kiem": {"own_line": ["Lê Đình Khôi", ["Của Phong", "Phong"]]}}, tagged), [])
+        self.assertTrue(self.check.check({"kiem": {"own_line": ["Lê Đình Khôi"]}}, "@Lê Đình Khôi em báo việc ạ."))
+        self.assertEqual(self.check.check({"kiem": {"own_block": ["Lan", "Hòa"]}}, "@Lan xem giúp.\n\n@Hòa gọi giúp."), [])
+        self.assertTrue(self.check.check({"kiem": {"own_block": ["Lan", "Hòa"]}}, "@Lan xem giúp.\n@Hòa gọi giúp."))
+        self.assertTrue(self.check.check({"kiem": {"max_lines": 1}}, "@Lan\nXem giúp em."))
+        for text, count in (("ok nha :))", 1), ("aw tiếc ghê :'(", 2), ("hmmm để anh coi :v", 2), ("họp 8:30, xem https://a.example/D", 0),
+                            ("Hẹn gặp ở quán: dưới nhà", 0), ("Giờ: 3h chiều", 0), ("xong rồi 😂😂", 1), ("Giá:3tr", 0)):
+            self.assertEqual(self.check.check({"kiem": {"chat_marks": [count, count]}}, text), [], text)
         # ghi chú gửi người dùng sau --- không tính vào bản gửi đi
         self.assertEqual(self.check.check({"kiem": {"max_block_words": 5}}, "Mai em gửi anh ạ\n\n---\nNhắn chép nhé"), [])
         framed = "Chép tin này:\n\n---\n\n" + "chữ " * 30 + "\n\n---\n\nNhắn chép nhé"  # tin kẹp giữa lời dẫn và ghi chú

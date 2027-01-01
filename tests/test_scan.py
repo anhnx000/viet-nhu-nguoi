@@ -1152,6 +1152,12 @@ class ChatVoice(unittest.TestCase):
         text = "Mô hình mới chạy nhanh hơn. Đau răng nên chiều nay em xin nghỉ. Bên kia mô tả khác."
         self.assertNotIn("trộn giọng miền", groups(text))
 
+    def test_long_bare_link_in_chat(self):
+        link = "https://git.example.com/kho/-/merge_requests/214/diffs?commit_id=8f31c2d07b&view=inline&start_sha=77aa10b2c4d5e6f7a8b9c0"
+        self.assertIn("link trần dài", chat_groups(f"Nhờ anh xem {link} trước 17h"))
+        for fine in (f"Nhờ anh xem [MR 214]({link}) trước 17h", "Nhờ anh xem https://git.example.com/kho/-/merge_requests/214 nhé"):
+            self.assertNotIn("link trần dài", chat_groups(fine))
+
     def test_chat_reply_written_like_email(self):
         found = chat_groups(self.STIFF)
         self.assertIn("tin nhắn khách sáo", found)
@@ -1173,6 +1179,36 @@ class ChatVoice(unittest.TestCase):
         kept = "ừ lỗi thật, thiếu biến môi trường. tui đang rollback, tầm 15p nữa xong báo ông"
         self.assertIn("tin nhắn khách sáo", chat_groups(drifted))
         self.assertEqual(chat_groups(kept), set())
+
+    TASKS = "\n\nLan\n- " + "Phòng 201 thay ống nước xong rồi, đã thử hai ngày không rò\n- " * 5 + "Phòng 302 chờ duyệt giá"
+
+    def test_vietnamese_capitals_are_names(self):
+        for name in ("Đạt", "Anh Đức", "Chị Ánh", "Bạn Ứng", "Kho Đà Nẵng"):
+            self.assertTrue(scan.PERSON.match(name), name)
+        for label in ("đạt", "rủi ro", "Rủi ro bảo mật", "ứng dụng"):
+            self.assertFalse(scan.PERSON.match(label), label)
+        self.assertEqual(scan.TAG.search("nhờ @Trần Minh Đức xem").group(), "@Trần Minh Đức")
+
+    def test_long_message_separates_tags(self):
+        say = "phòng 201 thay ống xong rồi, em nhớ thử lại vòi nước cả sáng lẫn tối rồi báo anh nhé. "
+        for text in ("@Trần Minh Đức em báo việc của em và Hòa ạ." + self.TASKS,
+                     f"@Trần Minh Đức {say * 3}\n@Nguyễn Thu Hòa {say * 3}",
+                     f"@Lan {say * 3} @Hòa {say * 3}",
+                     f"**@Lan** {say * 5}"):
+            with self.subTest(text=text[:40]):
+                self.assertIn("tag chưa tách khối", chat_groups(text))
+
+    def test_separated_or_short_tags_are_fine(self):
+        say = "phòng 201 thay ống xong rồi, em nhớ thử lại vòi nước cả sáng lẫn tối rồi báo anh nhé. "
+        for text in ("@Trần Minh Đức\nEm báo việc của em và Hòa ạ." + self.TASKS,
+                     "@Trần Minh Đức\n\nEm báo việc của em và Hòa ạ." + self.TASKS,
+                     f"@Trần Minh Đức {say * 3}\n\n@Nguyễn Thu Hòa {say * 3}",
+                     f"@Lan, @Hòa và @Trần Minh Đức\n{say * 5}",
+                     "@Lan duyệt giúp em trước 16h ạ.",
+                     f"Cả nhà ơi, {say * 5}\nChỗ này em nhờ @Vinh xem rồi.",
+                     f"{say * 5}\n@param là tham số, thư gửi về lan@example.com."):
+            with self.subTest(text=text[:40]):
+                self.assertNotIn("tag chưa tách khối", chat_groups(text))
 
     def test_chat_checks_off_by_default(self):
         self.assertNotIn("tin nhắn khách sáo", groups(self.STIFF))

@@ -1,5 +1,34 @@
 # Changelog
 
+## 2.38.0 (2027-01-02)
+
+Nhắn bạn bè, các em, cấp dưới có icon và tiếng cảm thán như người ta vẫn gõ; số trong nguồn lệch thì báo; xuất được file Word.
+
+- **Giọng thân mật.** Tin gửi bạn bè, các em, cấp dưới mà chưa có mẫu giọng thì thêm một icon gõ chữ (`:))`, `:v`, `:D`) hoặc một tiếng cảm thán (“hmmm”, “aw”, “ủa”). Có mẫu thì theo mẫu. Tin gửi người trên, khách hàng, tin nhắc lỗi, tang, bệnh không dùng. Nhịp dùng lấy từ 421 bình luận VOZ đăng năm 2020-2021: 28% có icon, 98 trên 116 bình luận ấy chỉ dùng một cái, 84 đặt ở cuối. Bốn đề thân mật, ba lượt, Opus và Sonnet: từ 0/24 lên 23/24 lượt qua. Năm đề nghiêm túc hoặc có mẫu không icon: 30/30 ở cả hai bản. Bốn đề để riêng: 24/24, chưa chạy bản cũ.
+- **Số lệch.** Nguồn có phần trăm, tổng, giá giảm, số ngày thì tính lại. Lệch thì giữ đủ số và báo một câu dưới 25 chữ ngoài bài.
+- **Mẫu giọng có khuôn máy** (“mỗi… là một…”, “Hãy để…”) thì bỏ cả khuôn lẫn hình ảnh, giữ xưng hô và độ dài câu.
+- **Câu vọng cuối đoạn** (“Vẫn luôn vậy.”) thì xóa hẳn, không gộp ý vào câu bên cạnh.
+- Mười đề cho ba nhóm trên, ba lượt: Opus từ 18/30 lên 30/30, Sonnet từ 15/30 lên 28/30. Mười một đề để riêng cho các nhóm này và phần trình bày: Opus từ 23/33 lên 32/33, Sonnet từ 19/33 lên 31/33.
+- **Xuất Word.** `scripts/to_docx.py` đổi Markdown thành `.docx` chỉ bằng thư viện chuẩn: tiêu đề thật, mục lục, chú thích bảng tự đánh số. `--hanh-chinh` lấy lề, phông, cỡ chữ theo Phụ lục I Nghị định 30/2020/NĐ-CP. Mới xem bằng LibreOffice, chưa mở trên Word thật.
+- **`references/layout.md`** thêm cách trả lời chuỗi email, so sánh để chọn, xuất Word.
+- `scan.py --chat` báo link trần dài hơn 100 ký tự. Trên 469 mô tả issue, pull request người viết, 20 bài bị báo.
+- Sửa lỗi `copy_rich.py`: hàng bảng dài hơn hàng đầu bị mất ô.
+- `check.py` có thêm `max_note_words`, `chat_marks`. Nới hai đề email viết quá chặt rồi chấm lại cả bản cũ. `run.py` không còn dừng cả đợt khi dọn thư mục tạm bị lỗi.
+- **Chưa cải thiện:** nhóm trình bày cũ gần như ngang bản 2.36.0. `teams-gui-bao-cao-dai` còn dài, Sonnet còn in đậm nhiều trong tin chia việc.
+- Chạy cả 230 đề một lượt trước khi thêm giọng thân mật: Opus 222, Sonnet 206. Bản 2.36.0 không chạy lại cả bộ.
+
+## 2.37.0 (2026-12-30)
+
+Tin có tag tên mà dài hơn bốn dòng thì tên tách khỏi chữ, việc của mỗi người thành một khối, và dòng cách còn nguyên khi dán vào Teams.
+
+- `references/layout.md` có thêm mục "Tag tên, báo việc của nhiều người": tag một người thì tên đứng riêng dòng đầu, tag nhiều người thì mỗi người một khối. Báo việc của nhiều người thì nhóm theo người, tên một dòng, việc gạch đầu dòng bên dưới. Bản cũ dặn mọi tin trạng thái đều nhóm theo trạng thái công việc. Tin ngắn vẫn để tag trong câu.
+- `scripts/copy_rich.py` giữ dòng trống giữa hai khối bằng một đoạn trống. Bản cũ chỉ xuất các thẻ `<p>` liền nhau, mà Teams không chừa khoảng giữa chúng. Lề đặt về 0 để Outlook, Word không cách hai lần. Bài có tiêu đề `##` là báo cáo nên giữ lề như cũ. `--plain` cũng giữ đúng dòng trống của bản gốc. Chưa dán thử lại trên Teams, Outlook, Word.
+- `scan.py --chat` có nhóm mới "tag chưa tách khối", chỉ xét tin dài hơn 70 chữ. Tag chung vài người ở dòng đầu, tag giữa câu, tin ngắn thì không báo. Chưa đo trên kho tin nhắn người viết.
+- Sửa lỗi cũ trong `scan.py`: tên bắt đầu bằng chữ hoa có dấu như "Đạt", "Anh Đức" không được nhận là tên người, nên dòng "Anh Đức: ..." bị tính là nhãn chủ đề.
+- Sáu đề mới, thành 222 đề thường gặp và 19 đề để riêng. Opus mức medium, ba lượt mỗi đề: hai đề tag một người từ 0/6 lên 6/6 lượt. Hai đề tag nhiều người và đề tin ngắn qua 9/9 ở cả hai bản, giữ làm chốt chặn. Đề để riêng qua 3/3. `check.py` có thêm `own_line`, `own_block`, `max_lines`.
+- Bản nháp đầu làm hỏng `teams-phan-viec-su-kien`: trợ lý tự thêm "@" khi không ai nhờ tag, rồi tách việc một dòng thành từng khối (4/4 xuống 1/4). Siết lại câu dặn thì về 4/4.
+- Chạy lại 22 đề trình bày cũ, một lượt: qua 20. `teams-gui-bao-cao-dai` và `tra-loi-so-bao-gia` trượt vì dài quá mức vài chữ tới vài chục chữ. Chạy thêm bốn lượt mỗi đề thì bản này qua 1/8, bản 2.36.0 qua 3/8, chưa đủ để nói bản nào hơn. Không chạy lại cả bộ 222 đề.
+
 ## 2.36.0 (2026-12-30)
 
 Ba điều học thêm từ [blader/humanizer](https://github.com/blader/humanizer), và thôi nhắc "chép" lặp lại.
