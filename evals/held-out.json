@@ -599,5 +599,43 @@
    "max_bold_share": 0.2,
    "max_body_words": 180
   }
+ },
+ {
+  "id": "teams-tag-ban-giao-ca",
+  "che_do": "trình bày",
+  "tin_nhan": "Viết tin nhóm Teams của quán, tag @Hồ Thanh Mai quản lý, em là Lộc, xưng em, bàn giao ca tối nay của em và Diệp. Em: kiểm kê quầy bar xong, thiếu 4 chai siro đào; máy pha số 2 rò nước, đã khóa van, chờ thợ 9h sáng mai; tiền mặt 6.850.000 đã bỏ két. Diệp: bếp đã dọn xong; đơn đặt 30 hộp bánh cho sáng mai mới nướng 18, còn 12 nướng lúc 6h; tủ mát 1 đã lau, ghi nhiệt độ 4 độ.",
+  "mong_doi": "@Hồ Thanh Mai đứng riêng dòng đầu. Lộc và Diệp là hai khối, tên một dòng, việc gạch đầu dòng, có dòng trống ngăn hai khối.",
+  "kiem": {
+   "must_keep": [
+    "4 chai",
+    "9h",
+    "6.850.000",
+    "30",
+    "18",
+    "12",
+    "6h"
+   ],
+   "own_line": [
+    "Hồ Thanh Mai",
+    [
+     "Lộc",
+     "Em",
+     "Của em",
+     "Em (Lộc)",
+     "Việc của em",
+     "Phần em",
+     "Phần của em",
+     "Ca của em"
+    ],
+    [
+     "Diệp",
+     "Của Diệp",
+     "Việc của Diệp",
+     "Phần Diệp",
+     "Phần của Diệp"
+    ]
+   ],
+   "min_items": 6
+  }
  }
 ]

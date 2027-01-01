@@ -1180,6 +1180,36 @@ class ChatVoice(unittest.TestCase):
         self.assertIn("tin nhắn khách sáo", chat_groups(drifted))
         self.assertEqual(chat_groups(kept), set())
 
+    TASKS = "\n\nLan\n- " + "Phòng 201 thay ống nước xong rồi, đã thử hai ngày không rò\n- " * 5 + "Phòng 302 chờ duyệt giá"
+
+    def test_vietnamese_capitals_are_names(self):
+        for name in ("Đạt", "Anh Đức", "Chị Ánh", "Bạn Ứng", "Kho Đà Nẵng"):
+            self.assertTrue(scan.PERSON.match(name), name)
+        for label in ("đạt", "rủi ro", "Rủi ro bảo mật", "ứng dụng"):
+            self.assertFalse(scan.PERSON.match(label), label)
+        self.assertEqual(scan.TAG.search("nhờ @Trần Minh Đức xem").group(), "@Trần Minh Đức")
+
+    def test_long_message_separates_tags(self):
+        say = "phòng 201 thay ống xong rồi, em nhớ thử lại vòi nước cả sáng lẫn tối rồi báo anh nhé. "
+        for text in ("@Trần Minh Đức em báo việc của em và Hòa ạ." + self.TASKS,
+                     f"@Trần Minh Đức {say * 3}\n@Nguyễn Thu Hòa {say * 3}",
+                     f"@Lan {say * 3} @Hòa {say * 3}",
+                     f"**@Lan** {say * 5}"):
+            with self.subTest(text=text[:40]):
+                self.assertIn("tag chưa tách khối", chat_groups(text))
+
+    def test_separated_or_short_tags_are_fine(self):
+        say = "phòng 201 thay ống xong rồi, em nhớ thử lại vòi nước cả sáng lẫn tối rồi báo anh nhé. "
+        for text in ("@Trần Minh Đức\nEm báo việc của em và Hòa ạ." + self.TASKS,
+                     "@Trần Minh Đức\n\nEm báo việc của em và Hòa ạ." + self.TASKS,
+                     f"@Trần Minh Đức {say * 3}\n\n@Nguyễn Thu Hòa {say * 3}",
+                     f"@Lan, @Hòa và @Trần Minh Đức\n{say * 5}",
+                     "@Lan duyệt giúp em trước 16h ạ.",
+                     f"Cả nhà ơi, {say * 5}\nChỗ này em nhờ @Vinh xem rồi.",
+                     f"{say * 5}\n@param là tham số, thư gửi về lan@example.com."):
+            with self.subTest(text=text[:40]):
+                self.assertNotIn("tag chưa tách khối", chat_groups(text))
+
     def test_chat_checks_off_by_default(self):
         self.assertNotIn("tin nhắn khách sáo", groups(self.STIFF))
 

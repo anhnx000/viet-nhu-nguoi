@@ -2,6 +2,17 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.37.0
+
+Long messages that tag people are now easier to scan:
+
+- **Tags stand apart.** In a message longer than four lines, the tagged name gets its own line and the text starts below it. With several people tagged, each gets a separate block. Short messages keep the tag in the sentence.
+- **Status updates for several people** are grouped by person, with the name on its own line and the tasks as bullets.
+- **Blank lines are kept when you paste.** `copy_rich.py` now writes them as empty paragraphs, because Teams shows no gap between plain ones. This has not been checked by hand in Teams, Outlook or Word yet.
+- **`scan.py --chat`** flags long messages where a tag is stuck to the text. Names that start with an accented capital, such as “Đạt”, are now recognised as names.
+
+On two new cases with one tagged person, Opus 5.6 at medium effort went from 0 of 6 runs to 6.
+
 ## 2.36.0
 
 Three fixes learned from [blader/humanizer](https://github.com/blader/humanizer):

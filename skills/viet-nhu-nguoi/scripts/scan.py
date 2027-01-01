@@ -508,13 +508,14 @@ def prose_lines(text):
             yield no, re.sub(r"`[^`]*`|https?://\S+", "", line)
 
 
+UPPER = "".join(c for c in map(chr, [*range(0x41, 0x250), *range(0x1E00, 0x1F00)]) if c.isupper())
 PLAIN_LABEL = re.compile(r"^\s*(?:[-*+•]|\d+[.)]|[\U0001F300-\U0001FAFF\u2600-\u27BF])\s*"
                          r"([^\W\d_][^:\n*]{0,40}): (?!https?:)(\S+(?:\s+\S+){5,})")
 BARE_LABEL = re.compile(r"^\s*([^\W\d_][^:\n*?!.,]{2,32}): (?!https?:)(\S.*)$")
 # Chia việc theo người, theo nơi, theo trạng thái ("Anh Tín: ...", "Biên Hòa: ...", "Đang làm: ...") là cách viết
 # thường ngày, khác với nhãn chủ đề kiểu "Rủi ro bảo mật: ..."
-PERSON = re.compile(r"(?:(?:bạn|anh|chị|em|cô|chú|bác|thầy|kho|nhóm|phòng|bên|chi nhánh)\s+)?[^\W\d_a-zà-ỹ][^\W\d_]*"
-                    r"(?:\s+[^\W\d_a-zà-ỹ][^\W\d_]*){0,3}(?:\s*\([^)]*\))?$")
+PERSON = re.compile(rf"(?:(?:bạn|anh|chị|em|cô|chú|bác|thầy|kho|nhóm|phòng|bên|chi nhánh)\s+)?[{UPPER}][^\W\d_]*"
+                    rf"(?:\s+[{UPPER}][^\W\d_]*){{0,3}}(?:\s*\([^)]*\))?$")
 TITLED = re.compile(r"(?:bạn|anh|chị|em|cô|chú|bác|thầy|kho|nhóm|phòng|bên|chi nhánh)\s", re.IGNORECASE)
 STATUS = re.compile(r"(?:đã\s+)?(?:xong|hoàn thành|đang (?:làm|chạy|chờ|kẹt|vướng|sửa)|chờ|chưa (?:làm|xong)|(?:bị )?kẹt|"
                     r"vướng|trễ hạn|cần (?:anh|chị|em|bạn)\b.*)(?:\s*\([^)]*\))?$", re.IGNORECASE)
@@ -836,6 +837,29 @@ NAMED_LINK = re.compile(r"\[[^\]\n]+\]\(https?://[^)\s]+\)")
 BARE_LINK = re.compile(r"https?://[^\s<>)\]]+")
 
 
+TAG = re.compile(rf"@[{UPPER}][\w.]*(?:[ \t]+[{UPPER}][\w.]*)*")
+TAG_JOIN = re.compile(r"[\s,;*_]*(?:(?:và|với|cùng)\s+)?[\s*_]*")  # "@Lan, @Hòa và @Đức nhờ cả nhà" là gọi chung
+
+
+def tag_checks(lines):
+    """Tin dài có tag: tag một người thì tên đứng riêng một dòng, tag nhiều người thì mỗi người một khối."""
+    people = {m.group() for _, s in lines for m in TAG.finditer(s)}
+    found, before = [], ""
+    for no, s in lines:
+        tags = list(TAG.finditer(s))
+        opens = tags and not re.search(r"\w", s[:tags[0].start()])
+        if opens and not re.match(r"\s*(?:[-+*•]|\d+[.)])\s", s):
+            calls = [m for i, m in enumerate(tags) if not i or not TAG_JOIN.fullmatch(s[tags[i - 1].end():m.start()])]
+            if len(calls) > 1:
+                found.append((no, f"{calls[1].group()} nằm giữa khối của người khác"))
+            elif len(people) > 1 and before.strip() and TAG.search(before):
+                found.append((no, f"trên {tags[0].group()} thiếu dòng trống"))
+            elif len(people) == 1 and not before.strip() and re.search(r"\w", s[tags[0].end():]):
+                found.append((no, f"{tags[0].group()} dính vào câu"))
+        before = s
+    return found
+
+
 def chat_checks(text, hits):
     """Chỉ chạy với --chat: tin nhắn trả lời mà viết như email hay văn bản."""
     for no, line in enumerate(text.splitlines(), 1):  # prose_lines đã bỏ link nên phải đọc từ bài gốc
@@ -853,6 +877,9 @@ def chat_checks(text, hits):
             m = CHAT_POLITE.search(sent.lower())
             if m:
                 hits.setdefault("tin nhắn khách sáo", []).append((no, m.group(0).strip()))
+    if total > CHAT_SHORT:
+        for hit in tag_checks(list(prose_lines(text))):
+            hits.setdefault("tag chưa tách khối", []).append(hit)
     # Tin dài mà đã chia dòng thì dễ đọc, người nhận chỉ than khi chữ dồn vào một khối
     if total > 80 and max(len(s.split()) for _, s in lines) > CHAT_BLOCK:
         hits.setdefault("tin nhắn dài", []).append((lines[0][0] if lines else 1, f"{total} chữ"))
@@ -932,6 +959,7 @@ WEIGHTS = {
     "chuỗi \"của\"": 2, "việc/sự dày": 2, "\"Điều này\"/\"Nó\" mở câu": 2,
     "hứa suông": 2, "tiêu đề dạng nhãn": 2, "tiêu đề đếm số ý": 2, "số gạch đầu dòng đều": 2,
     "lộ tên khung": 2, "tin nhắn định dạng như văn bản": 2, "tin nhắn khách sáo": 3, "tin nhắn dài": 2, "link trần dài": 2,
+    "tag chưa tách khối": 2,
 }
 # Dấu hiệu cả bài: điểm cố định, không chia theo độ dài.
 FILLER_WORDS = [

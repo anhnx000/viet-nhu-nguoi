@@ -182,6 +182,7 @@ class Evals(unittest.TestCase):
                  "must_keep", "must_not", "min_refs", "min_overlap", "max_overlap", "scan_max",
                  "max_added_numbers", "lead_keep", "must_word", "write_keep", "min_mean_sentence", "must_read", "must_not_read", "allow_read", "max_refs",
                  "max_block_words", "max_body_words", "max_raw_url", "min_items", "max_items", "max_bold_share", "no_markdown",
+                 "max_lines", "own_line", "own_block",
                  "write_not", "must_try", "must_not_try",
                  "body_must_keep", "body_must_not", "note", "max_note_words"}
         self.assertGreaterEqual(len(self.scenarios), 16)
@@ -206,6 +207,12 @@ class Evals(unittest.TestCase):
         for markup in ("**8h**", "## Họp", "[lịch](https://example.com)", "| a | b |"):
             self.assertTrue(self.check.check({"kiem": {"no_markdown": True}}, "Họp lớp\n" + markup), markup)
         self.assertEqual(self.check.check({"kiem": {"no_markdown": True}}, "- 8h sáng, phòng 204"), [])
+        tagged = "@Lê Đình Khôi\nEm báo việc ạ.\n\n**Phong**\n- KHO-398: xong"
+        self.assertEqual(self.check.check({"kiem": {"own_line": ["Lê Đình Khôi", ["Của Phong", "Phong"]]}}, tagged), [])
+        self.assertTrue(self.check.check({"kiem": {"own_line": ["Lê Đình Khôi"]}}, "@Lê Đình Khôi em báo việc ạ."))
+        self.assertEqual(self.check.check({"kiem": {"own_block": ["Lan", "Hòa"]}}, "@Lan xem giúp.\n\n@Hòa gọi giúp."), [])
+        self.assertTrue(self.check.check({"kiem": {"own_block": ["Lan", "Hòa"]}}, "@Lan xem giúp.\n@Hòa gọi giúp."))
+        self.assertTrue(self.check.check({"kiem": {"max_lines": 1}}, "@Lan\nXem giúp em."))
         # ghi chú gửi người dùng sau --- không tính vào bản gửi đi
         self.assertEqual(self.check.check({"kiem": {"max_block_words": 5}}, "Mai em gửi anh ạ\n\n---\nNhắn chép nhé"), [])
         framed = "Chép tin này:\n\n---\n\n" + "chữ " * 30 + "\n\n---\n\nNhắn chép nhé"  # tin kẹp giữa lời dẫn và ghi chú

@@ -181,11 +181,11 @@ class Writer:
 
     def body(self, text):
         found, out, title = blocks(text), [], ""
-        levels = [len(HEADING.match(x[0]).group(1)) for k, x in found if k == "heading"]
+        levels = [len(HEADING.match(x[0]).group(1)) for k, x, _ in found if k == "heading"]
         # Một dấu # đứng đầu, duy nhất là tên bài; không thì # cũng là tiêu đề mục
         named = bool(levels) and levels[0] == 1 and levels.count(1) == 1
         base = min(levels[1:] if named else levels, default=1)
-        for i, (kind, lines) in enumerate(found):
+        for i, (kind, lines, _) in enumerate(found):
             if kind == "heading":
                 marks, words = HEADING.match(lines[0]).groups()
                 if named and not title and len(marks) == 1:
