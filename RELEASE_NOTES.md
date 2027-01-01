@@ -2,6 +2,15 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.39.0
+
+- **Less bold in work messages.** Only deadlines and the decision needed are bold. Task names, people and statuses stay plain.
+- **Shorter messages with an attached report.** They name the decision needed and two or three worrying points, and leave the rest in the file.
+- **Tasks are renumbered in the order they should be done**, even when the request numbers them differently.
+- **Clipped task names** copied from a ticket, such as “kiểm số”, are written out in full.
+
+On seven cases with three runs each, Sonnet 5.6 went from 12 of 21 runs to 18. Opus 5.6 stayed level, 19 and 18.
+
 ## 2.38.0
 
 - **Casual messages sound casual.** Messages to friends, younger relatives and junior teammates now carry one typed emoticon (`:))`, `:v`, `:D`) or one interjection, when there is no voice sample to follow. Messages to managers and customers, reprimands, condolences and bad news stay plain. The pace comes from counting 421 dated forum comments from 2020-2021. On four new cases, Opus 5.6 and Sonnet went from 0 of 24 runs to 23.

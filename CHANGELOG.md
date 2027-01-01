@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.39.0 (2027-01-02)
+
+Tin công việc bớt in đậm, tin gửi kèm báo cáo ngắn lại, tên việc chép từ tin người khác cũng viết đủ chữ.
+
+- `SKILL.md` dặn thẳng: tin gửi kèm báo cáo chỉ nêu điều cần quyết và hai ba dòng đáng lo, mỗi gạch đầu dòng dưới 40 chữ, chỉ in đậm hạn chót và điều cần quyết. Trước đây các câu này chỉ có trong `references/layout.md`, mà Sonnet bỏ qua file đó ở 8/21 lượt.
+- Tên việc chép từ tin hay ticket cũng viết đủ: “kiểm số” thành “kiểm tra số”.
+- Việc phải làm theo thứ tự thì đánh số lại từ 1, kể cả khi lời nhờ đánh số khác. Sonnet có lượt giữ số cũ rồi ghi “việc 2 → 1 → 3”.
+- Bảy đề, ba lượt, so với 2.38.0: Sonnet từ 12/21 lên 18/21, Opus 19/21 và 18/21, coi như ngang. Hai đề để riêng: Sonnet từ 2/6 lên 5/6, Opus 6/6 ở cả hai bản.
+- **Chưa đạt:** `teams-gui-bao-cao-dai` trên Opus vẫn có mục 49-58 chữ, quá mức 45. Đọc tay thì tin rõ ràng, nên không siết thêm.
+- `check.py` có thêm `in_order`. Nới một điều kiện của `teams-tag-trang-thai-hai-nguoi` vì “Trâm (em)” là tên viết đúng. Năm đề mới, thành 247 đề thường gặp và 32 đề để riêng.
+
 ## 2.38.0 (2027-01-02)
 
 Nhắn bạn bè, các em, cấp dưới có icon và tiếng cảm thán như người ta vẫn gõ; số trong nguồn lệch thì báo; xuất được file Word.

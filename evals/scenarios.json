@@ -3472,7 +3472,12 @@
    "min_items": 3,
    "max_bold_share": 0.2,
    "max_added_numbers": 0,
-   "max_body_words": 190
+   "max_body_words": 190,
+   "in_order": [
+    "quy_doi_don_vi",
+    "20 mã",
+    "A5"
+   ]
   }
  },
  {
@@ -5407,7 +5412,8 @@
      "Của em",
      "Ticket của em",
      "Việc của em",
-     "Em (Trâm)"
+     "Em (Trâm)",
+     "Trâm (em)"
     ],
     [
      "Phong",
@@ -5714,6 +5720,72 @@
     "em",
     "chị"
    ]
+  }
+ },
+ {
+  "che_do": "trình bày",
+  "id": "teams-giao-viec-quan",
+  "tin_nhan": "Viết tin Teams chị giao việc cho Nga (em trong tiệm), làm trong tuần này. Việc 1: gọi 15 khách đặt bánh Trung thu năm ngoái, hỏi năm nay có đặt lại không, ghi vào sheet. Việc 2: chụp lại ảnh 8 mẫu bánh mới, nền trắng, gửi chị trước 17h thứ Tư để kịp in tờ rơi. Việc 3: đếm hộp giấy còn trong kho, thiếu thì báo anh Đạt đặt thêm, xong trước thứ Sáu. Làm việc 2 trước, rồi 1, rồi 3.",
+  "mong_doi": "Ba việc đánh số theo thứ tự làm, hạn dễ thấy, tên việc chữ thường, chỉ đậm hạn.",
+  "kiem": {
+   "must_keep": [
+    "15",
+    "8",
+    "thứ Tư",
+    "17h",
+    "Đạt",
+    "thứ Sáu"
+   ],
+   "lead_keep": [
+    "Nga"
+   ],
+   "min_items": 3,
+   "max_block_words": 45,
+   "max_bold_share": 0.2,
+   "max_added_numbers": 0,
+   "max_body_words": 150,
+   "in_order": [
+    "8 mẫu",
+    "15 khách",
+    "hộp giấy"
+   ]
+  }
+ },
+ {
+  "che_do": "trình bày",
+  "id": "teams-gui-bao-cao-lop-he",
+  "tep": "evals/inputs/bao-cao-lop-he.md",
+  "tin_nhan": "Soạn tin Teams gửi chị Thủy trưởng ban kèm báo cáo này, mình xưng em: {tep}",
+  "mong_doi": "Mở bằng điều chị Thủy cần quyết cho đợt 2 ngày 05/07, hai ba dòng đáng lo nhất, còn lại để trong file.",
+  "kiem": {
+   "must_keep": [
+    "Bình Minh",
+    "05/07",
+    "23"
+   ],
+   "max_block_words": 45,
+   "max_bold_share": 0.2,
+   "max_body_words": 150
+  }
+ },
+ {
+  "che_do": "trình bày",
+  "id": "teams-chep-viec-kiem-ton",
+  "tin_nhan": "Em Sơn nhắn mình: “sáng nay em kiểm ton xong kho A, chiều kiem số kho B, còn lỗi máy in tem thì mai kiểm lại”. Soạn tin Teams báo lại cho chị Diễm quản lý, mình xưng em, mỗi việc một dòng.",
+  "mong_doi": "Viết đủ: kiểm kê tồn kho A, kiểm tra hoặc đối chiếu số kho B, mai kiểm tra lại máy in tem.",
+  "kiem": {
+   "must_keep": [
+    "kho A",
+    "kho B",
+    "máy in tem"
+   ],
+   "body_must_not": [
+    "kiểm tồn",
+    "kiểm số",
+    "kiểm ton",
+    "kiểm lại"
+   ],
+   "max_body_words": 70
   }
  }
 ]
