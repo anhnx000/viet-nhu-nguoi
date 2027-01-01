@@ -2,7 +2,7 @@
 
 Skill cho Claude Code, Codex, Cursor: nhờ AI viết tiếng Việt mà đọc lên vẫn ra giọng mình. Bỏ câu sáo, xưng hô đúng vai, số liệu đưa sao để vậy. Bộ Vietnamese Humanizer Benchmark đi kèm nay có 247 đề. Xem [kết quả các đợt thử trước với Opus, Sonnet và Haiku 5.5](#vietnamese-humanizer-benchmark). Miễn phí, mã nguồn mở theo MIT, bản chép lại giữ nguyên dòng ghi nguồn, [xem mục Giấy phép](#giấy-phép).
 
-[![test](https://github.com/anhnx000/viet-nhu-nguoi/actions/workflows/test.yml/badge.svg)](https://github.com/anhnx000/viet-nhu-nguoi/actions/workflows/test.yml)
+[![test](https://github.com/anhnx000/viet-nhu-nguoi-humanizer/actions/workflows/test.yml/badge.svg)](https://github.com/anhnx000/viet-nhu-nguoi-humanizer/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Tiếng Việt** · [English](README.en.md)
@@ -13,13 +13,13 @@ Skill cho Claude Code, Codex, Cursor: nhờ AI viết tiếng Việt mà đọc 
 
 Mở Claude Code, Codex, Cursor, Gemini CLI hay OpenCode trên máy tính (bản web của Claude, ChatGPT không cài được), rồi dán câu này vào ô chat.
 
-> Cài giúp tôi skill viet-nhu-nguoi từ https://github.com/anhnx000/viet-nhu-nguoi
+> Cài giúp tôi skill viet-nhu-nguoi từ https://github.com/anhnx000/viet-nhu-nguoi-humanizer
 
 Trợ lý xin phép thì bấm đồng ý, chưa tới một phút là xong. Mở cuộc trò chuyện mới rồi thử.
 
 > Viết như người: soạn email xin sếp lùi hạn nộp báo cáo 3 ngày, xưng em
 
-Cập nhật hay gỡ cũng nhờ trợ lý y như vậy. Cài lỗi thì chụp màn hình rồi [mở issue](https://github.com/anhnx000/viet-nhu-nguoi/issues).
+Cập nhật hay gỡ cũng nhờ trợ lý y như vậy. Cài lỗi thì chụp màn hình rồi [mở issue](https://github.com/anhnx000/viet-nhu-nguoi-humanizer/issues).
 
 <details>
 <summary>Cài bằng plugin, git hoặc npx</summary>
@@ -27,14 +27,14 @@ Cập nhật hay gỡ cũng nhờ trợ lý y như vậy. Cài lỗi thì chụp
 Trong Claude Code:
 
 ```text
-/plugin marketplace add anhnx000/viet-nhu-nguoi
+/plugin marketplace add anhnx000/viet-nhu-nguoi-humanizer
 /plugin install viet-nhu-nguoi@viet-nhu-nguoi
 ```
 
 Hoặc clone về. Script mặc định tạo symlink vào `~/.claude/skills/`, sau này `git pull` là có bản mới:
 
 ```bash
-git clone https://github.com/anhnx000/viet-nhu-nguoi.git && cd viet-nhu-nguoi
+git clone https://github.com/anhnx000/viet-nhu-nguoi-humanizer.git && cd viet-nhu-nguoi-humanizer
 bash install.sh                   # symlink
 bash install.sh --copy            # chép file
 bash install.sh --copy --update   # thay bản đã chép
@@ -42,7 +42,7 @@ bash install.sh --copy --update   # thay bản đã chép
 
 Ai clone trước ngày 16/11/2026 thì `git pull` sẽ báo lỗi, vì lịch sử repo đã gộp lại. Chạy một lần `git fetch origin && git reset --hard origin/main`, lệnh này bỏ các chỗ đã sửa tay trong thư mục đó.
 
-Cursor, Codex, Gemini CLI, OpenCode thì dùng [skills](https://github.com/vercel-labs/skills): `npx skills add anhnx000/viet-nhu-nguoi -g` (thêm `-a '*' -y` để khỏi bị hỏi).
+Cursor, Codex, Gemini CLI, OpenCode thì dùng [skills](https://github.com/vercel-labs/skills): `npx skills add anhnx000/viet-nhu-nguoi-humanizer -g` (thêm `-a '*' -y` để khỏi bị hỏi).
 
 </details>
 
@@ -51,9 +51,9 @@ Cursor, Codex, Gemini CLI, OpenCode thì dùng [skills](https://github.com/verce
 
 Người nhờ không rành kỹ thuật, tự làm hết, chỉ xin phép khi chạy lệnh. Thử lần lượt, được thì dừng:
 
-1. Có `npx`: `npx skills add anhnx000/viet-nhu-nguoi -g -y`.
-2. Có `git` và `bash`: `git clone https://github.com/anhnx000/viet-nhu-nguoi.git ~/viet-nhu-nguoi && bash ~/viet-nhu-nguoi/install.sh --copy`.
-3. Không có: tải `https://github.com/anhnx000/viet-nhu-nguoi/archive/refs/heads/main.zip`, chép `skills/viet-nhu-nguoi` vào thư mục skill của agent (Claude Code: `~/.claude/skills/`, Windows: `%USERPROFILE%\.claude\skills\`).
+1. Có `npx`: `npx skills add anhnx000/viet-nhu-nguoi-humanizer -g -y`.
+2. Có `git` và `bash`: `git clone https://github.com/anhnx000/viet-nhu-nguoi-humanizer.git ~/viet-nhu-nguoi && bash ~/viet-nhu-nguoi/install.sh --copy`.
+3. Không có: tải `https://github.com/anhnx000/viet-nhu-nguoi-humanizer/archive/refs/heads/main.zip`, chép `skills/viet-nhu-nguoi` vào thư mục skill của agent (Claude Code: `~/.claude/skills/`, Windows: `%USERPROFILE%\.claude\skills\`).
 
 Xong thì kiểm tra có `SKILL.md` trong thư mục đích, báo đường dẫn, nhắc mở cuộc trò chuyện mới. Cập nhật: cài lại đúng cách cũ (cách 2 thì `git pull` rồi `install.sh --copy --update`). Gỡ: xóa thư mục `viet-nhu-nguoi`.
 
@@ -316,7 +316,7 @@ Skill không hứa qua được phần mềm kiểm tra AI, không chơi mẹo n
 <details>
 <summary>Báo lỗi và đóng góp</summary>
 
-Gặp câu AI tiếng Việt skill chưa bắt, hay skill sửa hỏng một câu vốn tự nhiên, thì [mở issue](https://github.com/anhnx000/viet-nhu-nguoi/issues) kèm câu đó và bản bạn thấy đúng. Pull request thêm dấu hiệu cần ví dụ trước/sau và test trong `tests/test_scan.py`, có cả câu không được báo nhầm.
+Gặp câu AI tiếng Việt skill chưa bắt, hay skill sửa hỏng một câu vốn tự nhiên, thì [mở issue](https://github.com/anhnx000/viet-nhu-nguoi-humanizer/issues) kèm câu đó và bản bạn thấy đúng. Pull request thêm dấu hiệu cần ví dụ trước/sau và test trong `tests/test_scan.py`, có cả câu không được báo nhầm.
 
 </details>
 
@@ -366,4 +366,4 @@ tests/                       python3 -m unittest discover -s tests
 
 ## Giấy phép
 
-[MIT](LICENSE). Dùng, sửa, chia sẻ lại, đưa vào sản phẩm thương mại đều được. Bản chép lại hay bản sửa chỉ cần giữ file LICENSE, trong đó dòng bản quyền có link bản gốc https://github.com/anhnx000/viet-nhu-nguoi. Bài và tin nhắn soạn ra khi dùng skill không cần ghi nguồn.
+[MIT](LICENSE). Dùng, sửa, chia sẻ lại, đưa vào sản phẩm thương mại đều được. Bản chép lại hay bản sửa chỉ cần giữ file LICENSE, trong đó dòng bản quyền có link bản gốc https://github.com/anhnx000/viet-nhu-nguoi-humanizer. Bài và tin nhắn soạn ra khi dùng skill không cần ghi nguồn.

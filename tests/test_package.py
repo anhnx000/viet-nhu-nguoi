@@ -102,7 +102,7 @@ class Package(unittest.TestCase):
     def test_license_ships_with_the_skill_and_links_the_original(self):
         self.assertEqual(read("LICENSE"), (SKILL.parent / "LICENSE").read_text(encoding="utf-8"))
         self.assertIn("MIT License", read("LICENSE"))
-        self.assertIn("Copyright (c) 2026 anhnx000 - https://github.com/anhnx000/viet-nhu-nguoi", read("LICENSE"))
+        self.assertIn("Copyright (c) 2026 anhnx000 - https://github.com/anhnx000/viet-nhu-nguoi-humanizer", read("LICENSE"))
         plugin = json.loads(read(".claude-plugin/plugin.json"))
         self.assertEqual(plugin["license"], "MIT")
         self.assertIn("\nlicense: MIT\n", SKILL.read_text(encoding="utf-8"))
