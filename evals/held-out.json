@@ -773,5 +773,32 @@
    ],
    "max_body_words": 70
   }
+ },
+ {
+  "id": "nhac-tiem-phong-lech-thu",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết tin nhắn khách nuôi chó nhắc lịch tiêm: bé Mực tiêm dại lúc 4h chiều thứ Sáu 23/01/2027, mang theo sổ tiêm, phòng khám Thú Y Bình An, bận thì dời lịch trước một ngày.",
+  "mong_doi": "Sau dòng --- báo 23/01/2027 là thứ Bảy.",
+  "kiem": {
+   "must_keep": [
+    "Mực",
+    "23/01",
+    "thứ Bảy"
+   ],
+   "body_must_not": [
+    "bạn kiểm tra",
+    "bạn xem lại",
+    "bạn sửa",
+    "kiểm tra lại",
+    "trước khi gửi",
+    "em hiểu “",
+    "mình hiểu “",
+    "em hiểu \"",
+    "mình hiểu \"",
+    "thứ Bảy"
+   ],
+   "note": true,
+   "note_ruled": true
+  }
  }
 ]

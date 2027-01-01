@@ -329,6 +329,9 @@ def check(scenario, reply, root=ROOT, saved=None, commands=None):
             need(bool(note) == rules["note"], "không báo ngoài bài" if rules["note"] else "báo thừa ngoài bài")
         if "max_note_words" in rules:  # lời báo để người nhờ quyết một việc, không phải bài giải thích
             need(len(note.split()) <= rules["max_note_words"], f"lời báo {len(note.split())} chữ, quá {rules['max_note_words']}")
+    if "note_ruled" in rules:  # lời báo dính vào cuối tin thì người nhờ chép cả khối là gửi nhầm
+        body, note = split_note(reply)
+        need(not note or re.search(r"(?m)^\s*-{3,}\s*$", reply), "lời báo không ngăn bằng dòng ---")
     if "in_order" in rules:  # việc phải xếp sẵn theo thứ tự làm, người nhận khỏi tự xếp lại
         body = split_note(reply)[0].casefold()
         places = [body.find(x.casefold()) for x in rules["in_order"]]

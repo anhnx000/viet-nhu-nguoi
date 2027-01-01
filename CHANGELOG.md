@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.40.0 (2027-01-02)
+
+Lời nhắn riêng cho người nhờ không còn dính vào tin, chép cả khối gửi đi cũng không lộ.
+
+- `SKILL.md`: lời báo nằm sau bài, dưới một dòng `---`. Trước đây skill chỉ dặn “báo ngoài bài”, nên có lượt câu “t2 là tháng 2, bạn sửa lại nhé” nằm ngay cuối tin gửi sếp, có lượt lời báo đứng trước bài.
+- Bài rao hai dòng cũng phải tính lại phần trăm, giá giảm. Bản cũ trên Sonnet có 2/3 lượt để nguyên “giảm 25%, 400k còn 320k” mà không báo.
+- Năm đề, ba lượt, so với 2.39.0: Opus 5.6 từ 11/15 lên 15/15, Sonnet 5.6 từ 8/15 lên 14/15. Một đề để riêng, ba lượt: Sonnet từ 1/3 lên 3/3, Opus 3/3 ở cả hai bản. Mười đề chốt chặn, hai lượt: mỗi mô hình 18/20, chưa chạy lại bản cũ.
+- **Chưa đạt:** một lượt Sonnet hiểu “t2” trong ghi chú là thứ Hai thay vì tháng 2 và không báo.
+- `check.py` có thêm `note_ruled`. Ba đề mới và một đề để riêng, thành 250 đề thường gặp và 33 đề để riêng.
+- Link, ảnh và giấy phép dẫn tới tên repo mới, `viet-nhu-nguoi-humanizer`. Tên skill không đổi.
+
 ## 2.39.0 (2027-01-02)
 
 Tin công việc bớt in đậm, tin gửi kèm báo cáo ngắn lại, tên việc chép từ tin người khác cũng viết đủ chữ.

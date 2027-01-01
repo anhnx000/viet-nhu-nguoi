@@ -182,7 +182,7 @@ class Evals(unittest.TestCase):
                  "must_keep", "must_not", "min_refs", "min_overlap", "max_overlap", "scan_max",
                  "max_added_numbers", "lead_keep", "must_word", "write_keep", "min_mean_sentence", "must_read", "must_not_read", "allow_read", "max_refs",
                  "max_block_words", "max_body_words", "max_raw_url", "min_items", "max_items", "max_bold_share", "no_markdown",
-                 "max_lines", "own_line", "own_block", "chat_marks", "in_order",
+                 "max_lines", "own_line", "own_block", "chat_marks", "in_order", "note_ruled",
                  "write_not", "must_try", "must_not_try",
                  "body_must_keep", "body_must_not", "note", "max_note_words"}
         self.assertGreaterEqual(len(self.scenarios), 16)
@@ -216,6 +216,10 @@ class Evals(unittest.TestCase):
         for text, count in (("ok nha :))", 1), ("aw tiếc ghê :'(", 2), ("hmmm để anh coi :v", 2), ("họp 8:30, xem https://a.example/D", 0),
                             ("Hẹn gặp ở quán: dưới nhà", 0), ("Giờ: 3h chiều", 0), ("xong rồi 😂😂", 1), ("Giá:3tr", 0)):
             self.assertEqual(self.check.check({"kiem": {"chat_marks": [count, count]}}, text), [], text)
+        ruled = {"kiem": {"note_ruled": True}}
+        self.assertEqual(self.check.check(ruled, "Họp 9h thứ Hai 20/01.\n\n---\n\nBạn xem lại ngày nhé, 20/01 là thứ Tư."), [])
+        self.assertEqual(self.check.check(ruled, "Họp 9h thứ Hai 20/01."), [])
+        self.assertTrue(self.check.check(ruled, "Họp 9h thứ Hai 20/01.\n\nBạn xem lại ngày nhé, 20/01 là thứ Tư."))
         order = {"kiem": {"in_order": ["ảnh", "khách", "hộp"]}}
         self.assertEqual(self.check.check(order, "1. Chụp ảnh\n2. Gọi khách\n3. Đếm hộp"), [])
         self.assertTrue(self.check.check(order, "Làm theo 2 → 1 → 3:\n1. Gọi khách\n2. Chụp ảnh\n3. Đếm hộp"))
