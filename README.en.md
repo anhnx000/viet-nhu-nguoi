@@ -1,6 +1,6 @@
 # Viết như người · Vietnamese Humanizer
 
-Human voice for Vietnamese (chống giọng văn AI): let AI draft it and still sound like you. Ships the Vietnamese Humanizer Benchmark, now 250 cases. See [earlier results for Opus, Sonnet and Haiku 5.5](#vietnamese-humanizer-benchmark).
+Human voice for Vietnamese (chống giọng văn AI): let AI draft it and still sound like you. Ships the Vietnamese Humanizer Benchmark, now 255 cases. See [earlier results for Opus, Sonnet and Haiku 5.5](#vietnamese-humanizer-benchmark).
 
 [![test](https://github.com/anhnx000/viet-nhu-nguoi-humanizer/actions/workflows/test.yml/badge.svg)](https://github.com/anhnx000/viet-nhu-nguoi-humanizer/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -187,8 +187,8 @@ Flags are grouped, each with its line number and the matched phrase. The score m
 
 The repo ships a benchmark for AI assistants writing Vietnamese. It checks two things: whether the output reads like a Vietnamese person wrote it, and whether the requester's names, numbers, dates and negations survive. It is rerun whenever the skill changes, and it also runs with the skill off, to show what the model does on its own.
 
-- 250 common cases: 79 edits, 71 new drafts, 42 chat and comment replies in the sender's voice, 35 on the layout of work messages, emails and reports, 13 reviews, three on users complaining about the skill, one question about accusing an author of using AI, plus three summaries, a slide deck, a plain question and one case that must come back word for word.
-- 33 held-out cases that are never used to tune the skill, to catch overfitting to the main set.
+- 255 common cases: 79 edits, 76 new drafts, 42 chat and comment replies in the sender's voice, 35 on the layout of work messages, emails and reports, 13 reviews, three on users complaining about the skill, one question about accusing an author of using AI, plus three summaries, a slide deck, a plain question and one case that must come back word for word.
+- 34 held-out cases that are never used to tune the skill, to catch overfitting to the main set.
 - 73 prompts that test whether the skill loads on its own when it should, including code, factual and math questions where it must stay out.
 - Input files written for the benchmark, with made-up names and numbers. Every case has a reference answer, and that answer must pass all of the case's checks.
 
@@ -219,7 +219,7 @@ Loading: Claude loaded the skill in 68/68 runs where it should and in none of 63
 To rerun it (needs Claude Code or the Codex CLI):
 
 ```bash
-python3 -I evals/run.py evals/results/try --runs 3              # 250 cases, 3 runs each
+python3 -I evals/run.py evals/results/try --runs 3              # 255 cases, 3 runs each
 python3 -I evals/run.py evals/results/try-base --khong-skill    # same cases, skill off
 python3 -I evals/check.py evals/results/try                     # grade
 ```

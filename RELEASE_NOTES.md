@@ -2,6 +2,14 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.40.1
+
+- **No more filler under the message.** 2.40.0 made the assistant add lines such as “copy the part above” for no reason. A note now appears only when there is something to fix, or to offer the formatted copy.
+- **Notes address you as “bạn”** instead of guessing anh or chị.
+- **“t3”, “t4” in rough notes** are read as months next to prices, wages and fees, and as weekdays next to weeks and times.
+
+On five cases with three runs each, Opus 5.6 went from 13 of 15 runs to 15, and Sonnet 5.6 from 9 to 15.
+
 ## 2.40.0
 
 - **Notes to you stay out of the message.** When the skill has to flag something, such as a date on the wrong weekday, the note goes after the text, below a `---` line. You can copy the message without sending the note by mistake.

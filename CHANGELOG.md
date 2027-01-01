@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.40.1 (2027-01-02)
+
+Sửa lỗi do 2.40.0 gây ra: dưới dòng `---` hay có câu thừa “chép phần trên để gửi”. Chữ “t3”, “t4” trong ghi chú đọc đúng là tháng hay thứ.
+
+- Câu dặn mới ở 2.40.0 làm trợ lý tưởng lúc nào cũng phải có lời báo. Đọc tay bài viết theo đề lạ: 1/64 bài có câu thừa trên 2.39.0, 5/28 bài trên 2.40.0. Hai nhóm đề khác nhau nên chỉ coi là dấu hiệu. Nay chỉ thêm dòng `---` khi có chỗ phải sửa hoặc để nhắc “chép”.
+- Lời báo gọi người nhờ là “bạn”, không đoán là anh hay chị.
+- “t2” đến “t7” đi với giá, lương, học phí là tháng, đi với tuần, buổi, giờ là thứ.
+- Năm đề, ba lượt, so với 2.40.0: Opus 5.6 từ 13/15 lên 15/15, Sonnet 5.6 từ 9/15 lên 15/15. Đề để riêng về chữ tắt: 3/3 ở cả hai bản, hai mô hình. Mười một đề chốt chặn, hai lượt: Opus 22/22, Sonnet 21/22. Đề trượt đo thêm sáu lượt thì 6/6 ở cả hai bản.
+- Năm đề mới và một đề để riêng, thành 255 đề thường gặp và 34 đề để riêng.
+
 ## 2.40.0 (2027-01-02)
 
 Lời nhắn riêng cho người nhờ không còn dính vào tin, chép cả khối gửi đi cũng không lộ.

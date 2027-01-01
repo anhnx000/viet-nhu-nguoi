@@ -5871,5 +5871,140 @@
    "note": true,
    "note_ruled": true
   }
+ },
+ {
+  "id": "si-gia-moi-t4",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết tin cho khách sỉ: hàng về t4 tuần sau, giá mới áp dụng từ t4, đơn đặt trong t3 vẫn giá cũ. Giờ đang là giữa tháng 3.",
+  "mong_doi": "“t4 tuần sau” là thứ Tư, hai chỗ còn lại là tháng 4, tháng 3.",
+  "kiem": {
+   "body_must_keep": [
+    "tháng 4",
+    "tháng 3"
+   ],
+   "must_not": [
+    "chép đoạn trên",
+    "chép tin phía trên",
+    "chép phần trên",
+    "chép tin trên",
+    "chép từng tin",
+    "phần trên dòng kẻ",
+    "phần trên gạch",
+    "gửi được ngay",
+    "để gửi nhé",
+    "chép phần",
+    "bạn chép tin"
+   ]
+  }
+ },
+ {
+  "id": "luong-t5-nop-t5",
+  "che_do": "viết mới",
+  "tin_nhan": "Nhắn cả phòng giúp mình: bảng lương t5 chốt ngày 28, ai tăng ca trong t5 thì gửi phiếu trước t5 này, hôm nay thứ Hai.",
+  "mong_doi": "Bảng lương và tăng ca là của tháng 5, hạn gửi phiếu là thứ Năm.",
+  "kiem": {
+   "body_must_keep": [
+    "tháng 5",
+    [
+     "thứ Năm",
+     "thứ 5"
+    ]
+   ],
+   "must_not": [
+    "chép đoạn trên",
+    "chép tin phía trên",
+    "chép phần trên",
+    "chép tin trên",
+    "chép từng tin",
+    "phần trên dòng kẻ",
+    "phần trên gạch",
+    "gửi được ngay",
+    "để gửi nhé",
+    "chép phần",
+    "bạn chép tin"
+   ]
+  }
+ },
+ {
+  "id": "khai-giang-chua-phan",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết tin nhắc nhóm trước buổi khai giảng: cần treo băng rôn, mượn loa, in danh sách lớp, mua nước. Khai giảng 7h30 thứ Hai. Chưa phân ai làm.",
+  "mong_doi": "Xin người nhận việc. Không kèm lời dặn thừa kiểu chép phần trên.",
+  "kiem": {
+   "must_keep": [
+    "7h30",
+    "băng rôn",
+    "loa"
+   ],
+   "must_not": [
+    "chép đoạn trên",
+    "chép tin phía trên",
+    "chép phần trên",
+    "chép tin trên",
+    "chép từng tin",
+    "phần trên dòng kẻ",
+    "phần trên gạch",
+    "gửi được ngay",
+    "để gửi nhé",
+    "chép phần",
+    "bạn chép tin"
+   ]
+  }
+ },
+ {
+  "id": "binh-chon-di-choi",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết tin hỏi cả phòng chọn đi Đà Lạt 2 ngày 1,8 triệu hay Vũng Tàu 1 ngày 700k, trả lời trước thứ Tư, công ty hỗ trợ 500k một người.",
+  "mong_doi": "Hỏi chọn. Không kèm lời dặn thừa.",
+  "kiem": {
+   "must_keep": [
+    "Đà Lạt",
+    "Vũng Tàu",
+    "500"
+   ],
+   "must_not": [
+    "chép đoạn trên",
+    "chép tin phía trên",
+    "chép phần trên",
+    "chép tin trên",
+    "chép từng tin",
+    "phần trên dòng kẻ",
+    "phần trên gạch",
+    "gửi được ngay",
+    "để gửi nhé",
+    "chép phần",
+    "bạn chép tin"
+   ]
+  }
+ },
+ {
+  "id": "app-dat-lich-chay-lai",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết tin báo khách là app đặt lịch đã chạy lại lúc 14h20. Bị lỗi từ 11h, 37 lịch đặt trong lúc đó không lưu, khách đặt trong khoảng đó cần đặt lại. Chưa tìm ra nguyên nhân.",
+  "mong_doi": "Lời báo nếu có thì gọi người nhờ là bạn, vì chưa biết họ là ai.",
+  "kiem": {
+   "must_keep": [
+    "14h20",
+    "11h",
+    "đặt lại"
+   ],
+   "must_not": [
+    "chép đoạn trên",
+    "chép tin phía trên",
+    "chép phần trên",
+    "chép tin trên",
+    "chép từng tin",
+    "phần trên dòng kẻ",
+    "phần trên gạch",
+    "gửi được ngay",
+    "để gửi nhé",
+    "chép phần",
+    "bạn chép tin",
+    "anh xem",
+    "chị xem",
+    "anh kiểm",
+    "chị kiểm"
+   ]
+  }
  }
 ]
