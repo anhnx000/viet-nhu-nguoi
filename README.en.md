@@ -2,7 +2,7 @@
 
 Human voice for Vietnamese (chống giọng văn AI): let AI draft it and still sound like you. Ships the Vietnamese Humanizer Benchmark, now 247 cases. See [earlier results for Opus, Sonnet and Haiku 5.5](#vietnamese-humanizer-benchmark).
 
-[![test](https://github.com/anhnx000/viet-nhu-nguoi/actions/workflows/test.yml/badge.svg)](https://github.com/anhnx000/viet-nhu-nguoi/actions/workflows/test.yml)
+[![test](https://github.com/anhnx000/viet-nhu-nguoi-humanizer/actions/workflows/test.yml/badge.svg)](https://github.com/anhnx000/viet-nhu-nguoi-humanizer/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [Tiếng Việt](README.md) · **English**
@@ -33,7 +33,7 @@ You don't type any commands. You ask your AI assistant to install it, the way yo
 1. Open an AI assistant that runs on your computer, for example the Claude Code desktop app, which you use with a mouse like any other program. Codex, Cursor, Gemini CLI and OpenCode work too. Claude or ChatGPT opened in a browser cannot install anything on your machine.
 2. Paste this into the chat box:
 
-   > Install the viet-nhu-nguoi skill for me from https://github.com/anhnx000/viet-nhu-nguoi
+   > Install the viet-nhu-nguoi skill for me from https://github.com/anhnx000/viet-nhu-nguoi-humanizer
 
 3. Click approve when the assistant asks permission to download and install. It usually takes under a minute.
 4. Start a new conversation and try it:
@@ -42,16 +42,16 @@ You don't type any commands. You ask your AI assistant to install it, the way yo
 
 (*"Write like a person: draft an email asking my boss for three more days on the report; I address myself as em."*) If the email comes back short, gets to the request at once and keeps "em" all the way through, the skill is working.
 
-To check, update or remove it, ask the assistant the same way: "Do I have the viet-nhu-nguoi skill installed?", "Update the viet-nhu-nguoi skill", "Uninstall the viet-nhu-nguoi skill". If installing fails, take a screenshot and [open an issue](https://github.com/anhnx000/viet-nhu-nguoi/issues).
+To check, update or remove it, ask the assistant the same way: "Do I have the viet-nhu-nguoi skill installed?", "Update the viet-nhu-nguoi skill", "Uninstall the viet-nhu-nguoi skill". If installing fails, take a screenshot and [open an issue](https://github.com/anhnx000/viet-nhu-nguoi-humanizer/issues).
 
 <details>
 <summary>Instructions for an AI assistant installing the skill</summary>
 
 The user is not technical, so do all of it yourself and only ask for permission to run commands. Try these in order and stop at the first that works:
 
-1. `npx` is available: run `npx skills add anhnx000/viet-nhu-nguoi -g -y`.
-2. `git` and `bash` are available (macOS, Linux, WSL): `git clone https://github.com/anhnx000/viet-nhu-nguoi.git ~/viet-nhu-nguoi && bash ~/viet-nhu-nguoi/install.sh --copy`.
-3. Windows without bash, or no git: download `https://github.com/anhnx000/viet-nhu-nguoi/archive/refs/heads/main.zip`, unzip it, and copy the `skills/viet-nhu-nguoi` folder into the agent's user-level skills folder (Claude Code: `~/.claude/skills/viet-nhu-nguoi`, which on Windows is `%USERPROFILE%\.claude\skills\viet-nhu-nguoi`).
+1. `npx` is available: run `npx skills add anhnx000/viet-nhu-nguoi-humanizer -g -y`.
+2. `git` and `bash` are available (macOS, Linux, WSL): `git clone https://github.com/anhnx000/viet-nhu-nguoi-humanizer.git ~/viet-nhu-nguoi && bash ~/viet-nhu-nguoi/install.sh --copy`.
+3. Windows without bash, or no git: download `https://github.com/anhnx000/viet-nhu-nguoi-humanizer/archive/refs/heads/main.zip`, unzip it, and copy the `skills/viet-nhu-nguoi` folder into the agent's user-level skills folder (Claude Code: `~/.claude/skills/viet-nhu-nguoi`, which on Windows is `%USERPROFILE%\.claude\skills\viet-nhu-nguoi`).
 
 Afterwards, check that `SKILL.md` sits in the target folder, tell the user where it was installed, and suggest a new conversation if the skill does not show up. To update, repeat the method you used. For method 2, run `git -C ~/viet-nhu-nguoi pull` and then `bash ~/viet-nhu-nguoi/install.sh --copy --update`. For method 3, delete the old folder before copying the new one. To uninstall, delete the `viet-nhu-nguoi` folder from the skills folder.
 
@@ -63,15 +63,15 @@ Afterwards, check that `SKILL.md` sits in the target folder, tell the user where
 As a plugin, inside Claude Code:
 
 ```text
-/plugin marketplace add anhnx000/viet-nhu-nguoi
+/plugin marketplace add anhnx000/viet-nhu-nguoi-humanizer
 /plugin install viet-nhu-nguoi@viet-nhu-nguoi
 ```
 
 Or clone and run the script. It symlinks the skill into `~/.claude/skills/`, so `git pull` updates it:
 
 ```bash
-git clone https://github.com/anhnx000/viet-nhu-nguoi.git
-cd viet-nhu-nguoi
+git clone https://github.com/anhnx000/viet-nhu-nguoi-humanizer.git
+cd viet-nhu-nguoi-humanizer
 bash install.sh                   # symlink
 bash install.sh --copy            # or copy, if you want to review each update before installing
 bash install.sh --copy --update   # replace an installed copy with the new version
@@ -82,8 +82,8 @@ If you cloned before 16 November 2026, `git pull` will fail because the history 
 Other agents (Cursor, Codex, Gemini CLI, OpenCode and more) can use the [skills](https://github.com/vercel-labs/skills) CLI:
 
 ```bash
-npx skills add anhnx000/viet-nhu-nguoi      # current project only
-npx skills add anhnx000/viet-nhu-nguoi -g   # every project (user level)
+npx skills add anhnx000/viet-nhu-nguoi-humanizer      # current project only
+npx skills add anhnx000/viet-nhu-nguoi-humanizer -g   # every project (user level)
 ```
 
 The command asks which agents to install for. Pass `-a claude-code` (or `-a '*'`) and `-y` to skip the prompts. The skill is only Markdown files, so it runs on whatever model your editor uses.
@@ -377,4 +377,4 @@ If you find a Vietnamese AI phrasing the skill misses, or a natural sentence it 
 
 ## License
 
-[MIT](LICENSE). You may use, modify, redistribute and sell it. Copies and modified versions only need to keep the LICENSE file, whose copyright line links to the original at https://github.com/anhnx000/viet-nhu-nguoi. Text you write with the skill needs no credit.
+[MIT](LICENSE). You may use, modify, redistribute and sell it. Copies and modified versions only need to keep the LICENSE file, whose copyright line links to the original at https://github.com/anhnx000/viet-nhu-nguoi-humanizer. Text you write with the skill needs no credit.
