@@ -25,7 +25,7 @@ SCAN = ROOT / "skills/viet-nhu-nguoi/scripts/scan.py"
 FONT_DIR = os.environ.get("INTER_DIR", "/usr/share/fonts/opentype/inter")
 MONO_DIRS = [os.environ.get("MONO_DIR", ""), "/usr/share/fonts/truetype/jetbrains-mono",
              os.path.expanduser("~/.local/share/fonts/JetBrainsMonoNerdFont")]
-REPO = "github.com/anhnx000/viet-nhu-nguoi-humanizer"
+REPO = "github.com/anhnx000/viet-nhu-nguoi-vietnamese-humanizer"
 S = 2            # hệ số phóng
 W = 1200         # bề ngang logic
 PAD = 56         # lề ngoài
