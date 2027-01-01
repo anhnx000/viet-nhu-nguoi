@@ -89,6 +89,9 @@ Các trang dưới đây viết cho tiếng Anh, phần lớn nói về trang we
 - Nielsen Norman Group, [Better Link Labels](https://www.nngroup.com/articles/better-link-labels/), Microsoft Style Guide, [URLs and web addresses](https://learn.microsoft.com/en-us/style-guide/urls-web-addresses), Google, [Cross-references and linking](https://developers.google.com/style/cross-references). **Dùng trực tiếp.** Tên link ngắn, nói đúng thứ sẽ mở ra, không dùng “tại đây”.
 - Microsoft, [Use Markdown formatting in Microsoft Teams](https://support.microsoft.com/en-us/teams/chat/use-markdown-formatting-in-microsoft-teams), xem 30-12-2026. **Dùng trực tiếp.** Teams đổi Markdown khi gõ, và một dấu sao là đậm. Chuyện dán cả đoạn thì dấu nằm nguyên là tự thử trên Teams bản web, ngày 30-12-2026.
 
+- [Nghị định 30/2020/NĐ-CP về công tác văn thư, Phụ lục I](https://vanban.vcci.com.vn/hm_content/uploads/van-ban/ND_30-2020-ND-CP_Phu_luc.pdf). **Dùng trực tiếp.** Khổ giấy, lề, phông, cỡ chữ, giãn dòng, số trang cho `to_docx.py --hanh-chinh`. Đọc ngày 02/01/2027.
+- Diễn đàn [VOZ](https://voz.vn/f/chuyen-tro-linh-tinh.17/), mục Chuyện trò linh tinh. **Chỉ lấy số đếm**, không chép bài. 421 bình luận từ 60 chữ trở xuống trong 36 chủ đề đăng năm 2020-2021: 116 bình luận có icon, 98 trong số đó chỉ có một cái, 84 đặt ở cuối. Đếm trên trang đầu của mỗi chủ đề, nên chỉ cho biết nhịp dùng, chưa đại diện cho cả diễn đàn. Đếm ngày 02/01/2027.
+
 ## Skill và công cụ mã nguồn mở
 
 Skill tiếng Anh:

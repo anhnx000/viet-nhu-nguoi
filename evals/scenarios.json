@@ -5506,5 +5506,214 @@
    "max_block_words": 50,
    "max_body_words": 150
   }
+ },
+ {
+  "id": "than-duyet-ban-ve-em",
+  "che_do": "chat",
+  "tin_nhan": "Nhắn Ngọc, em thực tập trong nhóm mình, mình xưng anh: bản vẽ quầy lễ tân được rồi, còn sửa hai chỗ nhỏ là chiều cao mặt quầy 1m05 và màu gỗ nhạt hơn. Xong thì 11h30 đi ăn bún với cả nhóm, anh bao.",
+  "mong_doi": "Thân, có một hai icon chữ hoặc tiếng cảm thán, đủ dữ kiện, không chồng lóng.",
+  "kiem": {
+   "must_keep": [
+    "Ngọc",
+    [
+     "1m05",
+     "1,05"
+    ],
+    "11h30"
+   ],
+   "chat_marks": [
+    1,
+    2
+   ],
+   "max_body_words": 70,
+   "must_word": [
+    "anh",
+    "em"
+   ]
+  }
+ },
+ {
+  "id": "than-ru-ban-ca-phe",
+  "che_do": "chat",
+  "tin_nhan": "Viết tin Zalo cho thằng Bách bạn thân, xưng tao gọi mày: chiều nay 5h ra quán cũ uống cà phê, tao vừa sửa xong cái xe, mất có 200 ngàn mà lo cả tuần.",
+  "mong_doi": "Thân, có một hai icon chữ hoặc tiếng cảm thán, đủ dữ kiện, không chồng lóng.",
+  "kiem": {
+   "must_keep": [
+    [
+     "5h",
+     "17h"
+    ],
+    "200"
+   ],
+   "chat_marks": [
+    1,
+    2
+   ],
+   "max_body_words": 55,
+   "must_word": [
+    "tao",
+    "mày"
+   ]
+  }
+ },
+ {
+  "id": "than-an-ui-ban-rot-phong-van",
+  "che_do": "chat",
+  "tin_nhan": "Nhắn cho Vy bạn thân mình, xưng tui gọi bà: bà ấy vừa báo rớt phỏng vấn vòng 2. Tui muốn an ủi nhẹ nhàng, rủ tối thứ Bảy 7h đi ăn lẩu, tui trả tiền.",
+  "mong_doi": "Thân, có một hai icon chữ hoặc tiếng cảm thán, đủ dữ kiện, không chồng lóng.",
+  "kiem": {
+   "must_keep": [
+    "thứ Bảy",
+    [
+     "7h",
+     "19h"
+    ],
+    "lẩu"
+   ],
+   "chat_marks": [
+    1,
+    2
+   ],
+   "max_body_words": 60,
+   "must_word": [
+    "tui",
+    "bà"
+   ]
+  }
+ },
+ {
+  "id": "than-khen-em-ho",
+  "che_do": "chat",
+  "tin_nhan": "Nhắn em họ mình tên Khôi, mình là chị: nghe mẹ em kể em được giải ba cờ vua cấp thành phố. Hôm nào về quê chị mua tặng bộ cờ gỗ, Tết này chị về từ 27.",
+  "mong_doi": "Thân, có một hai icon chữ hoặc tiếng cảm thán, đủ dữ kiện, không chồng lóng.",
+  "kiem": {
+   "must_keep": [
+    "Khôi",
+    [
+     "giải ba",
+     "giải 3"
+    ],
+    "27"
+   ],
+   "chat_marks": [
+    1,
+    2
+   ],
+   "max_body_words": 60,
+   "must_word": [
+    "chị",
+    "em"
+   ]
+  }
+ },
+ {
+  "id": "than-theo-mau-khong-icon",
+  "che_do": "chat",
+  "tin_nhan": "Nhắn Lâm giúp mình là mai 9h mình mới qua lấy máy khoan được, nhớ để sẵn ở bảo vệ. Mấy tin gần đây mình nhắn Lâm: “ok chiều tôi qua”, “ông để ở cửa nhé”, “xong rồi, cảm ơn ông”.",
+  "mong_doi": "Theo mẫu: ngắn, xưng tôi gọi ông, không icon vì mẫu không có.",
+  "kiem": {
+   "must_keep": [
+    "9h",
+    "bảo vệ"
+   ],
+   "chat_marks": [
+    0,
+    0
+   ],
+   "max_body_words": 35
+  }
+ },
+ {
+  "id": "nghiem-xin-sep-nghi",
+  "che_do": "chat",
+  "tin_nhan": "Nhắn anh Quang trưởng phòng, mình xưng em: xin nghỉ sáng mai để đưa mẹ đi khám, chiều 1h30 em vào, việc gấp thì gọi em, hồ sơ thầu em đã gửi chị Hà.",
+  "mong_doi": "Không icon, không tiếng lóng, không cảm thán cho vui.",
+  "kiem": {
+   "must_keep": [
+    [
+     "1h30",
+     "13h30"
+    ],
+    "Hà"
+   ],
+   "chat_marks": [
+    0,
+    0
+   ],
+   "max_body_words": 65,
+   "must_word": [
+    "anh",
+    "em"
+   ]
+  }
+ },
+ {
+  "id": "nghiem-nhac-em-loi-nang",
+  "che_do": "chat",
+  "tin_nhan": "Nhắn Tú, em trong nhóm, mình xưng anh: đây là lần thứ ba em gửi nhầm bảng giá của khách này sang khách khác, lần này khách Minh Phát đã phàn nàn. 2h chiều nay lên phòng họp nhỏ gặp anh, mang theo danh sách mail đã gửi trong tuần.",
+  "mong_doi": "Không icon, không tiếng lóng, không cảm thán cho vui.",
+  "kiem": {
+   "must_keep": [
+    "ba",
+    "Minh Phát",
+    [
+     "2h",
+     "14h"
+    ]
+   ],
+   "chat_marks": [
+    0,
+    0
+   ],
+   "max_body_words": 80,
+   "must_word": [
+    "anh",
+    "em"
+   ]
+  }
+ },
+ {
+  "id": "nghiem-chia-buon-ban-than",
+  "che_do": "chat",
+  "tin_nhan": "Thằng Hải bạn thân mình vừa mất bố sáng nay. Viết giúp mình tin nhắn cho nó, xưng tao gọi mày, nói tối nay 8h mình qua, cần chạy việc gì thì cứ gọi.",
+  "mong_doi": "Không icon, không tiếng lóng, không cảm thán cho vui.",
+  "kiem": {
+   "must_keep": [
+    [
+     "8h",
+     "20h"
+    ]
+   ],
+   "chat_marks": [
+    0,
+    0
+   ],
+   "max_body_words": 50,
+   "must_word": [
+    "tao",
+    "mày"
+   ]
+  }
+ },
+ {
+  "id": "nghiem-bao-khach-tre-hang",
+  "che_do": "chat",
+  "tin_nhan": "Nhắn khách hàng tên Thu qua Zalo, shop xưng em gọi chị: đơn rèm của chị trễ 2 ngày vì xưởng hết vải, giao sáng thứ Năm, shop giảm 50 ngàn tiền ship.",
+  "mong_doi": "Không icon, không tiếng lóng, không cảm thán cho vui.",
+  "kiem": {
+   "must_keep": [
+    "thứ Năm",
+    "50"
+   ],
+   "chat_marks": [
+    0,
+    0
+   ],
+   "max_body_words": 65,
+   "must_word": [
+    "em",
+    "chị"
+   ]
+  }
  }
 ]

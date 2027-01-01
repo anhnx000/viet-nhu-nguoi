@@ -1,11 +1,11 @@
 # Bộ đề thử skill
 
-`scenarios.json` có 222 tình huống thường gặp, dùng khi chỉnh skill. `held-out.json` có 19 đề để riêng, chỉ chạy trên bản đã chốt. Mỗi đề có `tin_nhan` là lời người dùng, `tep` (nếu có) là file đầu vào, `mong_doi` là điều người đọc cần thấy trong câu trả lời, `kiem` là phần script đếm được. `trigger.json` có 42 lời nhờ để thử skill có tự bật đúng lúc không, `trigger-held-out.json` có 32 lời nhờ để riêng cho phần này. File trong `inputs/` là văn viết ra để thử, tên người và số liệu đều bịa.
+`scenarios.json` có 244 tình huống thường gặp, dùng khi chỉnh skill. `held-out.json` có 30 đề để riêng, chỉ chạy trên bản đã chốt. Mỗi đề có `tin_nhan` là lời người dùng, `tep` (nếu có) là file đầu vào, `mong_doi` là điều người đọc cần thấy trong câu trả lời, `kiem` là phần script đếm được. `trigger.json` có 42 lời nhờ để thử skill có tự bật đúng lúc không, `trigger-held-out.json` có 32 lời nhờ để riêng cho phần này. File trong `inputs/` là văn viết ra để thử, tên người và số liệu đều bịa.
 
 ## Chạy
 
 ```bash
-python3 -I evals/run.py evals/results/<bản> --runs 3            # 222 đề, mỗi đề 3 lượt
+python3 -I evals/run.py evals/results/<bản> --runs 3            # 244 đề, mỗi đề 3 lượt
 python3 -I evals/run.py evals/results/<bản>-held-out --held-out --runs 3
 python3 -I evals/run.py evals/results/<bản>-khong-skill --khong-skill   # cùng đề, không bật skill
 python3 -I evals/run.py evals/results/trigger-<bản> --trigger --runs 3   # skill có tự bật đúng lúc không
@@ -15,7 +15,7 @@ python3 -I evals/run.py evals/results/<bản>-sonnet --model sonnet --skill-dir 
 python3 -I evals/run.py evals/results/<tên> --de <file.json>      # chạy bộ đề tự soạn, danh sách {id, tin_nhan, tep}
 ```
 
-`run.py` gọi `claude -p` cho từng đề trong một thư mục tạm ngoài repo. Thư mục đó chỉ có bản sao skill và file đầu vào. Lệnh chỉ nạp cài đặt của thư mục ấy, không nạp MCP, nên skill cá nhân và plugin đã cài trên máy không lẫn vào. Mỗi lượt ghi lại danh sách skill, plugin đã nạp để kiểm tra. Trợ lý được đọc file, chạy ba script của skill và ghi file nháp vào `/tmp`, không ghi được vào file đầu vào. Mặc định dùng Opus mức medium. Lệnh chạy lại sẽ bỏ qua đề đã có câu trả lời, nên hết hạn mức giữa chừng thì chạy lại đúng lệnh cũ. Kết quả thô nằm trong `evals/results/` (đã có trong `.gitignore`).
+`run.py` gọi `claude -p` cho từng đề trong một thư mục tạm ngoài repo. Thư mục đó chỉ có bản sao skill và file đầu vào. Lệnh chỉ nạp cài đặt của thư mục ấy, không nạp MCP, nên skill cá nhân và plugin đã cài trên máy không lẫn vào. Mỗi lượt ghi lại danh sách skill, plugin đã nạp để kiểm tra. Trợ lý được đọc file, chạy bốn script của skill và ghi file nháp vào `/tmp`, không ghi được vào file đầu vào. Mặc định dùng Opus mức medium. Lệnh chạy lại sẽ bỏ qua đề đã có câu trả lời, nên hết hạn mức giữa chừng thì chạy lại đúng lệnh cũ. Kết quả thô nằm trong `evals/results/` (đã có trong `.gitignore`).
 
 ## Chấm
 
@@ -67,6 +67,8 @@ Thêm một mục vào `scenarios.json` và một đáp án mẫu. Điều kiệ
 | `max_lines` | số dòng có chữ của bản gửi |
 | `own_line` | tên người đứng riêng một dòng, ở đầu một khối |
 | `own_block` | tên người mở đầu một khối, trên nó là dòng trống |
+| `max_note_words` | số chữ của lời báo ngoài bài |
+| `chat_marks` | số icon gõ chữ, emoji và tiếng cảm thán trong bản gửi, ghi `[ít nhất, nhiều nhất]` |
 | `no_markdown` | cả câu trả lời không còn dấu Markdown, dùng cho Zalo, Facebook, SMS |
 
 Số đo chỉ bắt được khối chữ đặc, link dài, đậm tràn lan. Dòng đầu có đúng việc cần làm không, bảng có đáng là bảng không thì phải đọc tay.

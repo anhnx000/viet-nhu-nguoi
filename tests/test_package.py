@@ -182,7 +182,7 @@ class Evals(unittest.TestCase):
                  "must_keep", "must_not", "min_refs", "min_overlap", "max_overlap", "scan_max",
                  "max_added_numbers", "lead_keep", "must_word", "write_keep", "min_mean_sentence", "must_read", "must_not_read", "allow_read", "max_refs",
                  "max_block_words", "max_body_words", "max_raw_url", "min_items", "max_items", "max_bold_share", "no_markdown",
-                 "max_lines", "own_line", "own_block",
+                 "max_lines", "own_line", "own_block", "chat_marks",
                  "write_not", "must_try", "must_not_try",
                  "body_must_keep", "body_must_not", "note", "max_note_words"}
         self.assertGreaterEqual(len(self.scenarios), 16)
@@ -213,6 +213,9 @@ class Evals(unittest.TestCase):
         self.assertEqual(self.check.check({"kiem": {"own_block": ["Lan", "Hòa"]}}, "@Lan xem giúp.\n\n@Hòa gọi giúp."), [])
         self.assertTrue(self.check.check({"kiem": {"own_block": ["Lan", "Hòa"]}}, "@Lan xem giúp.\n@Hòa gọi giúp."))
         self.assertTrue(self.check.check({"kiem": {"max_lines": 1}}, "@Lan\nXem giúp em."))
+        for text, count in (("ok nha :))", 1), ("aw tiếc ghê :'(", 2), ("hmmm để anh coi :v", 2), ("họp 8:30, xem https://a.example/D", 0),
+                            ("Hẹn gặp ở quán: dưới nhà", 0), ("Giờ: 3h chiều", 0), ("xong rồi 😂😂", 1), ("Giá:3tr", 0)):
+            self.assertEqual(self.check.check({"kiem": {"chat_marks": [count, count]}}, text), [], text)
         # ghi chú gửi người dùng sau --- không tính vào bản gửi đi
         self.assertEqual(self.check.check({"kiem": {"max_block_words": 5}}, "Mai em gửi anh ạ\n\n---\nNhắn chép nhé"), [])
         framed = "Chép tin này:\n\n---\n\n" + "chữ " * 30 + "\n\n---\n\nNhắn chép nhé"  # tin kẹp giữa lời dẫn và ghi chú

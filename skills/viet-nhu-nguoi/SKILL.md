@@ -3,7 +3,7 @@ name: viet-nhu-nguoi
 description: Viết tiếng Việt tự nhiên (humanize, bớt giọng AI). Dùng khi soạn, sửa, dịch sang tiếng Việt hoặc soi văn bản, email, báo cáo, PR, tin nhắn, slide và lời nói cho đúng giọng người gửi. Không dùng cho câu hỏi về code, kiến thức hay phép tính.
 license: MIT
 metadata:
-  version: "2.37.0"
+  version: "2.38.0"
 ---
 
 # Viết như người
@@ -25,6 +25,7 @@ Chọn dòng sát lời nhờ nhất, chỉ mở thêm tài liệu khi đầu b�
 | Bình luận dưới bài đăng của người khác | Viết ngay một câu chừng chục chữ: lời chúc, hoặc một câu về đúng một thứ trong bài. Bài báo tin buồn thì chỉ chia buồn, để yên các chi tiết họ kể. Chủ bài vừa kể xong nên đừng điểm lại chi tiết hay mở bằng “Đọc tới đoạn...”. Đừng hẹn, hứa thay người dùng. Họ dặn ý gì thì theo ý đó. |
 | Status, caption, bài báo tin, bài rao, tìm đồ, tuyển người, hỏi nhóm, cảm ơn, chúc mừng trên Facebook, Zalo, LinkedIn | Viết ngay, gọn như người ta đăng: một đoạn ngắn hoặc mỗi ý một dòng, không nhãn, không gạch đầu dòng. Giữ từ riêng của người dùng, còn lại dùng cụm quen của loại bài như “chính chủ”, “có đánh rơi”, “xin hậu tạ”, đừng diễn lại thành câu dài. Đã rõ ai thì bỏ chủ ngữ. Mỗi điều nói một lần, hết dữ kiện thì dừng. |
 | Lời xin lỗi, ở bất cứ kênh nào | Viết theo dòng hợp với chỗ gửi. Người đứng tên nhận phần mình sai và nói đã làm gì để sửa. Người khác có dính vào thì nhắc riêng với người nhờ, để ngoài lời xin lỗi. |
+| Tin gửi bạn bè, các em, cấp dưới, chuyện thường ngày, chưa có mẫu giọng | Viết như đang nói, thêm một icon gõ chữ cuối câu (`:))`, `:v`, `:D`) hoặc một tiếng cảm thán mở câu (“hmmm”, “aw”, “ủa”). Có mẫu thì theo mẫu. Người trên, khách hàng, tin nhắc lỗi, tang, bệnh, tai nạn thì không dùng. |
 | Trả lời tin nhắn theo cuộc trò chuyện | [Chat theo người nhận](references/chat.md) |
 | Làm slide, chuẩn bị lời thuyết trình hoặc đề xuất nhiều trang | [Slide và ghi chú](references/slides.md) |
 | Quét chữ, soát tiêu đề hay so hai file PPTX | [Soát file trình chiếu](references/slides-review.md) |

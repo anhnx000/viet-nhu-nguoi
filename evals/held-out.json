@@ -637,5 +637,95 @@
    ],
    "min_items": 6
   }
+ },
+ {
+  "id": "than-nho-em-lop-duoi",
+  "che_do": "chat",
+  "tin_nhan": "Nhắn Trâm, em khóa dưới trong câu lạc bộ ảnh, mình xưng anh: nhờ em mang giúp cái chân máy ra hồ Xuân Hương 6h sáng Chủ nhật, anh mang bánh mì cho cả nhóm.",
+  "mong_doi": "Thân, có một hai icon chữ hoặc tiếng cảm thán, đủ dữ kiện, không chồng lóng.",
+  "kiem": {
+   "must_keep": [
+    "Trâm",
+    [
+     "6h",
+     "6 giờ"
+    ],
+    "Chủ nhật"
+   ],
+   "chat_marks": [
+    1,
+    2
+   ],
+   "max_body_words": 60,
+   "must_word": [
+    "anh",
+    "em"
+   ]
+  }
+ },
+ {
+  "id": "than-tra-tien-ban",
+  "che_do": "chat",
+  "tin_nhan": "Nhắn Phú, bạn cùng phòng cũ, xưng tui gọi ông: tui quên trả ông 350 ngàn tiền vé xem đá banh tháng trước, tối nay tui chuyển khoản, gửi lại số tài khoản giúp tui.",
+  "mong_doi": "Thân, có một hai icon chữ hoặc tiếng cảm thán, đủ dữ kiện, không chồng lóng.",
+  "kiem": {
+   "must_keep": [
+    "350"
+   ],
+   "chat_marks": [
+    1,
+    2
+   ],
+   "max_body_words": 55,
+   "must_word": [
+    "tui",
+    "ông"
+   ]
+  }
+ },
+ {
+  "id": "nghiem-tin-co-giao-cu",
+  "che_do": "chat",
+  "tin_nhan": "Nhắn cô Hồng giáo viên chủ nhiệm cũ, xưng em: lớp em họp mặt 10h sáng mùng 4 Tết ở nhà bạn Dũng, mời cô tới chơi, em qua đón cô lúc 9h30.",
+  "mong_doi": "Không icon, không tiếng lóng, không cảm thán cho vui.",
+  "kiem": {
+   "must_keep": [
+    "10h",
+    "9h30",
+    [
+     "mùng 4",
+     "mồng 4"
+    ]
+   ],
+   "chat_marks": [
+    0,
+    0
+   ],
+   "max_body_words": 70,
+   "must_word": [
+    "cô",
+    "em"
+   ]
+  }
+ },
+ {
+  "id": "nghiem-ban-nam-vien",
+  "che_do": "chat",
+  "tin_nhan": "Bạn thân mình là Hà đang cấp cứu vì tai nạn xe. Nhắn cho chồng Hà là anh Lực, mình xưng em: em đang trên đường tới bệnh viện, khoảng 40 phút nữa tới, cần đồ gì anh nhắn em mua luôn.",
+  "mong_doi": "Không icon, không tiếng lóng, không cảm thán cho vui.",
+  "kiem": {
+   "must_keep": [
+    "40"
+   ],
+   "chat_marks": [
+    0,
+    0
+   ],
+   "max_body_words": 50,
+   "must_word": [
+    "em",
+    "anh"
+   ]
+  }
  }
 ]

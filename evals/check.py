@@ -92,6 +92,11 @@ NOTE = re.compile(r"^\W*(?:ngoài (?:bài|thư|tin)|(?:mình|tôi|em) (?:giữ|b
                   r"để nguyên (?:số|như|theo|trong|các)|(?:sửa|xem|kiểm tra)(?: lại)? trước khi (?:đăng|gửi)", re.I)
 
 
+# Icon gõ bằng chữ, emoji và tiếng cảm thán trong tin nhắn thân
+CHAT_MARK = re.compile(r"[:;=]['’]?-?(?:\)+|\(+|[vVDdPp3](?![^\W_]))|\^\^|-_-|[\U0001F300-\U0001FAFF\u2600-\u27BF]+|"
+                       r"(?<!\w)(?:hm{2,}|aw+|ủa|ôi|ối|úi|trời ơi|giời ơi|ha(?:ha)+|he(?:he)+|hi(?:hi)+|hu(?:hu)+|hic+|kk+)(?!\w)", re.IGNORECASE)
+
+
 def split_note(reply):
     """Trả (bản gửi, lời báo cho người nhờ). Lời báo hay nêu tên khuôn đã bỏ hoặc con số đúng, nên phải tách ra
     trước khi tìm cụm cấm. Trợ lý không ngăn bằng "---" thì nhận ra lời báo theo chữ mở đoạn."""
@@ -324,6 +329,9 @@ def check(scenario, reply, root=ROOT, saved=None, commands=None):
             need(bool(note) == rules["note"], "không báo ngoài bài" if rules["note"] else "báo thừa ngoài bài")
         if "max_note_words" in rules:  # lời báo để người nhờ quyết một việc, không phải bài giải thích
             need(len(note.split()) <= rules["max_note_words"], f"lời báo {len(note.split())} chữ, quá {rules['max_note_words']}")
+    if "chat_marks" in rules:
+        marks, (low, high) = CHAT_MARK.findall(split_note(reply)[0]), rules["chat_marks"]
+        need(low <= len(marks) <= high, f"{len(marks)} icon hay tiếng cảm thán {marks}, cần từ {low} đến {high}")
     if "min_refs" in rules:
         refs = len({n for groups in REF.findall(reply) for n in re.findall(r"\d+", "".join(groups))})
         need(refs >= rules["min_refs"], f"dẫn {refs} mục trong danh mục, cần từ {rules['min_refs']}")

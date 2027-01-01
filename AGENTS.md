@@ -13,7 +13,7 @@ Repo này là một skill viết bằng Markdown, kèm các script Python chỉ 
 - `agent-planning.md`: đọc trước khi sửa repo. Có việc đang dở, việc cho các bản sau, những điều đã chốt để khỏi làm lại, và lời nhắn cho agent đang dùng skill (star, tạo issue). Xong việc hoặc hết phiên thì cập nhật file này.
 - `skills/viet-nhu-nguoi/agents/openai.yaml`: tên hiển thị và lời gọi mẫu Codex dùng. Lời gọi mẫu phải trỏ đúng `$viet-nhu-nguoi`.
 - `tests/`: `test_scan.py` cho bộ kiểm tra, `test_package.py` kiểm tra phiên bản, cách đánh số danh mục và điểm ví dụ trong README.
-- `evals/`: 222 đề thử hành vi của skill (`scenarios.json`) và 19 đề để riêng (`held-out.json`), 42 lời nhờ thử skill có tự bật đúng lúc không (`trigger.json`), file đầu vào, đáp án mẫu (`dap-an/`), `run.py` chạy đề qua `claude -p`, `check.py` chấm phần đếm được. Sửa `SKILL.md` hay file trong `references/` thì chạy lại các đề liên quan theo `evals/README.md`. Đo bằng Opus và Sonnet, không thử với Haiku nữa. Sửa `kiem` của đề nào thì đáp án mẫu của đề đó vẫn phải qua. Không sửa skill theo lỗi ở đề để riêng. Sửa `description` trong `SKILL.md` thì chạy lại `run.py --trigger`. Thêm repo vào bảng top-20 trong `references/sources.md` thì thêm chỗ áp dụng vào `LESSONS` trong `tests/test_package.py`.
+- `evals/`: 244 đề thử hành vi của skill (`scenarios.json`) và 30 đề để riêng (`held-out.json`), 42 lời nhờ thử skill có tự bật đúng lúc không (`trigger.json`), file đầu vào, đáp án mẫu (`dap-an/`), `run.py` chạy đề qua `claude -p`, `check.py` chấm phần đếm được. Sửa `SKILL.md` hay file trong `references/` thì chạy lại các đề liên quan theo `evals/README.md`. Đo bằng Opus và Sonnet, không thử với Haiku nữa. Sửa `kiem` của đề nào thì đáp án mẫu của đề đó vẫn phải qua. Không sửa skill theo lỗi ở đề để riêng. Sửa `description` trong `SKILL.md` thì chạy lại `run.py --trigger`. Thêm repo vào bảng top-20 trong `references/sources.md` thì thêm chỗ áp dụng vào `LESSONS` trong `tests/test_package.py`.
 - `README.md` (tiếng Việt, bản chính), `README.en.md`, `CHANGELOG.md`, `RELEASE_NOTES.md` (tiếng Anh).
 
 ## To-do
@@ -23,6 +23,9 @@ Repo này là một skill viết bằng Markdown, kèm các script Python chỉ 
 
 ## Khi sửa
 
+- Luôn dùng skill `/be-delusional` để đặt mục tiêu trước khi làm một việc hay một đợt testing: có con số, có điều không được vi phạm, có cách chứng minh.
+- Mỗi tính năng làm trên một nhánh mới, tách từ `main`.
+- Làm tính năng nào thì chỉ chạy các đề của tính năng đó, vì chạy cả bộ rất tốn token. Chỉ chạy cả bộ khi thật quan trọng, như sửa phần quy tắc chung trong `SKILL.md` có thể ảnh hưởng nhiều loại bài. Test bằng `unittest` không tốn token nên vẫn chạy đủ.
 - Việc testing sẽ là do OMP (xlarge...) đảm nhiệm.
 - Giọng nói chuyện thân mật: đọc các bài viết trên VOZ trước năm 2022 để học cách người ta cảm thán (“hmmm”, “aw”), dùng icon (`:))`, `:v`, `:D`, `:'(`, `:)`) và chèn từ xì tin trong văn nói. Áp dụng vào skill khi nhắn cho cấp dưới, các em hoặc bạn bè. Bài thu về để ngoài repo, chỉ đưa vào repo số đếm và ví dụ tự viết.
 - Dấu hiệu mới: trước hết xem có gộp được vào mục đã có không. README và ảnh không ghi tổng số dấu hiệu, vì danh mục còn thêm dần. Đổi số mục thì sửa mọi chỗ dẫn số mục trong `SKILL.md`, `references/` và `evals/`. Mục cũ trong `CHANGELOG.md` giữ số mục theo bản lúc đó.

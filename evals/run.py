@@ -43,6 +43,8 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/viet-nhu-nguoi"
 WORK = pathlib.Path.home() / ".cache/vnn-eval"
+# Tiến trình con thoát chậm có thể còn giữ thư mục tạm, dọn không được thì bỏ qua, đừng làm chết cả đợt
+CLEANUP = {"ignore_cleanup_errors": True} if sys.version_info >= (3, 10) else {}
 TOOLS = "Read,Grep,Glob,Skill,Bash,Write"
 ALLOWED = ["Read", "Grep", "Glob", "Skill", "Write(//tmp/**)",
            "Bash(python3 *scripts/scan.py*)", "Bash(python3 *scripts/check_facts.py*)",
@@ -221,7 +223,7 @@ def run_one(scenario, out, args):
     if (out / f"{scenario['id']}.json" if args.trigger else answer_path).exists():
         return "có rồi"
     WORK.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="vnn-eval-", dir=WORK) as temp:
+    with tempfile.TemporaryDirectory(prefix="vnn-eval-", dir=WORK, **CLEANUP) as temp:
         work = pathlib.Path(temp)
         home = work / (".agents" if args.kieu_codex or args.codex else ".claude") / "skills/viet-nhu-nguoi"
         if not args.khong_skill:

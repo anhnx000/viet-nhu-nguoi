@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.38.0 (2027-01-02)
+
+Nhắn bạn bè, các em, cấp dưới có icon và tiếng cảm thán như người ta vẫn gõ; số trong nguồn lệch thì báo; xuất được file Word.
+
+- **Giọng thân mật.** Tin gửi bạn bè, các em, cấp dưới mà chưa có mẫu giọng thì thêm một icon gõ chữ (`:))`, `:v`, `:D`) hoặc một tiếng cảm thán (“hmmm”, “aw”, “ủa”). Có mẫu thì theo mẫu. Tin gửi người trên, khách hàng, tin nhắc lỗi, tang, bệnh không dùng. Nhịp dùng lấy từ 421 bình luận VOZ đăng năm 2020-2021: 28% có icon, 98 trên 116 bình luận ấy chỉ dùng một cái, 84 đặt ở cuối. Bốn đề thân mật, ba lượt, Opus và Sonnet: từ 0/24 lên 23/24 lượt qua. Năm đề nghiêm túc hoặc có mẫu không icon: 30/30 ở cả hai bản. Bốn đề để riêng: 24/24, chưa chạy bản cũ.
+- **Số lệch.** Nguồn có phần trăm, tổng, giá giảm, số ngày thì tính lại. Lệch thì giữ đủ số và báo một câu dưới 25 chữ ngoài bài.
+- **Mẫu giọng có khuôn máy** (“mỗi… là một…”, “Hãy để…”) thì bỏ cả khuôn lẫn hình ảnh, giữ xưng hô và độ dài câu.
+- **Câu vọng cuối đoạn** (“Vẫn luôn vậy.”) thì xóa hẳn, không gộp ý vào câu bên cạnh.
+- Mười đề cho ba nhóm trên, ba lượt: Opus từ 18/30 lên 30/30, Sonnet từ 15/30 lên 28/30. Mười một đề để riêng cho các nhóm này và phần trình bày: Opus từ 23/33 lên 32/33, Sonnet từ 19/33 lên 31/33.
+- **Xuất Word.** `scripts/to_docx.py` đổi Markdown thành `.docx` chỉ bằng thư viện chuẩn: tiêu đề thật, mục lục, chú thích bảng tự đánh số. `--hanh-chinh` lấy lề, phông, cỡ chữ theo Phụ lục I Nghị định 30/2020/NĐ-CP. Mới xem bằng LibreOffice, chưa mở trên Word thật.
+- **`references/layout.md`** thêm cách trả lời chuỗi email, so sánh để chọn, xuất Word.
+- `scan.py --chat` báo link trần dài hơn 100 ký tự. Trên 469 mô tả issue, pull request người viết, 20 bài bị báo.
+- Sửa lỗi `copy_rich.py`: hàng bảng dài hơn hàng đầu bị mất ô.
+- `check.py` có thêm `max_note_words`, `chat_marks`. Nới hai đề email viết quá chặt rồi chấm lại cả bản cũ. `run.py` không còn dừng cả đợt khi dọn thư mục tạm bị lỗi.
+- **Chưa cải thiện:** nhóm trình bày cũ gần như ngang bản 2.36.0. `teams-gui-bao-cao-dai` còn dài, Sonnet còn in đậm nhiều trong tin chia việc.
+- Chạy cả 230 đề một lượt trước khi thêm giọng thân mật: Opus 222, Sonnet 206. Bản 2.36.0 không chạy lại cả bộ.
+
 ## 2.37.0 (2026-12-30)
 
 Tin có tag tên mà dài hơn bốn dòng thì tên tách khỏi chữ, việc của mỗi người thành một khối, và dòng cách còn nguyên khi dán vào Teams.

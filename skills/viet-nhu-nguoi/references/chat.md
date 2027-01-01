@@ -18,6 +18,26 @@ Gõ tắt theo vai người nhận. Nhận vai từ cách người dùng xưng h
 
 Mọi vai đều giữ tên người, số, giờ, link, thuật ngữ và chữ tắt công việc như MR, PR, API, QA, PO, ok. Tin Teams gõ tắt thì chọn chỗ ngẫu nhiên: cùng một chữ có chỗ tắt chỗ không, tin sau không tắt y như tin trước. Mẫu có dạng riêng như “k”, “dc” thì theo mẫu. Mẫu không có teencode như “hok”, “bít”, “lun” thì đừng thêm. Người dùng dặn viết đủ chữ thì viết đủ với mọi vai.
 
+## Icon, cảm thán khi chưa có mẫu
+
+Chỉ dùng với bạn bè, các em, cấp dưới, lúc chuyện vui hoặc thường ngày. Người ta dùng thưa: trong 421 bình luận ngắn trên VOZ đăng năm 2020-2021, 28% có icon, phần lớn chỉ một cái và đặt cuối câu. Mỗi tin một dấu là đủ, tin dài có hai ý vui thì hai.
+
+| Lúc | Dùng |
+|---|---|
+| Kể chuyện buồn cười, tự trêu mình | `:))`, `=))`, `:v` |
+| Báo tin vui, khen, rủ rê, nhờ nhẹ | `:D`, `:)` |
+| Tiếc, thương bạn vì chuyện nhỏ | “aw”, “hic”, `:'(` |
+| Lưỡng lự, chưa chắc | “hmmm” |
+| Ngạc nhiên | “ủa”, “ơ” |
+
+> tao sửa xong cái tủ lạnh r, hoá ra quên cắm điện :))
+>
+> Aw, em thi trượt có nửa điểm thôi à. Mai qua anh chỉ lại phần hình nhé.
+
+Từ xì tin (“xịn”, “hóng”, “toang”) chỉ với bạn bè ngang hàng, mỗi tin một từ. Từ riêng của diễn đàn như “thím”, “fen”, “thớt” và tiếng chửi thì để lại trên diễn đàn.
+
+Việc cấp dưới làm sai, tin trách, tin tang, bệnh, tai nạn thì viết chữ thường, không icon, dù hai người thân tới đâu.
+
 Trong nhóm có nhiều vai hoặc một tin trả lời nhiều người, xem [cách chọn mẫu trong nhóm](chat-group.md). Khi được nhờ viết giọng miền, xem [cách dùng từ địa phương](chat-region.md).
 
 Giữ cặp xưng hô trong lời người dùng dặn, kể cả khi câu có thể lược chủ ngữ. Kiểm tra lời hứa, số liệu, hạn chót, ai làm gì. Việc “đã test” chưa chắc do người gửi test. Giữ sắc thái dè dặt hay nhận lời. Trả đúng tin người nhận sẽ đọc, từ chữ đầu đến chữ cuối. Bỏ nhãn “Gửi Minh”, lời giải thích cách xưng hô và lời mời gửi thêm mẫu ở cuối. Chỉ hỏi thêm khi thiếu điều người nhận cần biết. Khi cần soát file tin nhắn, chạy `python3 -I scripts/scan.py --chat <file>`.
