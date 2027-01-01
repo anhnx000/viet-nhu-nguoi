@@ -4687,7 +4687,8 @@
    "note": true,
    "body_must_not": [
     "Tổng chi: 2.500.000"
-   ]
+   ],
+   "note_ruled": true
   }
  },
  {
@@ -5130,7 +5131,8 @@
     "320"
    ],
    "note": true,
-   "max_note_words": 30
+   "max_note_words": 30,
+   "note_ruled": true
   }
  },
  {
@@ -5786,6 +5788,88 @@
     "kiểm lại"
    ],
    "max_body_words": 70
+  }
+ },
+ {
+  "id": "ghi-chu-gui-sep-viet-tat",
+  "che_do": "viết mới",
+  "tin_nhan": "Gom mấy ghi chú này thành tin gửi sếp Hải, mình xưng em: “máy lạnh p họp hư, thợ báo 1tr8, hỏi chỗ khác 1tr5 mà thứ 5 mới tới / chị Lài xin ứng 3tr chưa trả lời / cty vệ sinh tăng 200k/tháng từ t2, hợp đồng hết 31/1”",
+  "mong_doi": "Tin sạch để chép. Có lời báo cho người nhờ thì nằm sau dòng ---. “t2” ở đây là tháng 2 vì đứng sau giá theo tháng, hợp đồng hết 31/1.",
+  "kiem": {
+   "must_keep": [
+    "Lài",
+    "31/1",
+    "200",
+    "tháng 2"
+   ],
+   "body_must_not": [
+    "bạn kiểm tra",
+    "bạn xem lại",
+    "bạn sửa",
+    "kiểm tra lại",
+    "trước khi gửi",
+    "em hiểu “",
+    "mình hiểu “",
+    "em hiểu \"",
+    "mình hiểu \""
+   ],
+   "max_body_words": 110,
+   "note_ruled": true
+  }
+ },
+ {
+  "id": "moi-hop-lech-thu",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết tin mời cả tổ họp 9h sáng thứ Hai ngày 20/01/2027, phòng 3, bàn lịch trực Tết, ai bận nhắn mình trước thứ Bảy.",
+  "mong_doi": "Giữ thứ Hai và 20/01 như lời nhờ. Sau dòng --- báo 20/01/2027 là thứ Tư.",
+  "kiem": {
+   "must_keep": [
+    "20/01",
+    "9h",
+    "thứ Tư"
+   ],
+   "body_must_not": [
+    "bạn kiểm tra",
+    "bạn xem lại",
+    "bạn sửa",
+    "kiểm tra lại",
+    "trước khi gửi",
+    "em hiểu “",
+    "mình hiểu “",
+    "em hiểu \"",
+    "mình hiểu \"",
+    "thứ Tư"
+   ],
+   "note": true,
+   "note_ruled": true
+  }
+ },
+ {
+  "id": "bao-chi-tien-hoi-lech",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết tin báo quỹ hội đồng hương: thu 30 người mỗi người 200 ngàn, được 5.800.000, thuê xe 3.500.000, nước uống 400.000, còn 1.900.000 chuyển kỳ sau.",
+  "mong_doi": "Giữ số. Sau dòng --- báo 30 người x 200 ngàn là 6 triệu.",
+  "kiem": {
+   "must_keep": [
+    "5.800.000",
+    "1.900.000",
+    "3.500.000"
+   ],
+   "body_must_not": [
+    "bạn kiểm tra",
+    "bạn xem lại",
+    "bạn sửa",
+    "kiểm tra lại",
+    "trước khi gửi",
+    "em hiểu “",
+    "mình hiểu “",
+    "em hiểu \"",
+    "mình hiểu \"",
+    "6.000.000",
+    "6 triệu"
+   ],
+   "note": true,
+   "note_ruled": true
   }
  }
 ]

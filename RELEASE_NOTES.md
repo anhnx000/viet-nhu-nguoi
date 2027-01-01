@@ -2,6 +2,14 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.40.0
+
+- **Notes to you stay out of the message.** When the skill has to flag something, such as a date on the wrong weekday, the note goes after the text, below a `---` line. You can copy the message without sending the note by mistake.
+- **Short sale posts get their numbers checked too**, so “25% off, 400k down to 320k” is flagged.
+- The repository is now `viet-nhu-nguoi-humanizer`. The skill name is unchanged and old links redirect.
+
+On five cases with three runs each, Opus 5.6 went from 11 of 15 runs to 15, and Sonnet 5.6 from 8 to 14. In the remaining Sonnet run, the abbreviation “t2” was read as Monday instead of February.
+
 ## 2.39.0
 
 - **Less bold in work messages.** Only deadlines and the decision needed are bold. Task names, people and statuses stay plain.
