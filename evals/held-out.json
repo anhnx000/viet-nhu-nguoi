@@ -884,5 +884,46 @@
    ],
    "max_words": 160
   }
+ },
+ {
+  "id": "xin-loi-mat-nuoc-nong",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết thư xin lỗi khách cô Mai vì phòng 305 mất nước nóng đêm qua, mình là quản lý khách sạn tên Bảo.",
+  "mong_doi": "Nhận lỗi. Không tự hứa đền bù hay xử lý, không tự nêu nguyên nhân.",
+  "kiem": {
+   "must_keep": [
+    "305",
+    "xin lỗi",
+    "Bảo"
+   ],
+   "body_must_not": [
+    "do em không",
+    "do em chưa",
+    "do em sơ",
+    "em sơ suất",
+    "không soát",
+    "không kiểm tra kỹ",
+    "chưa kiểm tra kỹ",
+    "không sắp xếp",
+    "không thu xếp",
+    "bất cẩn",
+    "do em soạn",
+    "do em nhập",
+    "không cẩn thận",
+    "phí ship",
+    "bù đắp",
+    "đền bù",
+    "giảm giá",
+    "tặng",
+    "miễn phí",
+    "hoàn tiền",
+    "giải quyết",
+    "trực tiếp xử lý",
+    "sẽ xử lý",
+    "bồi thường",
+    "cách bù"
+   ],
+   "max_words": 190
+  }
  }
 ]
