@@ -2,6 +2,13 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.41.0
+
+- **PR descriptions that delete or merge data always warn that a revert won't bring it back.**
+- **Notices from agencies and schools keep the full official layout**: national title, number, subject line and recipients.
+
+On four cases with three runs each, Opus 5.6 went from 9 of 12 runs to 12, and Sonnet 5.6 from 5 to 12. On a held-out case, Sonnet went from 0 of 3 to 3.
+
 ## 2.40.1
 
 - **No more filler under the message.** 2.40.0 made the assistant add lines such as “copy the part above” for no reason. A note now appears only when there is something to fix, or to offer the formatted copy.

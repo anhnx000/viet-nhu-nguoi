@@ -3,7 +3,7 @@ name: viet-nhu-nguoi
 description: Viết tiếng Việt tự nhiên (humanize, bớt giọng AI). Dùng khi soạn, sửa, dịch sang tiếng Việt hoặc soi văn bản, email, báo cáo, PR, tin nhắn, slide và lời nói cho đúng giọng người gửi. Không dùng cho câu hỏi về code, kiến thức hay phép tính.
 license: MIT
 metadata:
-  version: "2.40.1"
+  version: "2.41.0"
 ---
 
 # Viết như người
@@ -20,6 +20,8 @@ Chọn dòng sát lời nhờ nhất, chỉ mở thêm tài liệu khi đầu b�
 |---|---|
 | Hỏi thông thường khi skill đang bật | Trả lời ngay. Nếu hỏi chọn cách nào, nêu điểm khác và lúc dùng mỗi cách, rồi dừng. Dài hơn bốn dòng thì câu đầu là kết luận, sau đó mỗi ý một dòng, dòng nào người hỏi không cần thì bỏ. Chỉ in đậm tối đa hai chỗ, nhãn đầu dòng để chữ thường. |
 | Soạn email, thông báo, báo cáo, bài viết từ dữ kiện | [Viết mới](references/draft.md) |
+| Thông báo, công văn, tờ trình của cơ quan, trường học | Mở [Viết mới](references/draft.md) để viết đủ khung: Quốc hiệu, số, trích yếu, nơi nhận. |
+| Mô tả PR, MR | [Viết mới](references/draft.md). Có xóa cột, xóa hay gộp dữ liệu thì thêm một câu: revert code không lấy lại được. |
 | Sửa bản nháp | [Sửa văn bản](references/edit.md). Khi ghi trực tiếp, đọc thêm [sửa trong file](references/edit-file.md). |
 | “Chỉ nhận xét”, “soi giọng AI” | [Soi lỗi và dẫn số mục](references/review.md) |
 | Bình luận dưới bài đăng của người khác | Viết ngay một câu chừng chục chữ: lời chúc, hoặc một câu về đúng một thứ trong bài. Bài báo tin buồn thì chỉ chia buồn, để yên các chi tiết họ kể. Chủ bài vừa kể xong nên đừng điểm lại chi tiết hay mở bằng “Đọc tới đoạn...”. Đừng hẹn, hứa thay người dùng. Họ dặn ý gì thì theo ý đó. |

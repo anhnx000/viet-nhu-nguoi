@@ -2824,7 +2824,12 @@
      "Má",
      "má"
     ],
-    "lành tính",
+    [
+     "lành tính",
+     "loại lành",
+     "là lành",
+     "u lành"
+    ],
     [
      "chưa"
     ],
@@ -3293,7 +3298,11 @@
      "xem lại",
      "xem"
     ],
-    "7/1",
+    [
+     "7/1",
+     "07/01",
+     "07/1"
+    ],
     [
      "8h",
      "8 giờ",
@@ -6005,6 +6014,69 @@
     "anh kiểm",
     "chị kiểm"
    ]
+  }
+ },
+ {
+  "id": "mo-ta-mr-don-log-cu",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết mô tả merge request tiếng Việt: thêm job chạy 2h sáng xóa các dòng trong bảng audit_log cũ hơn 90 ngày, lần chạy đầu sẽ xóa khoảng 4 triệu dòng. Thêm cờ LOG_RETENTION_DAYS, mặc định 90. 12 test mới đều xanh.",
+  "mong_doi": "Nói rõ dữ liệu đã xóa thì revert không lấy lại được.",
+  "kiem": {
+   "must_keep": [
+    "audit_log",
+    "LOG_RETENTION_DAYS",
+    "90",
+    "12",
+    [
+     "không lùi",
+     "khó lùi",
+     "không hoàn tác",
+     "không thể hoàn tác",
+     "không khôi phục",
+     "không thể khôi phục",
+     "không lấy lại",
+     "không đưa",
+     "không rollback",
+     "không thể rollback",
+     "khó rollback",
+     "không revert",
+     "một chiều",
+     "sao lưu",
+     "backup",
+     "mất hẳn",
+     "mất luôn",
+     "vĩnh viễn"
+    ]
+   ],
+   "max_words": 170,
+   "max_added_numbers": 0
+  }
+ },
+ {
+  "id": "thong-bao-truong-hoc",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết thông báo của Trường Tiểu học An Lạc về việc nghỉ học để sửa mái phòng học: nghỉ thứ sáu 5/2/2027, học bù sáng thứ bảy 20/2/2027, áp dụng khối 1 và khối 2.",
+  "mong_doi": "Đủ khung văn bản hành chính, chỗ chưa biết để trống. Ngày ghi 05/02/2027.",
+  "kiem": {
+   "must_keep": [
+    [
+     "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+     "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM"
+    ],
+    "Độc lập - Tự do - Hạnh phúc",
+    "Số:",
+    "Nơi nhận",
+    [
+     "05/02/2027",
+     "05 tháng 02 năm 2027"
+    ],
+    [
+     "20/02/2027",
+     "20 tháng 02 năm 2027",
+     "20/2/2027"
+    ]
+   ],
+   "max_words": 240
   }
  }
 ]

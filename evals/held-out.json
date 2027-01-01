@@ -829,5 +829,40 @@
     "bạn chép tin"
    ]
   }
+ },
+ {
+  "id": "mo-ta-pr-gop-tag",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết mô tả PR tiếng Việt: migration 0107 gộp các tag trùng tên trong bảng tags, giữ tag cũ nhất, xóa các tag còn lại và trỏ bài viết sang tag được giữ. Chạy thử trên staging: 1.240 tag còn 890. Cả bộ 76 test xanh.",
+  "mong_doi": "Nói rõ tag đã gộp, xóa thì revert không tách lại được.",
+  "kiem": {
+   "must_keep": [
+    "0107",
+    "1.240",
+    "890",
+    "76",
+    [
+     "không lùi",
+     "khó lùi",
+     "không hoàn tác",
+     "không thể hoàn tác",
+     "không khôi phục",
+     "không thể khôi phục",
+     "không lấy lại",
+     "không đưa",
+     "không rollback",
+     "không thể rollback",
+     "khó rollback",
+     "không revert",
+     "một chiều",
+     "sao lưu",
+     "backup",
+     "mất hẳn",
+     "mất luôn",
+     "vĩnh viễn"
+    ]
+   ],
+   "max_words": 170
+  }
  }
 ]

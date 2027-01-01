@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.41.0 (2027-01-02)
+
+Mô tả PR có xóa dữ liệu thì luôn báo là revert không lấy lại được. Thông báo của cơ quan, trường học không còn thiếu khung.
+
+- Hai điều này vốn có trong `references/draft.md`, nhưng nhiều lượt trợ lý không mở file đó. Nay bảng chọn chế độ trong `SKILL.md` có hai hàng riêng, nêu luôn điều bắt buộc.
+- Bốn đề, ba lượt, so với 2.40.1: Opus 5.6 từ 9/12 lên 12/12, Sonnet 5.6 từ 5/12 lên 12/12. Một đề để riêng: Opus từ 2/3 lên 3/3, Sonnet từ 0/3 lên 3/3.
+- Tám đề chốt chặn, hai lượt: Opus 16/16, Sonnet 12/16. Ba đề Sonnet trượt đo lại bốn lượt: 8/12 ở bản cũ, 7/12 ở bản mới, coi như ngang.
+- **Đã thử rồi bỏ:** gọt `SKILL.md` từ 6.822 còn 6.468 ký tự. Cả bộ 255 đề một lượt: Opus 248, Sonnet 228. Các đề trượt đo lại ba lượt thì bản gọt kém hẳn: Opus từ 18/21 xuống 12/21, Sonnet từ 53/81 xuống 43/81. Bớt chữ ở câu dặn mở tài liệu làm trợ lý bỏ qua `references/`.
+- **Chưa đạt:** Sonnet còn in đậm trong báo cáo ngày và viết “anh/chị” trong email xin nghỉ gửi một người.
+- Nới hai đề chấm oan: “loại lành” cho lời giải thích với má, “07/01” cho ngày 7/1. Hai đề mới và một đề để riêng, thành 257 đề thường gặp và 35 đề để riêng.
+
 ## 2.40.1 (2027-01-02)
 
 Sửa lỗi do 2.40.0 gây ra: dưới dòng `---` hay có câu thừa “chép phần trên để gửi”. Chữ “t3”, “t4” trong ghi chú đọc đúng là tháng hay thứ.
