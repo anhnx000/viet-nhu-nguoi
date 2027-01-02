@@ -13,11 +13,15 @@ Repo: [github.com/anhnx000/viet-nhu-nguoi-vietnamese-humanizer](https://github.c
 
 ## Tiếp tục từ đây
 
-Cập nhật 02/01/2027, ở bản 2.39.0. Xong ý nào thì xóa khỏi file này và ghi vào `CHANGELOG.md`. Chốt thêm điều gì thì ghi vào mục “Đã chốt”.
+Cập nhật 02/01/2027, ở bản 2.44.0. Xong ý nào thì xóa khỏi file này và ghi vào `CHANGELOG.md`. Chốt thêm điều gì thì ghi vào mục “Đã chốt”.
 
 ### Đang dở
 
 1. **Sonnet hay bỏ qua `references/layout.md`**, từ 8 tới 14 trên 21-33 lượt. Điều nào quan trọng thì phải nằm trong `SKILL.md`.
+2. **Sonnet in đậm nhãn trong báo cáo ngày**, đề `daily-report` qua 2/6 lượt ở cả 2.43.0 và 2.44.0. Ba đề báo cáo ngày khác lời thì không lặp lại đều, nên chưa thêm luật. Cần thêm đề có nhiều nhóm “đã làm, đang làm, đang chờ”.
+3. **Sonnet gõ đủ chữ khi nhắn cấp dưới trên Teams**, đề `chat-teams-nhan-em` qua 2/6 lượt ở cả hai bản. Đề anh em `chat-teams-nhan-em-moi` qua 4/4 vì tin mẫu gõ tắt nhiều hơn.
+4. **Opus còn hứa “giải quyết” hoặc tự nêu lý do** trong thư xin lỗi, 2/9 lượt ở 2.43.0.
+5. **PR #421 ở `blader/humanizer`** đang chờ tác giả. Có góp ý thì soạn câu trả lời cho chủ repo duyệt.
 
 ### Việc cho các bản sau
 

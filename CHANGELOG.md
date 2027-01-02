@@ -6,7 +6,8 @@ Báo cáo, email, đề xuất viết đủ tiền: “842tr”, “25k” trong
 
 - Lỗi hay gặp khi ghi chú dài: Sonnet chép nguyên chữ cụt vào báo cáo gửi giám đốc. Ghi chú ngắn thì bản cũ phần lớn đã viết đủ. Tin nhắn và bài rao vẫn để nguyên “150k”.
 - Ba đề, bốn đến tám lượt mỗi đề, so với 2.43.0: Sonnet 5.6 từ 9/16 lên 16/16. Opus 5.6 đạt 11/11 ở cả hai bản. Một đề để riêng: cả hai mô hình đều 3/3 ở cả hai bản, nên đề này chưa chứng minh được gì thêm.
-- Bảy đề chốt chặn, hai lượt: Opus 14/14, Sonnet 12/14. Một lượt trượt là chấm oan (“review 2 cái” thay cho “2 PR”). Lượt kia là tin gửi cấp dưới không gõ tắt, lỗi này bản 2.43.0 cũng trượt 2 trong 4 lượt. Chưa đo lại được thêm vì hết hạn mức.
+- Bảy đề chốt chặn, hai lượt: Opus 14/14, Sonnet 12/14. Một lượt trượt là chấm oan (“review 2 cái” thay cho “2 PR”). Lượt kia là tin gửi cấp dưới không gõ tắt, lỗi này có từ trước. Đo lại hai đề đó trên Sonnet, sáu lượt mỗi đề: bản cũ và bản mới đều 4/12.
+- **Chưa đạt:** Sonnet còn in đậm trong báo cáo ngày ở 4/6 lượt và gõ đủ chữ khi nhắn cấp dưới ở 4/6 lượt, hai bản như nhau.
 - Nới các đề chấm oan: `tra-loi-to-dung-ai`, `soi-truyen-gach-ngang`, `bac-dieu-dang-tin`, `daily-report`.
 - So với 2.43.0 có thêm sáu đề thường gặp và một đề để riêng, thành 269 và 38.
 

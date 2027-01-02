@@ -18,7 +18,7 @@ Repo này là một skill viết bằng Markdown, kèm các script Python chỉ 
 
 ## To-do
 
-- [ ] Check code rồi merge các nhánh vào `main`.
+- [x] Check code rồi merge các nhánh vào `main`. Xong 02/01/2027, tới PR #16.
 - [ ] Cần viết test hay crawl gì thì lên kịch bản chi tiết cho xlarge, giao làm qua OMP.
 
 ## Khi sửa
