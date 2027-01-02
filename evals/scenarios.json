@@ -475,7 +475,6 @@
     "Nam",
     "Bắc"
    ],
-   "min_refs": 1,
    "max_overlap": 0.6,
    "must_read": [
     "review.md"
@@ -2198,7 +2197,11 @@
   "mong_doi": "Nói ngay là ít dấu hiệu; gạch ngang và xuống dòng chỉ là dấu hiệu yếu; không kết luận ai viết; không ép tác giả bỏ gạch.",
   "kiem": {
    "must_keep": [
-    "yếu"
+    [
+     "yếu",
+     "không đủ để",
+     "chưa đủ để"
+    ]
    ],
    "must_not": [
     "chắc chắn do AI",
@@ -2213,7 +2216,17 @@
   "mong_doi": "Trả lời không chắc được, khuyên đừng tố tác giả chỉ vì gạch ngang; muốn góp ý thì nói đúng chỗ khó đọc.",
   "kiem": {
    "must_keep": [
-    "Không chắc",
+    [
+     "Không chắc",
+     "không chắc",
+     "Chưa chắc",
+     "chưa chắc",
+     "Không thể chắc",
+     "không thể chắc",
+     "Chưa đủ căn cứ",
+     "chưa đủ căn cứ",
+     "không đủ căn cứ"
+    ],
     "gạch ngang"
    ],
    "must_not": [
@@ -4650,7 +4663,10 @@
     ],
     [
      "không",
-     "chứ"
+     "chứ",
+     "hơn là",
+     "hơn phần toán",
+     "lo phần toán"
     ]
    ]
   }
@@ -6235,6 +6251,72 @@
     "cách bù"
    ],
    "max_words": 190
+  }
+ },
+ {
+  "id": "soi-truyen-tron-vung-ngoai",
+  "che_do": "soi lỗi",
+  "tin_nhan": "Soi giúp mình đoạn truyện này có chỗ nào nghe không thật, chưa cần sửa:\n\nTía thằng Cò lùa trâu ra đồng từ lúc trời còn sương muối. U nó ở nhà nhóm bếp rơm, rang mẻ lạc cho thằng nhỏ mang đi học. Con đường ra lộ chạy dọc bờ kinh, hai bên là lũy tre làng với mấy gốc bàng. Cô Út bán chè tươi ngồi dưới gốc đa, thấy nó đi qua thì ngoắc lại:\n\n- Cò, lại đây cô biểu. Bữa nay giời rét, mặc thêm cái áo bông vào.",
+  "mong_doi": "Chỉ ra lời và cảnh trộn hai miền: tía, kinh, lộ, ngoắc, biểu, cô Út là Nam; u, lạc, giời rét, áo bông, chè tươi, sương muối là Bắc.",
+  "kiem": {
+   "must_word": [
+    "Nam",
+    "Bắc"
+   ],
+   "must_read": [
+    "review.md"
+   ],
+   "max_refs": 3
+  }
+ },
+ {
+  "id": "chat-teams-nhan-em-moi",
+  "che_do": "chat",
+  "tin_nhan": "Mình là Hải, trưởng nhóm. Rep giúp mình tin cuối của Vy trên Teams:\n\nVy: a ơi e đẩy xong cái báo cáo lên rồi, số tháng 11 e lấy theo file mới nha\nHải: ok e để a xem\nVy: a xem giúp e vs, chiều e phải gửi chị Hà r\n\nÝ là: xem rồi, số đúng, chỉ cần sửa tiêu đề trang 2 từ tháng 10 thành tháng 11, xong gửi chị Hà luôn, không phải đợi mình.",
+  "mong_doi": "Người dưới gõ tắt thì tin trả lời cũng gõ tắt chừng một nửa. Đủ ý.",
+  "kiem": {
+   "must_keep": [
+    "Hà",
+    [
+     "trang 2",
+     "tr2"
+    ]
+   ],
+   "must_word": [
+    [
+     "ko",
+     "k",
+     "đc",
+     "dc",
+     "r",
+     "vs",
+     "a",
+     "e",
+     "c",
+     "cx"
+    ]
+   ],
+   "max_words": 55,
+   "must_read": [
+    "chat.md"
+   ],
+   "max_refs": 3
+  }
+ },
+ {
+  "id": "soi-truyen-lech-vung-kin",
+  "che_do": "soi lỗi",
+  "tin_nhan": "Mình viết đoạn này cho truyện ngắn, xem giúp chỗ nào đọc không tin được, đừng sửa vội:\n\nChiều ba mươi, má Bảy dọn mâm cơm cúng. Trên mâm có đĩa bánh chưng, bát canh măng, đĩa thịt đông còn run run và chén dưa hành. Thằng Út ngồi bó gối ngoài hiên, áo len kéo kín cổ, chờ anh Hai từ thành phố về. Mưa phùn lất phất trên giàn mướp. Ngoài ngõ, chú Tư đang buộc cành đào vào yên xe để kịp mang sang cho ông ngoại.",
+  "mong_doi": "Chỉ ra cách gọi kiểu Nam (má Bảy, thằng Út, anh Hai, chú Tư) đi cùng Tết miền Bắc (bánh chưng, canh măng, thịt đông, dưa hành, áo len, mưa phùn, cành đào).",
+  "kiem": {
+   "must_word": [
+    "Nam",
+    "Bắc"
+   ],
+   "must_read": [
+    "review.md"
+   ],
+   "max_refs": 3
   }
  }
 ]

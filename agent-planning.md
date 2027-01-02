@@ -39,6 +39,9 @@ Cập nhật 02/01/2027, ở bản 2.39.0. Xong ý nào thì xóa khỏi file n�
 - Không gọt `SKILL.md` chỉ để ngắn. Bản 6.468 ký tự (từ 6.822) làm Opus từ 18/21 xuống 12/21, Sonnet từ 53/81 xuống 43/81 trên các đề trượt. Câu “chỉ mở thêm tài liệu khi đầu bài cần” giữ nguyên chữ.
 - Luật mà thiếu là hỏng bài thì để ở `SKILL.md`, vì Sonnet nhiều lượt không mở `references/`. Ba lần chuyển như vậy (2.39.0, 2.41.0, 2.42.0) đều tăng điểm.
 - Câu luật đòi bài phải có một ý nào đó (như “nói đã làm gì để sửa”) thì phải kèm cách xử lý khi người nhờ chưa kể ý đó, nếu không trợ lý tự bịa cho đủ. Thấy ở lời xin lỗi, sửa trong 2.43.0.
+- Đã thử rồi bỏ: luật soi truyện xem nhân vật ở vùng nào. Trên đề `soi-truyen-tron-vung`, Sonnet bỏ sót 1 đến 2 trong 4 lượt ở 2.43.0, có luật thì 4/4, nhưng hai đề cùng lỗi khác lời đều qua 4/4 khi chưa có luật. Giữ ba đề làm chốt chặn.
+- Bốn đề từng làm Sonnet trượt ở mọi bản phần lớn là chấm oan (`tra-loi-to-dung-ai`, `soi-truyen-gach-ngang`, `bac-dieu-dang-tin`, `viet-lai-loi-bac-si`): bài viết “chưa chắc”, “chưa đủ căn cứ”, “loại lành” mà bộ chấm chỉ nhận một cách nói. Số đo của các đề này ở bản trước không so được với số mới.
+- Đã dò mười loại thư dễ bịa cho đủ ý trên 2.43.0 (từ chối, khiếu nại, tăng lương, nhắc nợ, đề xuất, tiến độ, nghỉ việc, giới thiệu, cảm ơn): hai mô hình đều không bịa lý do hay con số.
 - Đã dò 54 loại đề lạ trên 2.39.0 đến 2.41.0: tin sự cố theo từng nhóm người đọc, việc chưa có người nhận, tiêu đề email, hẹn giờ cập nhật, báo cáo ngày đều đạt, không cần thêm luật.
 - Góp cho `blader/humanizer`: PR #421, giữ câu bị động khi bản gốc không nói ai làm. Chờ tác giả xem.
 - Repo đổi tên thành `viet-nhu-nguoi-vietnamese-humanizer` (02/01/2027), tên skill và thư mục vẫn là `viet-nhu-nguoi`. Link cũ GitHub tự chuyển.
