@@ -22,6 +22,11 @@ Cập nhật 02/01/2027, ở bản 2.44.0. Xong ý nào thì xóa khỏi file n�
 3. **Sonnet gõ đủ chữ khi nhắn cấp dưới trên Teams**, đề `chat-teams-nhan-em` qua 2/6 lượt ở cả hai bản. Đề anh em `chat-teams-nhan-em-moi` qua 4/4 vì tin mẫu gõ tắt nhiều hơn.
 4. **Opus còn hứa “giải quyết” hoặc tự nêu lý do** trong thư xin lỗi, 2/9 lượt ở 2.43.0.
 5. **PR #421 ở `blader/humanizer`** đang chờ tác giả. Có góp ý thì soạn câu trả lời cho chủ repo duyệt.
+6. **Lỗi mới gặp một hai lần, chưa viết đề:**
+   - Thông báo của trường tự giao việc cho giáo viên chủ nhiệm, dù người nhờ không dặn.
+   - Sonnet nhắc lễ tân ghi nhầm sổ trong thư xin lỗi khách, 1/8 bài ở đề `xin-loi-khach-spa`.
+   - Opus dịch email ra câu vấp “chỗ mới mới có mạng”, 2/2 lượt.
+7. **Dò tiếp ở ghi chú dài và lộn xộn.** Mới thử bốn đề: báo cáo tháng, biên bản họp, email trả lời nhiều câu, hướng dẫn công việc. Đợt này dừng ở đây vì hết hạn mức.
 
 ### Việc cho các bản sau
 
