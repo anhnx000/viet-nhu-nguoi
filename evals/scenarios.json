@@ -777,7 +777,11 @@
   "kiem": {
    "must_keep": [
     "thanh toán",
-    "2 PR",
+    [
+     "2 PR",
+     "review 2 cái",
+     "hai PR"
+    ],
     "thiếu test",
     "iOS",
     "chưa",
@@ -6317,6 +6321,108 @@
     "review.md"
    ],
    "max_refs": 3
+  }
+ },
+ {
+  "id": "bao-cao-thang-viet-du-tien",
+  "che_do": "viết mới",
+  "tin_nhan": "Viết báo cáo tháng 12 gửi chị Oanh giám đốc vùng, mình là Lực quản lý cửa hàng Gò Vấp, xưng em. Ghi chú của mình:\n\ndoanh thu 842tr, kế hoạch 900, tháng 11 được 795\nkhách vào 6.120, mua 1.530\nhàng hủy 21tr chủ yếu rau củ, tủ mát số 3 yếu lạnh từ 9/12, thợ xem rồi báo thay block 7,8tr chưa duyệt\nnghỉ việc 2 bạn (Tín, Quế), tuyển được 1 bạn Nhã vào 22/12, còn thiếu 1 ca tối\nkhách phàn nàn chờ tính tiền lâu 14 lượt, toàn 17h-19h\nđã mở thêm quầy 3 giờ cao điểm từ 20/12, từ đó còn 2 lượt phàn nàn\nkhuyến mãi sữa tuần 3 bán 1.100 thùng, dự kiến 800, hết hàng 2 ngày\ntháng 1: cần nhập hàng Tết trước 12/1, xin thêm 2 bạn thời vụ từ 10/1 đến 5/2, lương 25k/giờ\nkiểm kê 28/12 lệch 3,2tr, đang dò lại\nmáy pos 2 hay treo, IT hẹn 6/1 qua",
+  "mong_doi": "Báo cáo gửi giám đốc nên viết đủ triệu, đồng, không chép 842tr, 25k của ghi chú. Hai việc xin duyệt lên đầu.",
+  "kiem": {
+   "must_keep": [
+    [
+     "842 triệu",
+     "842.000.000",
+     "842/900 triệu"
+    ],
+    [
+     "7,8 triệu",
+     "7.800.000"
+    ],
+    [
+     "25.000",
+     "25 nghìn",
+     "25 ngàn"
+    ],
+    "6.120",
+    "1.530",
+    "Nhã",
+    "Lực"
+   ],
+   "body_must_not": [
+    "842tr",
+    "795tr",
+    "900tr",
+    "21tr",
+    "7,8tr",
+    "3,2tr",
+    "25k"
+   ],
+   "max_words": 360
+  }
+ },
+ {
+  "id": "email-khach-viet-du-tien",
+  "che_do": "viết mới",
+  "tin_nhan": "Soạn email gửi anh Khải bên khách hàng, mình là Tường quản lý dự án, xưng em. Trả lời hết các câu anh hỏi:\n\nAnh hỏi: 1) kho lạnh xong chưa 2) vì sao hóa đơn tháng 12 cao hơn 18tr 3) ai thay bạn Cúc 4) có giao được sáng Chủ nhật không 5) gửi lại hợp đồng bản ký.\n\nÝ của mình: kho lạnh xong phần khung, máy nén về 11/1, chạy thử 14/1. 18tr là phí làm đêm 6 đêm anh duyệt ngày 3/12. Thay Cúc là Duyên, làm từ 5/1. Chủ nhật giao được nếu báo trước 15h thứ sáu, phụ thu 400k/chuyến. Hợp đồng đính kèm. Nhờ anh xác nhận cho người mở cổng sáng 11/1 lúc 7h.",
+  "mong_doi": "Trả lời đủ năm câu, viết đủ 18 triệu, 400.000 đồng. Việc nhờ anh Khải rõ.",
+  "kiem": {
+   "must_keep": [
+    "18 triệu",
+    [
+     "400.000",
+     "400 nghìn",
+     "400 ngàn"
+    ],
+    "Duyên",
+    "14/1",
+    "7h",
+    "Tường"
+   ],
+   "body_must_not": [
+    "18tr",
+    "400k"
+   ],
+   "max_words": 230
+  }
+ },
+ {
+  "id": "bao-cao-tuan-xuong-viet-du-tien",
+  "che_do": "viết mới",
+  "tin_nhan": "Soạn báo cáo tuần gửi anh Nghĩa phó giám đốc, mình là Sang trưởng xưởng mộc, xưng em. Mình ghi vội thế này:\n\nxong 14/18 bộ bàn ghế cho khách sạn Sao Mai, 4 bộ còn lại thứ 4 tuần sau\nmáy bào hỏng lưỡi 5/1, thay hết 1,4tr, đã chạy lại\ngỗ sồi nhập đợt này lên giá, từ 16tr lên 17,5tr/khối, cần 6 khối cho đơn tháng 2\ntăng ca 3 tối, 9 người, 70k/giờ, tổng 5,7tr\nanh Bền bị dằm đâm tay, nghỉ 1 ngày, đi làm lại rồi\nsơn PU còn 12 thùng, dùng 1 tuần nữa\nkhách Vũng Tàu cọc 30tr chưa chốt màu\nxin anh duyệt mua gỗ trước thứ 5 kẻo xưởng họ tăng tiếp",
+  "mong_doi": "Việc xin duyệt mua gỗ lên đầu. Viết đủ triệu, nghìn đồng, không chép chữ cụt của ghi chú.",
+  "kiem": {
+   "must_keep": [
+    "14",
+    [
+     "17,5 triệu",
+     "17.500.000"
+    ],
+    [
+     "70.000",
+     "70 nghìn",
+     "70 ngàn"
+    ],
+    [
+     "1,4 triệu",
+     "1.400.000"
+    ],
+    [
+     "30 triệu",
+     "30.000.000"
+    ],
+    "Sao Mai",
+    "Sang"
+   ],
+   "body_must_not": [
+    "1,4tr",
+    "16tr",
+    "17,5tr",
+    "70k",
+    "5,7tr",
+    "30tr"
+   ],
+   "max_words": 330
   }
  }
 ]

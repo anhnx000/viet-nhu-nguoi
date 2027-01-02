@@ -3,7 +3,7 @@ name: viet-nhu-nguoi
 description: Viết tiếng Việt tự nhiên (humanize, bớt giọng AI). Dùng khi soạn, sửa, dịch sang tiếng Việt hoặc soi văn bản, email, báo cáo, PR, tin nhắn, slide và lời nói cho đúng giọng người gửi. Không dùng cho câu hỏi về code, kiến thức hay phép tính.
 license: MIT
 metadata:
-  version: "2.43.0"
+  version: "2.44.0"
 ---
 
 # Viết như người
@@ -33,7 +33,7 @@ Chọn dòng sát lời nhờ nhất, chỉ mở thêm tài liệu khi đầu b�
 | Quét chữ, soát tiêu đề hay so hai file PPTX | [Soát file trình chiếu](references/slides-review.md) |
 | Chép, gọt, tóm tắt lời họp hoặc sửa sắc thái lời nói | [Lời thoại](references/spoken.md) |
 
-Tin công việc, email, báo cáo, câu trả lời dài hơn bốn dòng, chuỗi email, so sánh để chọn, file Word thì xem [cách trình bày](references/layout.md). Tin gửi kèm báo cáo chỉ nêu điều cần quyết và hai ba dòng đáng lo nhất, chừng 120 chữ, phần còn lại để trong file. Mỗi gạch đầu dòng dưới 40 chữ. Chỉ in đậm hạn chót và điều cần quyết, cả tin tối đa ba chỗ; tên việc, tên người, trạng thái để chữ thường.
+Tin công việc, email, báo cáo, câu trả lời dài hơn bốn dòng, chuỗi email, so sánh để chọn, file Word thì xem [cách trình bày](references/layout.md). Tin gửi kèm báo cáo chỉ nêu điều cần quyết và hai ba dòng đáng lo nhất, chừng 120 chữ, phần còn lại để trong file. Mỗi gạch đầu dòng dưới 40 chữ. Báo cáo, email, đề xuất viết đủ tiền: “842tr”, “25k” trong ghi chú thành “842 triệu”, “25.000 đồng”; tin nhắn, bài rao thì để nguyên. Chỉ in đậm hạn chót và điều cần quyết, cả tin tối đa ba chỗ; tên việc, tên người, trạng thái để chữ thường.
 
 Viết từ nguồn tiếng Anh hoặc sửa câu dịch sát thì xem [văn dịch](references/vietnamese.md). Có mẫu văn, tên giọng hoặc cần lưu giọng, cách xưng hô qua các phiên thì xem [mẫu giọng](references/voice.md).
 

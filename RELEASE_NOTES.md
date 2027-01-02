@@ -2,6 +2,12 @@
 
 English notes for each GitHub release. The release workflow publishes the section that matches the version in `SKILL.md`. The full development log, in Vietnamese, is in [CHANGELOG.md](CHANGELOG.md).
 
+## 2.44.0
+
+- **Reports, emails and proposals spell out money.** Shorthand from your notes such as “842tr” or “25k” becomes “842 triệu” and “25.000 đồng”. Chat messages and sale posts keep the short form.
+
+On three cases, Sonnet 5.6 went from 9 of 16 runs to 16. Opus 5.6 already passed all 11 of its runs.
+
 ## 2.43.0
 
 - **Apologies stick to what you said.** The skill no longer makes up a reason for the mistake or promises compensation for you. If either is missing, a note below the draft reminds you to add it.
